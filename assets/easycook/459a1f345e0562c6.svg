@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1468.29" height="1170" viewBox="0 0 1468.29 1170" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#229;&#141;&#183;&#232;&#190;&#185;&#230;&#138;&#149;&#229;&#189;&#177;" filter="url(#filter0_f_0_71)">
+<g clip-path="url(#clip0_0_71)">
+<path id="Vector" d="M495 1063.29C624.857 1027.29 1058.14 812.571 1440 601.714L1522.29 819C1154.57 1020.86 853.714 1140.43 618.429 1168.71C552.857 1159.71 500.143 1112.14 495 1063.29Z" fill="url(#paint0_linear_0_71)"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_71" x="-28.2857" y="-28.2857" width="1496.57" height="1198.29" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="14.1429" result="effect1_foregroundBlur_0_71"/>
+</filter>
+<linearGradient id="paint0_linear_0_71" x1="933.429" y1="816.429" x2="1029.86" y2="1017" gradientUnits="userSpaceOnUse">
+<stop stop-color="#714F02" stop-opacity="0.5"/>
+<stop offset="0.48" stop-color="#92710A" stop-opacity="0.36"/>
+<stop offset="1" stop-color="#AD8420" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="clip0_0_71">
+<rect width="1440" height="1141.71" fill="white"/>
+</clipPath>
+</defs>
+</svg>

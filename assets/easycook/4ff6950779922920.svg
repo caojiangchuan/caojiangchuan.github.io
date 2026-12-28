@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="159.358" height="95.6427" viewBox="0 0 159.358 95.6427" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="plate">
+<g id="Vector">
+<use xlink:href="#stroke0_0_2016" fill="black"/>
+<mask id="stroke1_0_2016" fill="white">
+<use xlink:href="#stroke0_0_2016"/>
+</mask>
+<path d="M10.8302 8.61435L146.594 0.104915C155.104 -0.66867 159.358 2.81246 159.358 11.3219V85.1993C159.358 92.1615 155.877 95.6427 148.915 95.6427H11.217C3.73899 95.6427 0 92.1615 0 85.1993V20.6049C0 13.9005 3.61006 9.90366 10.8302 8.61435Z" stroke-width="0.773585" stroke="black" mask="url(#stroke1_0_2016)"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_2016" d="M10.8302 8.61435L146.594 0.104915C155.104 -0.66867 159.358 2.81246 159.358 11.3219V85.1993C159.358 92.1615 155.877 95.6427 148.915 95.6427H11.217C3.73899 95.6427 0 92.1615 0 85.1993V20.6049C0 13.9005 3.61006 9.90366 10.8302 8.61435Z"/>
+</defs>
+</svg>

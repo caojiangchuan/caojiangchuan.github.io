@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="91.6216" height="105.405" viewBox="0 0 91.6216 105.405" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#231;&#136;&#170;&#229;&#158;&#171;&#232;&#189;&#174;&#229;&#187;&#147; / &#232;&#133;&#149;&#233;&#131;&#168;&#230;&#184;&#144;&#233;&#154;&#144;" clip-path="url(#clip0_0_380)">
+<path id="Vector" d="M10.1351 65.473C5.67567 59.5946 2.43243 52.7027 3.24324 46.6216C3.64865 39.7297 8.91892 33.6486 16.6216 31.6216C16.6216 17.4324 25.1351 6.89189 39.7297 10.7838C42.5676 7.70271 47.027 5.39189 51.6486 5.22973L56.7568 0H91.6216V105.405H41.7568C40.5405 88.7838 30 80.6757 19.8649 74.1892C15.8108 71.7568 12.973 68.9189 10.1351 65.473Z" fill="url(#paint0_linear_0_380)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_380" x1="47.3701" y1="0" x2="47.3701" y2="105.405" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="0.618" stop-color="white"/>
+<stop offset="0.834" stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="clip0_0_380">
+<rect width="91.6216" height="105.405" fill="white"/>
+</clipPath>
+</defs>
+</svg>

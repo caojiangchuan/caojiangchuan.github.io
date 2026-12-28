@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="189.48" height="80.3548" viewBox="0 0 189.48 80.3548" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Earnings / black sculpted surface" filter="url(#filter0_d_0_153)">
+<g clip-path="url(#clip0_0_153)">
+<path id="Vector" d="M19.8408 10.9125H117.557C126.981 10.9125 127.477 4.96021 136.902 4.96021H169.639C177.576 4.96021 181.544 8.92838 181.544 16.8647V57.5385C181.544 65.4748 177.576 69.443 169.639 69.443H19.8408C11.9045 69.443 7.93634 65.4748 7.93634 57.5385V22.817C7.93634 14.8806 11.9045 10.9125 19.8408 10.9125Z" fill="#242523"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_153" x="-0.000237465" y="-0.00067544" width="189.48" height="80.3554" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="2.97613"/>
+<feGaussianBlur stdDeviation="3.96817"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.141176 0 0 0 0 0.145098 0 0 0 0 0.137255 0 0 0 0.12 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_153"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_153" result="shape"/>
+</filter>
+<clipPath id="clip0_0_153">
+<rect width="173.607" height="64.4828" fill="white" transform="translate(7.9361 4.95954)"/>
+</clipPath>
+</defs>
+</svg>

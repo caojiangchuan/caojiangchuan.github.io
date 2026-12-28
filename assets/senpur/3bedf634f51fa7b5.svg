@@ -1,0 +1,47 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="348" height="128.812" viewBox="0 0 348 128.812" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#230;&#153;&#168;&#230;&#181;&#166; / &#230;&#163;&#128;&#232;&#128;&#179;&#233;&#149;&#156;&#229;&#186;&#149;&#229;&#186;&#167; / &#229;&#133;&#133;&#231;&#148;&#181;&#229;&#145;&#188;&#229;&#144;&#184;&#229;&#133;&#137;">
+<g id="&#230;&#181;&#133;&#231;&#180;&#171; &#194;&#183; &#232;&#189;&#174;&#229;&#187;&#147;&#230;&#188;&#171;&#229;&#133;&#137;" opacity="0.68" filter="url(#filter0_f_0_19)">
+<mask id="stroke0_0_19" fill="white">
+<path d="M341 64.4062C341 96.1108 266.232 121.812 174 121.812C81.7684 121.812 7 96.1108 7 64.4062C7 32.7017 81.7684 7 174 7C266.232 7 341 32.7017 341 64.4062Z"/>
+</mask>
+<ellipse cx="174" cy="64.4062" rx="167" ry="57.4062" stroke-width="30" stroke="#DCC8FB" mask="url(#stroke0_0_19)"/>
+</g>
+<g id="&#232;&#174;&#190;&#229;&#164;&#135;&#232;&#132;&#154;&#229;&#186;&#149; &#194;&#183; &#230;&#142;&#165;&#232;&#167;&#166;&#233;&#152;&#180;&#229;&#189;&#177;" opacity="0.13" filter="url(#filter1_f_0_19)">
+<ellipse cx="176" cy="82.4062" rx="57" ry="8" fill="#696579"/>
+</g>
+<g id="&#230;&#181;&#133;&#231;&#180;&#171; &#194;&#183; &#229;&#143;&#145;&#229;&#133;&#137;&#231;&#142;&#175;&#231;&#186;&#191;" opacity="0.91" filter="url(#filter2_f_0_19)">
+<mask id="stroke1_0_19" fill="white">
+<path d="M341 64.4062C341 96.1108 266.232 121.812 174 121.812C81.7684 121.812 7 96.1108 7 64.4062C7 32.7017 81.7684 7 174 7C266.232 7 341 32.7017 341 64.4062Z"/>
+</mask>
+<ellipse cx="174" cy="64.4062" rx="167" ry="57.4062" stroke-width="15" stroke="#CBA9F2" mask="url(#stroke1_0_19)"/>
+</g>
+<g id="&#230;&#181;&#133;&#231;&#180;&#171; &#194;&#183; &#229;&#134;&#133;&#231;&#188;&#152;&#230;&#159;&#148;&#229;&#133;&#137;" opacity="0.78" filter="url(#filter3_f_0_19)">
+<mask id="stroke2_0_19" fill="white">
+<path d="M337.5 64.4062C337.5 95.4464 264.299 120.609 174 120.609C83.7014 120.609 10.5 95.4464 10.5 64.4062C10.5 33.3661 83.7014 8.20312 174 8.20312C264.299 8.20312 337.5 33.3661 337.5 64.4062Z"/>
+</mask>
+<ellipse cx="174" cy="64.4062" rx="163.5" ry="56.2031" stroke-width="4.4" stroke="#F7EFFF" mask="url(#stroke2_0_19)"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_19" x="0" y="0" width="348" height="128.812" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="3.5" result="effect1_foregroundBlur_0_19"/>
+</filter>
+<filter id="filter1_f_0_19" x="112" y="67.4062" width="128" height="30" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="3.5" result="effect1_foregroundBlur_0_19"/>
+</filter>
+<filter id="filter2_f_0_19" x="4.8" y="4.8" width="338.4" height="119.213" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="1.1" result="effect1_foregroundBlur_0_19"/>
+</filter>
+<filter id="filter3_f_0_19" x="9.5" y="7.20312" width="329" height="114.406" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="0.5" result="effect1_foregroundBlur_0_19"/>
+</filter>
+</defs>
+</svg>

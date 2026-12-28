@@ -1,0 +1,141 @@
+/* Merged Latin outlines keep the chapter lettering clear at thin stroke widths. */
+@font-face{
+  font-family:"Yizi Chapter";
+  src:url(./assets/procurement/chapter-black.woff2) format("woff2");
+  font-weight:900;font-display:block;
+  ascent-override:100%;descent-override:20%;line-gap-override:0%
+}
+.ip-study .ip-chapter-word{
+  font-family:"Yizi Chapter",sans-serif;
+  white-space:nowrap;pointer-events:none;user-select:none
+}
+
+/* Keep the intro reachable below the sticky header even before chapter 3 arrives. */
+.ip-study[aria-busy=true] #ip-intro{min-height:calc(100dvh - var(--header-height))}
+.ip-study[aria-busy=true]+footer{display:none}
+.ip-study .ip-reload{margin:auto;padding:24px;color:#1768e5;font-size:16px}
+.procurement footer{border-color:#302c31}
+.ip-study,.ip-view .pc-art{color:#17283d}
+.ip-study .pc-panel:not(.ip-active) *{animation-play-state:paused!important}
+.ip-study button:focus-visible,.ip-view button:focus-visible{outline:2px solid #1579fc;outline-offset:-2px}
+.ip-study a:hover{color:#1768e5}
+.ip-intro{border-radius:50%;transition:translate .2s ease}
+.ip-intro:hover{translate:0 7%}
+.ip-grip{pointer-events:none;filter:drop-shadow(.12cqw .14cqw .16cqw #10274226)}
+
+/* The photo extends under the full inner stroke, including the large lower-right arc. */
+.pc-art .ip-banner>div:first-child{
+  inset:auto auto -.7% -.9%;width:101.8%;height:105.14%
+}
+.pc-art .ip-banner::after{border-color:#ffffff8c}
+
+.ip-market [data-value],.ip-amount{font-variant-numeric:tabular-nums}
+.ip-amount{display:flex;align-items:center}
+.ip-place{overflow:clip;line-height:1.06}
+.ip-place>span{position:relative;display:block;text-align:center}
+.ip-nav{container-type:inline-size}
+.pc-art .ip-nav button{
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  width:25%;height:100%;gap:1.366cqw;color:#6f7f92;
+  font:400 3.279cqw/1.5 "Noto Sans SC","PingFang SC",sans-serif;
+  transition:color .18s ease
+}
+.ip-nav svg{display:block;overflow:visible;width:6.557cqw;height:7.65cqw}
+.ip-nav svg *{transform-origin:center;transform-box:fill-box}
+.ip-nav .ip-tint{opacity:0}
+.ip-nav button[aria-pressed=true]{color:#1768e5}
+.ip-nav button[aria-pressed=true] .ip-tint{opacity:.2}
+@media(prefers-reduced-motion:no-preference){
+  .ip-market[data-shown=false] .ip-amount{visibility:hidden}
+  .ip-market[data-shown=true] .ip-amount{animation:ip-appear .16s ease-out}
+  .ip-market[data-shown=true] .ip-place{
+    mask-image:linear-gradient(transparent,#000 12% 88%,transparent)
+  }
+  .ip-market[data-shown=true] .ip-place>span{
+    animation:ip-digit var(--ip-time) cubic-bezier(.3,.05,.22,1)
+  }
+  .ip-place>span::before{
+    content:attr(data-previous);position:absolute;inset:auto 0 100%;white-space:pre
+  }
+  .ip-market-total[data-shown=true]>img{animation:ip-wave 1.6s ease-out}
+  .ip-direction+.ip-direction,.ip-direction>:is(:nth-child(6),:nth-child(10)){--ip-delay:110ms}
+  .ip-direction+.ip-direction+.ip-direction,.ip-direction>:is(:nth-child(11),:nth-child(15)){--ip-delay:220ms}
+  .ip-direction[data-shown=false] :is(.ip-drop,.ip-sheet,.ip-direction-copy){visibility:hidden}
+  .ip-direction[data-shown=true] .ip-drop{animation:ip-unfold .84s var(--ip-delay,0s) backwards}
+  .ip-direction[data-shown=true] .ip-sheet{animation:ip-sheet .72s var(--ip-delay,0s) ease-out backwards}
+  .ip-direction[data-shown=true] .ip-direction-copy{animation:ip-copy .5s calc(.16s + var(--ip-delay,0s)) ease-out backwards}
+
+  .ip-nav[data-moving=true] [aria-pressed=true] .ip-tint{animation:ip-tint .58s ease-out}
+  .ip-nav[data-moving=true] [aria-pressed=true] .ip-roof{animation:ip-roof .58s ease-in-out}
+  .ip-nav[data-moving=true] [aria-pressed=true] .ip-smile{stroke-dasharray:1;animation:ip-smile .42s .13s ease-out backwards}
+  .ip-nav[data-moving=true] :nth-child(2)[aria-pressed=true] svg{animation:ip-bag .64s ease-in-out}
+  .ip-nav[data-moving=true] [aria-pressed=true] .ip-handle{animation:ip-handle .55s .06s ease-in-out}
+  .ip-nav[data-moving=true] :nth-child(3)[aria-pressed=true] svg{animation:ip-roll .62s ease-in-out}
+  .ip-nav[data-moving=true] [aria-pressed=true] .ip-basket{transform-origin:70% 100%;animation:ip-brake .6s ease-in-out}
+  .ip-nav[data-moving=true] [aria-pressed=true] .ip-face{animation:ip-nod .68s ease-in-out}
+}
+@keyframes ip-appear{from{opacity:0}}
+@keyframes ip-digit{from{transform:translateY(var(--ip-distance))}to{transform:translateY(0)}}
+@keyframes ip-wave{from{transform:scale(1.08) translateX(-3%)}}
+@keyframes ip-unfold{
+  from{transform:translateY(-104%);animation-timing-function:cubic-bezier(.15,.58,.32,1)}
+  73%{transform:translateY(2.6%);animation-timing-function:ease-in-out}
+  to{transform:none}
+}
+@keyframes ip-sheet{from{clip-path:inset(0 0 95% round 16%)}to{clip-path:inset(0 round 0)}}
+@keyframes ip-copy{from{opacity:0;translate:0 -12%}}
+@keyframes ip-tint{from{opacity:0;transform:scale(.3)}55%{opacity:.28;transform:scale(1.22)}}
+@keyframes ip-roof{32%{transform:translateY(-39%)}64%{transform:translateY(9%) scaleX(1.04)}}
+@keyframes ip-smile{from{stroke-dashoffset:1;opacity:0}to{stroke-dashoffset:0;opacity:1}}
+@keyframes ip-bag{30%{transform:translateY(-10%) rotate(-10deg)}62%{transform:rotate(6deg)}82%{transform:rotate(-2deg)}}
+@keyframes ip-handle{36%{transform:scaleY(.45)}68%{transform:scaleY(1.24)}}
+@keyframes ip-roll{20%{transform:translateX(-10%)}58%{transform:translateX(13%)}80%{transform:translateX(-2%)}}
+@keyframes ip-brake{30%{transform:rotate(8deg)}63%{transform:rotate(-10deg)}84%{transform:rotate(3deg)}}
+@keyframes ip-nod{38%{transform:rotate(-36deg)}72%{transform:rotate(9deg)}}
+
+.ip-device>button,.ip-sweep>button{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
+.ip-frames{position:absolute;inset:0}
+.ip-sweep .ip-new{width:100%}
+.ip-sweep[data-state=old] .ip-new{visibility:hidden}
+.ip-sweep:not([data-state=playing]) .ip-line{display:none}
+.ip-sweep[data-state=playing] .ip-new{animation:ip-reveal 1.15s .7s ease-in-out both}
+.ip-sweep[data-state=playing] .ip-line{animation:ip-scan 1.15s .7s ease-in-out both}
+.ip-compare{--line-end:116.43%}
+.ip-icon{--line-end:100.7%}
+@keyframes ip-reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes ip-scan{to{left:var(--line-end)}}
+
+/* Move each complete screen between the five poses, preserving its contents. */
+.ip-empty{touch-action:pan-y pinch-zoom;user-select:none;isolation:isolate}
+.ip-slide{
+  position:absolute;container-type:inline-size;overflow:clip;border-radius:8.205% / 3.79%;
+  width:36.1111%;height:90.171%;left:31.94445%;top:2.88462%;background:white;
+  box-shadow:0 .55cqw 1.7cqw #2c486629;pointer-events:none;
+  transform:translateX(var(--shift,0)) scale(var(--zoom,1));
+  transition:transform .48s ease-in-out,opacity .48s ease-in-out
+}
+.ip-slide[data-slot="1"],.ip-slide[data-slot="-1"]{--zoom:.68;opacity:.94}
+.ip-slide[data-slot="1"]{--shift:109.615%}
+.ip-slide[data-slot="-1"]{--shift:-109.615%}
+.ip-slide:is([data-slot="2"],[data-slot="3"]){--shift:225%;--zoom:.6;opacity:0}
+.ip-slide:is([data-slot="-2"],[data-slot="-3"]){--shift:-225%;--zoom:.6;opacity:0}
+.ip-empty .ip-prev,.ip-empty .ip-next{position:absolute;top:17.3125%;height:61.32%;width:22.71%}
+.ip-prev{left:0}
+.ip-next{right:0}
+.ip-dots{position:absolute;display:flex;justify-content:center;inset:92.5% 0 0}
+.ip-dots button{width:max(20px,2.71%);position:relative}
+.ip-dots button:before{
+  content:"";position:absolute;top:53.5%;left:50%;translate:-50% -50%;height:max(3px,9.615%);
+  aspect-ratio:1;border-radius:999px;background:#a0b7cf;transition:scale .25s,background .25s
+}
+.ip-dots button[aria-current]:before{aspect-ratio:3.6667;background:#276fd2}
+.ip-dots button:hover:before{scale:1.15}
+.ip-view.pc-view{padding-block:0;background:#eff5fc;color:#17283d;width:min(96vw,442px)}
+.ip-view .pc-view-bar,.ip-pages{background:#eff5fc;z-index:2}
+.ip-view .pc-view-bar span{font-size:14px}
+.ip-view .pc-art>div{position:absolute;inset:0 auto auto 0}
+.ip-view .pc-art .ip-brand{display:flex}
+.ip-pages{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;height:52px;font-size:13px}
+.ip-pages button{font-size:22px;width:44px;height:44px;text-align:center}
+.ip-view button:hover{color:#1768e5}
+@media(prefers-reduced-motion:reduce){.ip-intro:hover{translate:none}}

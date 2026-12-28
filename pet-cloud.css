@@ -1,0 +1,176 @@
+@import url("./pet-cloud-fonts.css");
+
+.pc-art{
+  container-type:inline-size;
+  width:100%;
+  font-family:Inter,"Noto Sans SC","PingFang SC",sans-serif;
+  color:#241e17;
+  background:white;
+  text-size-adjust:none;
+  -webkit-text-size-adjust:none;
+  color-scheme:light;
+}
+.pc-panel{position:relative;width:100%;overflow:clip;isolation:isolate}
+/* Fit the 1440 × 990 artwork and the 80px transition below the navigation. */
+@media(min-width:761px){
+  .pc-art{--pc-cover-width:min(100cqw, calc((100dvh - var(--header-height)) * 1440 / 1070))}
+  #pc-cover{
+    height:calc(var(--pc-cover-width) * 990 / 1440);
+    background:linear-gradient(180deg,#ffad09,#ffca29 48%,#ffe27b);
+  }
+  .pc-cover-frame{
+    position:relative;
+    width:var(--pc-cover-width);
+    height:100%;
+    margin-inline:auto;
+    container-type:inline-size;
+  }
+  #pc-cover .pc-cover-frame>div{background:transparent}
+  #pc-intro div:has(>.pc-cover-frame){height:calc(var(--pc-cover-width) * 80 / 1440)}
+  #pc-intro .pc-cover-frame+div{height:calc(100% * 538 / 80)}
+}
+.pc-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pc-loading{
+  min-height:75dvh;display:grid;place-items:center;color:#ffe7b2;
+  background:linear-gradient(#ffad09,#ffd557);font:italic 900 10vw/1 Poppins,Inter,sans-serif
+}
+.pc-loading button{font:500 17px/1.5 Inter,sans-serif;color:#241e17}
+.pc-art img{pointer-events:none;max-width:none}
+.pc-art button{appearance:none;display:block}
+.pc-art :is(.pc-jump,.pc-choose){display:flex}
+.pc-art .pc-jump{transition:scale .22s ease,box-shadow .22s ease}
+.pc-jump:hover,.pc-jump:focus-visible{scale:1.055;box-shadow:0 4px 14px #633a0c26}
+.pc-jump:active{scale:.97}
+.pc-art button:focus-visible{outline:2px solid #934316;outline-offset:-3px}
+/* Keep the original copy and bottom padding around the 10:9 film on both boards. */
+#pc-intro{
+  --film-scale:.8;
+  --film-width:calc(75cqw * var(--film-scale));
+  --film-height:calc(var(--film-width) * .9);
+  height:calc(37.4653cqw + var(--film-height));
+}
+#pc-intro .pc-film{
+  width:var(--film-width);height:var(--film-height);
+  border-width:calc(.5556cqw * var(--film-scale));border-radius:calc(5.5556cqw * var(--film-scale));
+}
+.pc-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff3bd}
+.pc-film video:not([controls]){object-fit:cover}
+.pc-film button{position:static;z-index:1}
+.pc-film button::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.pc-film button>div{transition:scale .22s ease;transform-origin:bottom left}
+.pc-film button:hover>div{scale:1.08}
+.pc-film a{position:relative;margin:auto;background:#241e17;color:#fff;padding:10px 18px;border-radius:25px;font-size:16px}
+/* Fit the whole HOME demonstration below the sticky header. Keep the backdrop
+   full width and give the heading, device and animation one shared scale. */
+#pc-home{
+  --home-ratio:calc(1440 / 1480);
+  --home-width:min(100cqw,calc((100svh - var(--header-height) - 8px) * var(--home-ratio)));
+  height:calc(var(--home-width) / var(--home-ratio));
+}
+#pc-home>div,#pc-home>div>div,#pc-home>div>div>div{height:100%}
+.pc-storefront-frame{
+  position:relative;
+  width:var(--home-width);
+  margin-inline:auto;
+  container-type:inline-size;
+}
+#pc-home .pc-grip>div{
+  box-shadow:none;
+  filter:drop-shadow(0 .35cqw .55cqw #8639091a);
+}
+/* Let the sleeves reach the outer edges even when height limits the frame.
+   The left sleeve ends at the original artboard boundary. */
+.pc-storefront-frame>div:has(>.pc-device){overflow:visible}
+.pc-grip:has(+.pc-grip){overflow:visible;clip-path:inset(0 0 0 -100cqw)}
+.pc-grip:has(+.pc-grip)>div::before{
+  content:"";position:absolute;right:calc(100% - 1px);top:51.85%;width:100%;height:54%;
+  transform-origin:right top;transform:skewY(-14deg);
+  clip-path:polygon(0 0,100% 0,100% 66.67%,0 100%);
+  background:linear-gradient(#e8aa68,#e9af7a 16%,#edaa6c 29%,#f6b488 54%,#f7ac78 67%);
+}
+.pc-hand{transform-origin:13.23% 37.88%;pointer-events:none}
+.pc-touch{opacity:0;pointer-events:none}
+.pc-art .pc-banner,.pc-art .pc-colors{overflow:visible}
+.pc-loop{position:absolute;top:0;left:100%;width:100%;height:100%;display:flex;pointer-events:none}
+.pc-paw{transform-origin:50% 50%;animation:pc-wave 2.4s ease-in-out infinite}
+@keyframes pc-wave{
+  0%,37.5%,87%,100%{transform:rotate(0)}
+  50%{transform:rotate(-16deg)}
+  63%{transform:rotate(-.12deg)}
+  75%{transform:rotate(-13.4deg)}
+  94%{transform:rotate(-1.55deg)}
+}
+.pc-slides{
+  container-type:inline-size;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;
+  --slide-motion:500ms cubic-bezier(.25,.65,.22,1);
+  mask-image:linear-gradient(to right,transparent 1%,black 5% 95%,transparent 99%);
+}
+/* Card centers are 452 units apart on the 1440-unit carousel. */
+.pc-slide{
+  pointer-events:none;transform:translate3d(calc(var(--slot) * 100cqw * 452 / 1440),0,0);
+  transition:transform var(--slide-motion);
+}
+.pc-slide-small,.pc-slide-large,.pc-slide-drawing{position:absolute;inset:0}
+.pc-slide-small{
+  inset-inline:calc(100cqw * 28 / 1440);transform-origin:50% 67.07%;
+  transition:transform var(--slide-motion),opacity var(--slide-motion);
+}
+.pc-current .pc-slide-small{opacity:0;transform:translateY(-1.18cqw) scale(1.14286,1.29193)}
+.pc-slide-small>div{transition:opacity var(--slide-motion)}
+.pc-slide[data-edge=right] .pc-slide-small>div:first-child,
+.pc-slide[data-edge=left] .pc-slide-small>div:last-child{opacity:0}
+.pc-slide-large{
+  transform-origin:50% 64.14%;
+  transition:transform var(--slide-motion),opacity var(--slide-motion);
+}
+.pc-slide:not(.pc-current) .pc-slide-large{opacity:0;transform:translateY(1.18cqw) scale(.875,.774)}
+.pc-slide-drawing{transform-origin:50% 28%;transition:transform var(--slide-motion)}
+.pc-slide:not(.pc-current) .pc-slide-drawing{transform:translateY(4.86cqw) scale(.74336)}
+.pc-slide-copy p{transform-origin:left center;transition:transform var(--slide-motion),color var(--slide-motion)}
+.pc-slide:not(.pc-current) .pc-slide-copy p:first-child{transform:translate(1.528cqw,1.91cqw) scale(.86667);color:#41382f}
+.pc-slide:not(.pc-current) .pc-slide-copy p:last-child{transform:translate(1.528cqw,1.7cqw) scale(.72727);color:#786f64}
+.pc-slide-label p{transform-origin:left center;transition:transform var(--slide-motion),opacity var(--slide-motion),color var(--slide-motion)}
+.pc-slide:not(.pc-current) .pc-slide-label p:first-child{opacity:0}
+.pc-slide:not(.pc-current) .pc-slide-label p:last-child{transform:translate(1.528cqw,-1.667cqw) scale(.93333);color:#796f63}
+.pc-slide-counter{transition:transform var(--slide-motion)}
+.pc-slide:not(.pc-current) .pc-slide-counter{transform:translate(-2.85cqw,-1.32cqw) rotate(-90deg)}
+.pc-slides button>*{pointer-events:none}
+.pc-choose{transition:scale .2s ease,width var(--slide-motion)}
+.pc-choose>div{transition:width var(--slide-motion),background-color var(--slide-motion)}
+.pc-choose:hover{scale:1.12}
+.pc-choose::before{content:"";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);height:max(36px,100%);width:100%}
+.pc-contents{display:contents}
+/* Pin the sheet to the screen edges so fractional scaling cannot expose the scrim. */
+.pc-art .pc-sku-sheet{inset:auto 0 0;width:auto;transform:none}
+/* The white sheet meets the white bezel here. Only clip the outer corners. */
+.pc-screen :has(>div>.pc-sku-sheet){border-bottom-left-radius:0;border-bottom-right-radius:0}
+.pc-screen>button{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
+.pc-view{
+  width:min(94vw,500px);padding:0 clamp(10px,2vw,24px) 22px;
+  border:none;background:#f6f5f2;color:#211b15;overscroll-behavior:contain
+}
+.pc-view-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  min-height:58px;position:sticky;top:0;background:#f6f5f2;z-index:1;
+  font-size:15px;font-weight:500
+}
+.pc-view-bar button{font:400 28px/36px Inter,sans-serif;width:36px;text-align:center}
+.pc-view-port{position:relative;overflow:clip;border-radius:14px}
+.pc-view-port>.pc-art{position:absolute;inset:0 auto 0 0}
+.pc-view-port .pc-screen{position:relative;inset:auto;transform:none;margin:0;width:var(--screen-width);height:100%}
+.pc-view-bar button:hover{color:#ff955c}
+.pet-cloud footer{margin-inline:5rem;border-color:#302c31}
+@media(hover:hover) and (pointer:fine){
+  .pc-screen:has(>button){transition:scale .26s ease}
+  .pc-screen:has(>button:hover){scale:1.012}
+}
+@media(max-width:760px){
+  #pc-home{--home-ratio:calc(390 / 586)}
+  #pc-intro{--film-width:calc(88.7179cqw * var(--film-scale));height:calc(50.0961cqw + var(--film-height))}
+  #pc-intro>div{height:100%}
+  #pc-intro .pc-film{border-width:calc(.6572cqw * var(--film-scale));border-radius:calc(6.1538cqw * var(--film-scale))}
+  .pet-cloud footer{margin-inline:var(--gutter)}
+}
+@media(prefers-reduced-motion:reduce){
+  .pc-art *{transition:none!important;animation:none!important}
+}

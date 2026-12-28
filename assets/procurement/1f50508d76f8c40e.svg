@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="319.565" height="255.652" viewBox="0 0 319.565 255.652" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Moonlight atmosphere" opacity="0.13" filter="url(#filter0_f_0_297)">
+<ellipse cx="159.783" cy="127.826" rx="113.623" ry="81.6667" fill="#E4BB77"/>
+</g>
+<defs>
+<filter id="filter0_f_0_297" x="0" y="0" width="319.565" height="255.652" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="23.0797" result="effect1_foregroundBlur_0_297"/>
+</filter>
+</defs>
+</svg>

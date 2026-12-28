@@ -1,0 +1,30 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="350" height="220.046" viewBox="0 0 350 220.046" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#230;&#138;&#149;&#229;&#189;&#177;">
+<g id="&#230;&#188;&#171;&#229;&#143;&#141;&#229;&#176;&#132;" filter="url(#filter0_f_0_2633)">
+<ellipse cx="175" cy="206.435" rx="162.685" ry="6.80556" fill="#5E608A" fill-opacity="0.16"/>
+</g>
+<g id="&#229;&#186;&#149;&#229;&#186;&#167;&#230;&#142;&#165;&#232;&#167;&#166;&#229;&#189;&#177;" filter="url(#filter1_f_0_2633)">
+<ellipse cx="175" cy="205.625" rx="170.787" ry="2.43056" fill="#353855" fill-opacity="0.27"/>
+</g>
+<g id="&#229;&#186;&#149;&#233;&#157;&#162;&#230;&#154;&#151;&#233;&#131;&#168;" filter="url(#filter2_f_0_2633)">
+<ellipse cx="175" cy="204.653" rx="161.065" ry="1.13426" fill="#191A2D" fill-opacity="0.32"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_2633" x="5.50926" y="192.824" width="338.981" height="27.2222" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="3.40278" result="effect1_foregroundBlur_0_2633"/>
+</filter>
+<filter id="filter1_f_0_2633" x="1.94444" y="200.926" width="346.111" height="9.39815" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="1.13426" result="effect1_foregroundBlur_0_2633"/>
+</filter>
+<filter id="filter2_f_0_2633" x="12.963" y="202.546" width="324.074" height="4.21297" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="0.486111" result="effect1_foregroundBlur_0_2633"/>
+</filter>
+</defs>
+</svg>

@@ -1,0 +1,56 @@
+.clinic-study{position:relative;background:#f3f5f9}
+.clinic-study img{width:100%;height:auto;display:block}
+.wool-study{background:#fff9ee;color:#42251e}
+:is(.wool-study,.yiko-study,.chef-study,.meow-study)[aria-busy=true]+footer{display:none}
+.pc-art .study-retry{margin:auto;padding:24px;font-size:16px}
+.wool-sticker{overflow:hidden;touch-action:manipulation;contain:paint}
+.wool-sticker img{pointer-events:none}
+.wool-study button:focus-visible{outline:2px solid #b64826;outline-offset:2px}
+.wool-study .last-thread button:focus-visible{outline-color:#fff3d5}
+.last-thread{position:relative;aspect-ratio:3/2;background:#2b130f}
+.last-thread video{width:100%;height:100%;object-fit:cover}
+.last-thread button{
+  position:absolute;right:3%;bottom:5%;width:clamp(34px,3vw,46px);aspect-ratio:1;
+  border:1px solid #fff5d590;border-radius:50%;color:#fff5d5;background:#29130982
+}
+.last-thread button svg{display:block;width:50%;margin:auto;fill:currentColor}
+.last-thread button:hover{background:#291309cc}
+/* Preserve the continuous paper color between panels at fractional zoom. */
+.yiko-study{background:#f6f1e8;color:#202d43}
+.yiko-study button:focus-visible{outline-color:#ff9277}
+.yiko-explore::before{content:"";position:absolute;inset:-.8cqw 0}
+.yiko-explore:hover{text-decoration:underline;text-underline-offset:.25em}
+.chef-study{background:#fff;color:#242523}
+.chef-study .pc-panel>div{height:100%}
+.meow-study{background:#f7f2e7;color:#224b45}
+.meow-study .pc-panel>div{height:100%}
+.meow-study .meow-character{display:flex;touch-action:manipulation}
+.meow-character>span:first-child{transition:transform .2s ease}
+.meow-study :is(button,a,.pc-panel):focus-visible{outline:2px solid #b34a36;outline-offset:-3px}
+.meow-study a:focus-visible{outline-color:#f7f2e7}
+.meow-study a:hover{text-decoration:underline;text-underline-offset:.25em}
+.meow-study .study-film{background:#e7f1f5}
+.study-film{overflow:hidden;background:#f6f1e8;isolation:isolate}
+.study-film video{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.study-film button{position:absolute;inset:0;border-radius:inherit;touch-action:manipulation}
+.study-film svg{
+  position:absolute;right:3%;bottom:5%;width:clamp(26px,3cqw,44px);padding:1%;border-radius:50%;
+  color:white;fill:currentColor;background:#202d43b8;opacity:0;transition:opacity .18s ease
+}
+.study-film button:is([data-paused=true],:focus-visible) svg{opacity:1}
+@media(hover:hover){
+  .meow-character:hover>span:first-child{transform:translateY(-1.5%)}
+  .study-film button:hover svg{opacity:1}
+}
+:is(.ichong-saas,.woops,.yiko,.easycook-ip,.meow-eight) footer{margin-inline:5rem;border-color:#302c31}
+.pc-return{display:flex;align-items:center;justify-content:flex-end;height:7rem;font-size:max(14px,1rem)}
+.pc-return .prototype:hover{color:#ff955c}
+@media(max-width:760px){
+  :is(.ichong-saas,.woops,.yiko,.easycook-ip,.meow-eight) footer{margin-inline:var(--gutter)}
+  /* Use the footer's reserved space instead of covering captions and stickers. */
+  #root:has(> :is(.woops,.yiko,.easycook-ip,.meow-eight)){position:relative}
+  :is(.woops,.yiko,.easycook-ip,.meow-eight) + .page-controls{position:absolute}
+  :is(.woops,.yiko,.easycook-ip,.meow-eight):has(.pc-art[aria-busy=true]) + .page-controls{display:none}
+  .pc-return{margin-inline:var(--gutter);height:76px;justify-content:flex-start;font-size:12px;color:#c4c2c8}
+  .last-thread button{left:3%;right:auto}
+}

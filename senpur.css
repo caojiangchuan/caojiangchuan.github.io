@@ -1,0 +1,63 @@
+.senpur .pc-loading{background:linear-gradient(#fcfbff,#d5d2f7);font:700 6vw/1 "DM Sans",Inter,sans-serif;color:#343050}
+.senpur footer{margin-inline:5rem;border-color:#302c31}
+.senpur-study{background:#000;color:#29263a}
+.senpur-study.spm{background:#211f2a}
+.senpur-study .pc-panel{background:#f7f6ff;scroll-margin-top:var(--header-height)}
+.senpur-study .pc-panel+.pc-panel{margin-top:calc(100cqw * 40 / 1440)}
+.senpur-study.spm .pc-panel+.pc-panel{margin-top:calc(100cqw * 6 / 390)}
+.senpur-study .pc-panel:not(.sp-active) *{animation-play-state:paused!important}
+.senpur-study svg{display:block}
+.senpur-study .sp-soften{mask-image:linear-gradient(transparent,#000 78%)}
+@media(min-width:761px){
+  :root[data-card-project=senpur]{--poster-point:50% 42%;--cover-point:52% 46%}
+}
+.senpur-study .sp-film{overflow:clip;background:#161320}
+.sp-film video,.sp-film>button{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.pc-art .sp-film>button{display:flex;align-items:center;justify-content:center}
+.sp-film>button>div,.pc-art .sp-jump{transition:scale .22s ease}
+.pc-art .sp-film>button:hover>div,.pc-art .sp-jump:hover{scale:1.05}
+.pc-art .sp-jump,.pc-art .sp-collect,.pc-art .sp-analyse,.pc-art .sp-history{display:flex}
+.sp-device[role=button]{cursor:zoom-in}
+.sp-device:focus-visible,.senpur-study button:focus-visible,.sp-view button:focus-visible{outline:2px solid #7b52ce;outline-offset:-2px}
+.sp-chosen{background:#efe8fd!important;box-shadow:inset 0 0 0 max(.5px,.04cqw) #a888d7}
+.sp-fade{pointer-events:none}
+.sp-view .sp-fade{display:none}
+
+/* Each phone and its caption travel together. Keep the last desktop label inside the crop. */
+.sp-slides{--pan:calc(-269cqw / 14.4)}
+.spm .sp-slides{--pan:calc(-133cqw / 3.9)}
+.sp-slides>:nth-child(-n+6){animation:sp-pan 6.4s ease-in-out .8s both}
+.spd .sp-slides>:nth-child(6){--pan:calc(-189cqw / 14.4)}
+@keyframes sp-pan{to{translate:var(--pan) 0}}
+.sp-slides .sp-replay{position:absolute;inset:auto 4% 0 auto;width:32%;height:10%;font:500 3.077cqw/1.4 "Noto Sans SC",sans-serif;text-align:right;color:#7555b5}
+.sp-replay>*{display:contents;opacity:1}
+.sp-battery>:last-child,.sp-glow>:last-child{position:absolute;inset:0}
+.sp-battery>:last-child{animation:sp-power 8.64s ease-in-out infinite}
+.sp-glow>:last-child{animation:sp-charge 1.35s ease-in-out .12s infinite alternate both}
+@keyframes sp-power{0%,23.148%,100%{opacity:0}26.852%,96.296%{opacity:1}}
+@keyframes sp-charge{from{opacity:0}to{opacity:1}}
+
+.sp-view.pc-view{width:min(96vw,calc((92dvh - 108px) * .462 + 32px),442px);padding:0 16px;background:#f1eff9;color:#28243a}
+.sp-view .pc-view-bar{background:inherit;min-height:54px}
+.sp-view .pc-view-port{aspect-ratio:320/692.907}
+.sp-view .pc-art{height:100%;color:#29263a}
+.sp-view .pc-art>.sp-device{position:absolute;inset:0 auto auto 0}
+.sp-view .sp-chosen{box-shadow:inset 0 0 0 1px #a888d7}
+.sp-record{display:flex;flex-direction:column;justify-content:center;gap:1em;position:absolute;inset:0;background:#faf9ff;padding:8%;font-size:clamp(10px,1.8dvh,16px)}
+.sp-record img{width:100%;max-height:55%;object-fit:cover;border-radius:12px}
+.sp-record button{padding:.8em;text-align:center;color:white;background:#7555b5;border-radius:10px}
+.sp-pages{display:flex;align-items:center;justify-content:space-between;height:54px;font-size:13px;font-variant-numeric:tabular-nums}
+.sp-pages button{width:44px;height:44px;text-align:center;font-size:22px}
+.sp-view button:not(.sp-record button):hover{color:#7449bc}
+.sp-ears{display:grid;width:100%;background:white;grid-template-columns:1fr 1fr;font:500 calc(100cqw * var(--sp-ratio) * .04)/1.4 "Noto Sans SC",sans-serif;gap:.65em;padding:.95em;border-radius:1em}
+.sp-ears strong{grid-column:span 2}
+.sp-ears button{background:#f6f6fb;padding:.65em 0;border-radius:.7em;text-align:center}
+.sp-ears button[aria-pressed=true]{background:#efe8fd;box-shadow:inset 0 0 0 1px #a888d7}
+@media(max-width:760px){
+  .senpur footer{margin-inline:var(--gutter)}
+}
+@media(prefers-reduced-motion:reduce){
+  .senpur-study .sp-battery>:last-child,.senpur-study .sp-glow>:last-child{display:none}
+  .senpur-study .sp-slides{overflow-x:auto;scrollbar-width:none}
+  .spd .sp-slides>*{margin-left:-21cqw}
+}

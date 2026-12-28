@@ -1,0 +1,69 @@
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(./assets/easycook/poppins-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(./assets/easycook/poppins-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(./assets/easycook/poppins-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:800;font-display:swap;src:url(./assets/easycook/poppins-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:700;font-style:italic;font-display:swap;src:url(./assets/easycook/poppins-latin-700-italic.woff2) format("woff2")}
+@font-face{font-family:"Racing Sans One";font-weight:400;font-display:swap;src:url(./assets/easycook/racing-sans-one-latin-400-normal.woff2) format("woff2")}
+
+.easycook .pc-loading{background:linear-gradient(15deg,#fff8eb,#fff098 70%,#ffe340);font:italic 800 9vw/1 Poppins,Inter,sans-serif;color:white}
+.easycook footer{border-color:#302c31}
+.ec-study,.ec-view .pc-art{background:#fffdf6;color:#242523}
+.ec-study .pc-panel{scroll-margin-top:var(--header-height)}
+.ec-study :is(a,button):focus-visible,.ec-view button:focus-visible{outline:2px solid #cc6400;outline-offset:-2px}
+.ec-study a{transition:filter .18s ease}
+.ec-study a:hover{filter:brightness(.94)}
+@media(min-width:761px){
+  :root[data-card-project=easycook]{--poster-point:54% 52%;--cover-point:67% 49%}
+}
+.ec-study .ec-film>button{display:flex}
+.ec-film video{object-fit:cover;background:#fff4bf}
+.ec-film>button>div{transition:scale .2s;transform-origin:bottom left}
+.ec-film>button:hover>div{scale:1.08}
+.ec-hit{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
+/* The navigation sample has its own 390 × 70 grid on both artboards. */
+.ec-study .ec-tabs{display:flex;container-type:inline-size}
+.ec-tabs>button{
+  position:relative;width:20%;height:100%;flex:none;text-align:center;
+  font:500 2.564103cqw/1.5 "Noto Sans SC","PingFang SC",sans-serif;
+  color:#777971;transition:color .1s var(--ec-select-ease)
+}
+.ec-tabs>button>span{position:absolute;inset:75% 0 auto}
+.ec-tabs>button>svg{position:absolute;width:56.410256%;height:62.857143%;left:21.794872%;top:10.714286%;overflow:visible}
+.ec-tabs>button:not([data-icon=pan])::before{
+  content:"";position:absolute;width:48.717949%;height:45.714286%;top:19.285714%;left:25.641026%;
+  border-radius:3.076923cqw;background:#fff5cc;opacity:0;transition:opacity .1s var(--ec-select-ease)
+}
+.ec-tabs>button[aria-pressed=true],.ec-tabs>button[data-icon=pan]{color:#242523}
+.ec-tabs>button[aria-pressed=true]{font-weight:700}
+.ec-tabs .ec-selected,.ec-tabs .ec-outline{transition:opacity .1s var(--ec-select-ease)}
+.ec-tabs [aria-pressed=true] .ec-outline,.ec-tabs [aria-pressed=false]:not([data-icon=pan]) .ec-selected{opacity:0}
+.ec-tabs>button[aria-pressed=true]::before{opacity:1}
+/* Bound the stroke at the spine when the turning page is only 0.06 units wide. */
+.ec-tabs [data-icon=book] svg{clip-path:inset(18% 0 26.5%)}
+.ec-tabs [data-icon=book] [data-track] path{vector-effect:non-scaling-stroke;stroke-width:.320513cqw}
+.ec-tabs [data-icon=hat] [data-track] path{vector-effect:non-scaling-stroke;stroke-width:.423077cqw}
+.ec-launch>div *{transition-property:left,top,width,height,opacity,transform,border-radius,mask-size,mask-position;transition-duration:var(--ec-duration,.38s);transition-timing-function:cubic-bezier(.32,0,.13,1)}
+.ec-launch[data-step="1"]{--ec-duration:1.35s}
+.ec-launch[data-step="3"]{--ec-duration:.55s}
+.ec-launch[data-step="4"]{--ec-duration:1.6s}
+.ec-study .ec-device>button{cursor:zoom-in}
+.ec-study .ec-rail{overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+.ec-rail .ec-device{scroll-snap-align:center}
+.ec-study .ec-eyes{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+ .ec-study .ec-eyes{animation:ec-blink 3.6s linear infinite}
+ @keyframes ec-blink{0%,55.8%,62.5%,100%{visibility:hidden}55.81%,62.47%{visibility:visible}}
+}
+.ec-view.pc-view{width:min(96vw,calc(39dvh + 24px),456px);min-width:min(94vw,300px);padding-block:0;background:#fffdf6;color:#242523}
+.ec-view .pc-view-bar,.ec-pages{background:#fffdf6;z-index:2}
+.ec-zoom>div{position:absolute;inset:0 auto auto 0}
+.ec-view .pc-art button.ec-nav{display:flex}
+.ec-view .ec-scroll{overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none}
+.ec-actions>button{position:absolute;top:0;height:100%;width:33.3333%}
+.ec-share{position:absolute;inset:1.25% 2.6%;container-type:inline-size;overflow:clip;border-radius:8%;color-scheme:light}
+.ec-share>div>div:first-child{opacity:.48}
+.ec-pages{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;height:50px;font-size:13px}
+.ec-pages button{font-size:22px;width:44px;height:44px;text-align:center}
+.ec-pages button:hover,.ec-view .pc-view-bar button:hover{color:#ae6000}
+.ec-study .ec-paused *{animation-play-state:paused!important}
+.ec-film>button:disabled{opacity:.65;cursor:progress}

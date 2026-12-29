@@ -311,14 +311,11 @@ footer .more em{font-size:max(12px,1.125rem)}
     transform-origin:71% 54%;
     transform:scale(calc(1 + .06 * var(--lens-open)));
   }
-  /* Frame both appointment screens at center, then pan across the scene. */
+  /* Magnify the point under the glass, limiting the empty margins at the edges. */
   .clinic-lens{background:#f4f5fa}
   .clinic-lens .cover-detail{
-    width:54%;height:auto;inset:auto;
-    left:calc(50% + (var(--lens-x) - 50%) * .6);
-    top:calc(50% + (var(--lens-y) - 50%) * .68);
-    translate:-50% -54%;transform-origin:50% 54%;
-    transform:scale(calc(1 + .04 * var(--lens-open)));
+    transform-origin:clamp(23%,var(--lens-x),78%) clamp(32%,var(--lens-y),65%);
+    transform:scale(calc(1 + .6 * var(--lens-open)));
   }
   /* Frame the raised yarn and face together, with a little travel inside the glass. */
   .woops-lens{background:radial-gradient(circle at 52% 50%,#bb683f,#562a20 53%,#301410)}

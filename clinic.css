@@ -4,13 +4,42 @@
 .clinic-study>section>img{position:absolute;inset:0;display:block;width:100%;height:100%}
 .clinic-study button{position:absolute;cursor:pointer;padding:0;border:none;background:transparent}
 .clinic-study button:focus-visible{outline:2px solid #116aff;outline-offset:1px}
-.clinic-nav{left:6.2654%;top:32.44%;height:58.745%;width:3.2%;overflow:hidden;border-radius:0.45vw}
-.clinic-nav img{display:block;height:100%;width:auto;max-width:none;opacity:0}
-.clinic-nav[aria-expanded=true]{width:8.4%}
-.clinic-nav[aria-expanded=true] img{opacity:1}
-@media (prefers-reduced-motion:no-preference){
-  .clinic-nav{transition:width .2s ease}
-  .clinic-nav img{transition:opacity .15s ease}
+.clinic-payments{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* The split moves through the gap between the rail and the customer area.
+   Only the upper tabs and appointment table reflow. The calendar stays fixed. */
+.clinic-workspace{
+  position:absolute;left:calc(80 / 1440 * 100%);top:calc(296 / 944 * 100%);
+  width:calc(920 / 1440 * 100%);height:calc(575 / 944 * 100%);
+  --split:calc(61 / 920 * 100%);--tabs:calc(47 / 575 * 100%);
+}
+.clinic-workspace[data-open=true]{--split:calc(127.444 / 920 * 100%)}
+.clinic-region{position:absolute;overflow:hidden;pointer-events:none}
+.clinic-region img{position:absolute;left:0;top:0;max-width:none}
+.clinic-region img+img{opacity:0}
+.clinic-workspace[data-open=true] .clinic-region img+img{opacity:1}
+.clinic-rail{inset:0 auto 0 0;width:var(--split)}
+.clinic-tabs{left:var(--split);right:0;top:0;height:var(--tabs)}
+.clinic-table{left:var(--split);right:calc(244 / 920 * 100%);top:var(--tabs);bottom:0}
+.clinic-rail-target{
+  position:absolute;top:calc(10.222 / 575 * 100%);bottom:calc(10.222 / 575 * 100%);
+  left:calc(10.222 / 920 * 100%);width:calc(var(--split) - 6.6944 / 920 * 100%);
+}
+.clinic-nav{left:0;top:1.61%;height:4.84%;width:100%}
+.clinic-nav img{
+  position:absolute;right:0;top:0;height:100.63%;width:auto;
+  transform:translateX(7.8%);opacity:0;pointer-events:none
+}
+.clinic-rail-target:hover .clinic-nav[aria-expanded=false] img:first-child,
+.clinic-rail-target:hover .clinic-nav[aria-expanded=true] img:last-child,
+.clinic-nav[aria-expanded=false]:focus-visible img:first-child,
+.clinic-nav[aria-expanded=true]:focus-visible img:last-child{opacity:1}
+@media(hover:none){
+  .clinic-nav[aria-expanded=false] img:first-child,.clinic-nav[aria-expanded=true] img:last-child{opacity:1}
+}
+@media(prefers-reduced-motion:no-preference){
+  .clinic-rail,.clinic-rail-target{transition:width 160ms ease-out}
+  .clinic-tabs,.clinic-table{transition:left 160ms ease-out}
+  .clinic-region img+img,.clinic-nav img{transition:opacity 120ms ease-out}
 }
 /* Coordinates relative to the AI workbench in the two source artboards. */
 .clinic-ai{position:absolute;left:8.333333%;top:24.89196%;width:83.333333%;aspect-ratio:1200/798}

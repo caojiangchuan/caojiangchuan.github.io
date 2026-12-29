@@ -1,0 +1,93 @@
+/* WORK • desktop cover layers. One em here equals one design pixel. */
+.work-motion{display:none}
+@media (min-width:761px) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  .cover:has(.work-motion){container-type:inline-size}
+  .cover:has(.work-motion)>img.cover-base{display:none}
+  .work-motion{display:block;font-size:calc(100cqw / 437.333);white-space:nowrap;text-align:left}
+  .work-motion span{position:absolute;display:block}
+  .work-motion:not([data-running]) *{animation-play-state:paused!important}
+}
+
+.senpur-index{
+  inset:0;color:#252336;font-family:"Noto Sans SC","PingFang SC",sans-serif;
+  background:
+    url(./assets/work-covers/orbit-back.svg) 0 0/100% 100% no-repeat,
+    url(./assets/work-covers/senpur-white.svg) -85.96em -18.823em/294.82em 237.59em no-repeat,
+    url(./assets/work-covers/senpur-blue.svg) -8.8em 63.9em/249.16em 184.21em no-repeat,
+    url(./assets/work-covers/senpur-violet.svg) 92.65em 7.82em/332.84em 317.17em no-repeat,
+    linear-gradient(#fcfbff,#f4f3ff 40%,#d9d8ff 76%,#d5d2f7)
+}
+.senpur-device{
+  width:165.753em;height:351.914em;left:50%;top:50%;
+  transform:translate(calc(-50% + 14.32em),calc(-50% + 66.78em)) rotate(-14deg);
+  background:#26242b;border-radius:17.342em;box-shadow:2.668em 6.003em 12.006em -2.001em #5c498536
+}
+.senpur-display{
+  inset:3em;border-radius:14.341em;overflow:clip;
+  background:url(./assets/work-covers/screen-brand.svg) 48.99em 312.04em/61.77em 8.733em no-repeat,#f8f9ff
+}
+.senpur-light{
+  left:-54.74em;top:-38.77em;width:282.224em;height:339.947em;transform:scaleX(-1);
+  mask:url(./assets/work-covers/screen-mask.svg) 62.493em 38.77em/238.688em 374.283em no-repeat;
+  background:url(./assets/work-covers/screen-light.svg) center/146.86% 138.9% no-repeat
+}
+.senpur-badge{
+  inset:0;background:
+    url(./assets/work-covers/screen-wave.svg) 103.44em 120.27em/6.97em 5.69em no-repeat,
+    url(./assets/work-covers/screen-sticker.svg) 95.64em 113.1em/22.58em 22.58em no-repeat,
+    url(./assets/work-covers/screen-glass.svg) 44.3em 68.8em/71.142em 71.142em no-repeat,
+    url(./assets/work-covers/screen-shadow.svg) 48.35em 139.3em/59.85em 11.08em no-repeat,
+    url(./assets/work-covers/screen-signal.svg) 125.247em 7.53em/7.242em 4.544em no-repeat,
+    url(./assets/work-covers/screen-wifi.svg) 134.617em 7.38em/6.532em 4.686em no-repeat
+}
+.senpur-battery{right:7.09em;top:7.38em;width:9.372em;height:4.828em;border-radius:1.136em;
+  box-shadow:inset 0 0 0 .426em #0006;background:linear-gradient(black,black) center/7.668em 3.124em no-repeat}
+.senpur-battery::after{content:"";position:absolute;right:-.99em;top:1.562em;width:.566em;height:1.704em;background:url(./assets/work-covers/screen-cap.svg) center/contain}
+.senpur-status{top:1em;left:2em;color:black;font-size:6.39em;line-height:1.1;font-weight:700}
+.senpur-screen-title,.senpur-screen-caption{left:0;width:100%;text-align:center}
+.senpur-screen-title{top:10.73em;font:bold 14.91em/1.343 "Noto Sans SC",sans-serif;color:#282941}
+.senpur-screen-caption{top:30.75em;font-size:5.964em;color:#5e667f}
+.senpur-fade{
+  inset:auto 0 0;height:42em;
+  background:linear-gradient(#e7e6ff00,#deddfc27 28%,#dddcfab0 70%,#dcd9faf5)
+}
+.senpur-fade::before{
+  content:"";position:absolute;inset:0;backdrop-filter:blur(4.1em);
+  mask-image:linear-gradient(transparent,#000 65%)
+}
+.senpur-orbit{inset:0;background:url(./assets/work-covers/orbit-front.svg) center/100% 100%}
+.senpur-sign{left:18em;top:17em;width:78em;height:14.857em;background:url(./assets/gallery/4--cf3ff.webp) center/contain no-repeat}
+.senpur-edition{right:2.736em;top:2.686em;font:bold 6.7em/1.49 "DM Sans",sans-serif;color:#494064;letter-spacing:.164em}
+.senpur-heading{left:1.2em;top:12.067em;font-size:15.828em;font-weight:700;line-height:1.333;letter-spacing:-.05556em}
+.senpur-heading b{display:block;font-size:1.5555em;line-height:1.25}
+.senpur-devices{top:29.176em;left:2.235em;font:8.5em/1.294 "DM Sans",sans-serif;color:#645e75}
+.senpur-footer{left:2.4em;right:2.444em;bottom:1.733em;color:#6f6980;font-size:7.5em;line-height:1.333;font-weight:500}
+.senpur-footer span{top:0;right:0}
+.senpur-tags{inset:0}
+.senpur-tags>span{
+  height:17.16em;border-radius:10em;background:linear-gradient(#ffffffa6,#ffffff38);backdrop-filter:blur(2.925em);
+  box-shadow:inset 0 0 0 .507em #ffffffd6,0 1.17em 3.9em -1.17em #7260a612;
+  animation:senpur-float 10s linear infinite
+}
+.senpur-tags>span>span{width:100%;text-align:center;color:#433c5b;font-size:7.8em;font-weight:500;line-height:2.1}
+@keyframes senpur-float{from{transform:translateY(0)}to{transform:translateY(1em)}}
+.senpur-tags>span:nth-child(1){
+  left:40em;top:122em;width:52.65em;
+  animation-timing-function:linear(0 0%,0.186 1%,0.359 2%,0.516 3%,0.656 4%,0.777 5%,0.877 6%,0.953 7%,1.005 8%,1.03 9%,1.032 9.36%,1.025 10%,0.99 11%,0.927 12%,0.838 13%,0.727 14%,0.596 15%,0.447 16%,0.284 17%,0.11 18%,-0.074 19%,-0.264 20%,-0.264 100%)
+}
+.senpur-tags>span:nth-child(2){
+  right:44.34em;top:177em;width:54.99em;
+  animation-timing-function:linear(0 0%,-0.123 1%,-0.27 2%,-0.438 3%,-0.622 4%,-0.82 5%,-1.029 6%,-1.245 7%,-1.466 8%,-1.688 9%,-1.908 10%,-2.123 11%,-2.329 12%,-2.523 13%,-2.703 14%,-2.865 15%,-3.006 16%,-3.122 17%,-3.21 18%,-3.268 19%,-3.292 20%,-3.292 100%)
+}
+.senpur-tags>span:nth-child(3){
+  right:27.73em;top:247em;width:54.6em;
+  animation-timing-function:linear(0 0%,-0.015 0.96%,-0.015 1%,0.006 2%,0.064 3%,0.156 4%,0.279 5%,0.428 6%,0.601 7%,0.794 8%,1.004 9%,1.228 10%,1.461 11%,1.701 12%,1.944 13%,2.187 14%,2.427 15%,2.66 16%,2.882 17%,3.091 18%,3.283 19%,3.454 20%,3.454 100%)
+}
+.senpur-tags>span:nth-child(4){
+  right:75.34em;top:123em;width:54.99em;opacity:.9;filter:blur(.205em);
+  animation-timing-function:linear(0 0%,-0.181 1%,-0.356 2%,-0.522 3%,-0.678 4%,-0.822 5%,-0.952 6%,-1.065 7%,-1.159 8%,-1.233 9%,-1.285 10%,-1.312 11%,-1.316 11.52%,-1.313 12%,-1.285 13%,-1.232 14%,-1.156 15%,-1.059 16%,-0.944 17%,-0.812 18%,-0.668 19%,-0.512 20%,-0.512 100%)
+}
+.senpur-tags>span:nth-child(5){
+  right:28.34em;top:83em;width:54.99em;opacity:.82;filter:blur(.4em);
+  animation-timing-function:linear(0 0%,0.066 1%,0.128 2%,0.188 3%,0.244 4%,0.297 5%,0.347 6%,0.392 7%,0.434 8%,0.471 9%,0.505 10%,0.533 11%,0.558 12%,0.577 13%,0.592 14%,0.602 15%,0.606 16%,0.606 16.32%,0.605 17%,0.598 18%,0.585 19%,0.567 20%,0.567 100%)
+}

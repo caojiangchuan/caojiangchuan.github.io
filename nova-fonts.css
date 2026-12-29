@@ -1,0 +1,17 @@
+@font-face{font-family:"Noto Sans SC";src:url(./assets/noto-sans-sc-61-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+6be1}
+@font-face{font-family:"Noto Sans SC";src:url(./assets/noto-sans-sc-104-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+54d1}
+@font-face{font-family:"Noto Sans SC";src:url(./assets/noto-sans-sc-107-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+81c2}
+@font-face{font-family:"Noto Sans SC";src:url(./assets/noto-sans-sc-108-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+659c,U+7f69,U+8f74}
+@font-face{font-family:"Noto Sans SC";src:url(./assets/noto-sans-sc-110-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+503e}
+@font-face{font-family:"Noto Sans SC";src:url(./assets/noto-sans-sc-111-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+6446,U+6ce1,U+78e8,U+795d,U+80f6}
+@font-face{font-family:"Noto Sans SC";src:url(./assets/noto-sans-sc-113-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+5c3e,U+900f}
+@font-face{font-family:"Noto Sans SC";src:url(./assets/noto-sans-sc-114-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+4f11,U+5e86}
+@font-face{font-family:"Noto Sans SC";src:url(./assets/noto-sans-sc-115-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+5df4,U+7a76,U+7b54}
+@font-face{font-family:"Noto Sans SC";src:url(./assets/noto-sans-sc-117-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+7136}
+@font-face{font-family:"Noto Sans SC";src:url(./assets/noto-sans-sc-118-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+8bba}
+@font-face{font-family:"Unbounded";src:url(./assets/nova/unbounded-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Caveat";src:url(./assets/nova/caveat-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(./assets/nova/instrument-serif-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(./assets/nova/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(./assets/nova/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:Manrope;font-weight:800;src:url(./assets/gallery/manrope-latin-wght-normal.woff2) format("woff2");font-display:swap}

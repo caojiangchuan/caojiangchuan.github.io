@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="342" height="280" viewBox="0 0 342 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse id="Finish / Feathered seasonal glow" cx="171" cy="140" rx="171" ry="140" fill="url(#paint0_radial_0_4)"/>
+<defs>
+<radialGradient id="paint0_radial_0_4" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(171 140) scale(171 140)">
+<stop stop-color="#81A5CD" stop-opacity="0.66"/>
+<stop offset="0.27" stop-color="#81A5CD" stop-opacity="0.48"/>
+<stop offset="0.55" stop-color="#81A5CD" stop-opacity="0.22"/>
+<stop offset="0.8" stop-color="#81A5CD" stop-opacity="0.045"/>
+<stop offset="1" stop-color="#81A5CD" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

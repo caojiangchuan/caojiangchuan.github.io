@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="525.793" height="525.793" viewBox="0 0 525.793 525.793" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle id="Paper / Reflector" cx="262.896" cy="262.896" r="262.896" fill="url(#paint0_linear_0_7)"/>
+<defs>
+<linearGradient id="paint0_linear_0_7" x1="262.896" y1="0" x2="262.896" y2="525.793" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="0.44" stop-color="#E8F8F6"/>
+<stop offset="0.57" stop-color="#E1F6F4" stop-opacity="0.92"/>
+<stop offset="0.68" stop-color="#DCF4F1" stop-opacity="0.6"/>
+<stop offset="0.76" stop-color="#D7F3F0" stop-opacity="0.24"/>
+<stop offset="0.825" stop-color="#D4F2EF" stop-opacity="0.045"/>
+<stop offset="0.87" stop-color="#D2F1EE" stop-opacity="0"/>
+<stop offset="1" stop-color="#CBEFEB" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

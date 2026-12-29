@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="335.077" height="335.077" viewBox="0 0 335.077 335.077" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Lavender Ambient Wash" filter="url(#filter0_f_0_182)">
+<circle cx="167.538" cy="167.538" r="80.1936" fill="#9AC9FD"/>
+</g>
+<defs>
+<filter id="filter0_f_0_182" x="0" y="0" width="335.077" height="335.077" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="43.6725" result="effect1_foregroundBlur_0_182"/>
+</filter>
+</defs>
+</svg>

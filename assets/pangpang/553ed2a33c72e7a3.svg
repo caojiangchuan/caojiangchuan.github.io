@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="177.174" height="152.37" viewBox="0 0 177.174 152.37" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse id="Soft ambient / pangpangPink" cx="88.587" cy="76.1848" rx="88.587" ry="76.1848" fill="url(#paint0_radial_0_5)"/>
+<defs>
+<radialGradient id="paint0_radial_0_5" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(88.587 76.1848) scale(88.587 76.1848)">
+<stop stop-color="#F78C96" stop-opacity="0.13"/>
+<stop offset="0.5" stop-color="#F78C96" stop-opacity="0.05"/>
+<stop offset="1" stop-color="#F78C96" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

@@ -1,0 +1,45 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="51.7417" height="51.7417" viewBox="0 0 51.7417 51.7417" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Silver  /  &#231;&#187;&#134;&#229;&#147;&#145;&#229;&#133;&#137;">
+<circle cx="25.8708" cy="25.8708" r="25.8708" fill="#C7CED0"/>
+<circle cx="25.8708" cy="25.8708" r="25.8708" fill="url(#paint0_radial_0_211)"/>
+<circle cx="25.8708" cy="25.8708" r="25.8708" fill="url(#paint1_radial_0_211)"/>
+<circle cx="25.8708" cy="25.8708" r="25.8708" fill="url(#paint2_radial_0_211)"/>
+<circle cx="25.8708" cy="25.8708" r="25.8708" fill="url(#paint3_radial_0_211)"/>
+<circle cx="25.8708" cy="25.8708" r="25.6563" stroke-width="0.429077" stroke="url(#paint4_linear_0_211)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_211" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(14.4359 10.3483) scale(44.7566 45.3775)">
+<stop stop-color="#050706" stop-opacity="0"/>
+<stop offset="0.255" stop-color="#050706" stop-opacity="0"/>
+<stop offset="0.42" stop-color="#050706" stop-opacity="0.038"/>
+<stop offset="0.6" stop-color="#050706" stop-opacity="0.179"/>
+<stop offset="0.736" stop-color="#050706" stop-opacity="0.329"/>
+<stop offset="0.869" stop-color="#050706" stop-opacity="0.457"/>
+<stop offset="0.96" stop-color="#050706" stop-opacity="0.422"/>
+<stop offset="1" stop-color="#050706" stop-opacity="0.395"/>
+</radialGradient>
+<radialGradient id="paint1_radial_0_211" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(15.833 12.6767) scale(28.251 27.7336)">
+<stop stop-color="white" stop-opacity="0.228"/>
+<stop offset="0.23" stop-color="#FFFFFE" stop-opacity="0.176"/>
+<stop offset="0.53" stop-color="#FDFDFB" stop-opacity="0.08"/>
+<stop offset="0.82" stop-color="#FEFEFE" stop-opacity="0.016"/>
+<stop offset="1" stop-color="#FCFDFD" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint2_radial_0_211" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(39.1167 54.5357) scale(26.647 16.6608)">
+<stop stop-color="#D6E8E7" stop-opacity="0.139"/>
+<stop offset="0.49" stop-color="#DAEBED" stop-opacity="0.062"/>
+<stop offset="1" stop-color="#D5ECED" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint3_radial_0_211" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(25.8708 25.8708) scale(25.9743)">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="0.86" stop-color="white" stop-opacity="0"/>
+<stop offset="0.953" stop-color="white" stop-opacity="0.025"/>
+<stop offset="1" stop-color="#FEFFFF" stop-opacity="0.1"/>
+</radialGradient>
+<linearGradient id="paint4_linear_0_211" x1="19.2637" y1="-4.22861" x2="32.478" y2="55.9703" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.27"/>
+<stop offset="0.45" stop-color="white" stop-opacity="0.045"/>
+<stop offset="1" stop-color="white" stop-opacity="0.09"/>
+</linearGradient>
+</defs>
+</svg>

@@ -72,7 +72,8 @@ footer small{margin-left:16.525rem}
 footer .more{font-size:max(12px,1rem);line-height:1.875rem;margin-left:auto}
 footer .more em{font-size:max(12px,1.125rem)}
 :is(.home,.project-detail) footer small{margin-left:0}
-:is(.home,.project-detail) footer .more{display:flex;align-items:center;gap:.25em;min-height:44px}
+footer .more{display:flex;align-items:center;gap:.25em;min-height:44px}
+.work footer .more{margin-right:56px}
 .page-controls{
   position:fixed;z-index:12;right:30px;bottom:40px;
   display:flex;flex-direction:column;gap:8px;pointer-events:none;
@@ -241,7 +242,7 @@ footer .more em{font-size:max(12px,1.125rem)}
 
 /* Work index */
 @media(min-width:761px){
-  .work :is(.work-intro,.cards,.end-row,footer){margin-inline:var(--nav-inset)}
+  .work :is(.work-intro,.cards,footer){margin-inline:var(--nav-inset)}
 }
 .work-intro{margin:0 2.5rem 2.5rem;display:flex;align-items:end;justify-content:space-between;padding:1.5rem 0;box-shadow:inset 0 -1px #333137}
 .work-intro h1{font-size:9.75rem;line-height:10.25rem;letter-spacing:-0.659375rem;min-width:30rem;position:relative}
@@ -254,7 +255,7 @@ footer .more em{font-size:max(12px,1.125rem)}
 .filters small{color:#a09da8;min-width:1.125rem}
 .filters [aria-current]{color:#fff;background:linear-gradient(#d55318,#b83a09);box-shadow:inset 0 0 0 1px #ff9461}
 .filters [aria-current] small{color:#ffe6d6}
-.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:4rem 1.5rem;margin:0 2.5rem}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:4rem 1.5rem;margin:0 2.5rem 4rem}
 @media(min-width:600px){
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -303,6 +304,10 @@ footer .more em{font-size:max(12px,1.125rem)}
     left:-1.6%;
     transform:scale(calc(1 + .07 * var(--lens-open)));
   }
+  /* Magnify the feeding scene around the shared pointer position. */
+  .cover-detail.pangpang-feeding{
+    transform:scale(calc(1 + .6 * var(--lens-open)));
+  }
   /* Center the pair in the glass, leaving the moon and bridge to explore on the left. */
   .cover-detail.meow-night{
     height:auto;inset:auto;
@@ -322,13 +327,11 @@ footer .more em{font-size:max(12px,1.125rem)}
     transform-origin:clamp(23%,var(--lens-x),78%) clamp(32%,var(--lens-y),65%);
     transform:scale(calc(1 + .6 * var(--lens-open)));
   }
-  /* Frame the raised yarn and face together, with a little travel inside the glass. */
+  /* Keep the face centered on the cover and magnify the detail under the pointer. */
   .woops-lens{background:radial-gradient(circle at 52% 50%,#bb683f,#562a20 53%,#301410)}
   .woops-lens .cover-detail{
-    width:44%;height:auto;inset:auto;
-    left:calc(50% + (var(--lens-x) - 50%) * .68);
-    top:calc(50% + (var(--lens-y) - 50%) * .6);
-    translate:-47% -40%;transform-origin:47% 40%;
+    width:90%;height:auto;inset:50% auto auto 50%;
+    translate:-47% -53%;
   }
   .lens-glass{
     display:block;position:absolute;left:var(--lens-x);top:var(--lens-y);width:55%;aspect-ratio:1;
@@ -356,10 +359,8 @@ footer .more em{font-size:max(12px,1.125rem)}
   .card-text p{font-size:13px;line-height:1.6;text-wrap:pretty}
   .card-text small{font-size:11px;letter-spacing:.1px;line-height:1.5}
 }
-.end-row,.profile-end,.notes-end{display:flex;align-items:center;justify-content:space-between}
-.end-row,.profile-end{margin:0 2.5rem;font-size:max(12px,0.875rem);line-height:1.5rem}
-.end-row{padding:4rem 0 5rem}
-.end-row small{color:#b7b3be}
+.profile-end,.notes-end{display:flex;align-items:center;justify-content:space-between}
+.profile-end{margin:0 2.5rem;font-size:max(12px,0.875rem);line-height:1.5rem}
 
 /* About */
 .about{background:var(--ink)}
@@ -492,7 +493,7 @@ dialog:has(>.preview){border-color:transparent}
   .bio ul,.years>div{font-size:13px}
   .career h3,.notes-grid h3{line-height:1.4}
   .notes-grid p{font-size:12px}
-  .end-row,.profile-end,.years-label,small,.label,.eyebrow{line-height:1.5}
+  .profile-end,.years-label,small,.label,.eyebrow{line-height:1.5}
   .filters{gap:.375rem}
   .filters a{min-height:40px;padding-inline:.65rem;gap:.375rem;font-size:clamp(12px,1.3vw,14px)}
   .nav-space{min-height:92px}
@@ -560,9 +561,9 @@ dialog:has(>.preview){border-color:transparent}
  .filters::-webkit-scrollbar{display:none}
  .filters a{flex:none;padding:6px 8px;line-height:21px;gap:3px;font-size:11px}
  .filters small{min-width:0;font-size:9px}
- .cards{margin:0 var(--gutter);gap:28px 12px}
+ .cards{margin:0 var(--gutter) 28px;gap:28px 12px}
  .cover{border-radius:5px}
- .end-row,.profile-end{font-size:13px;padding:26px 0 40px;margin:0 var(--gutter)}
+ .profile-end{font-size:13px;padding:26px 0 40px;margin:0 var(--gutter)}
  .portrait{height:117.18vw;min-height:382px}
  .portrait-image{background:linear-gradient(var(--ink),transparent 13%,transparent 38%,var(--ink) 83%),linear-gradient(to right,var(--ink) 14%,transparent 47%),url(assets/profile.webp) right -4.36vw top -26.15vw/89.74vw auto no-repeat}
  .hello{top:54.87vw;bottom:auto;left:var(--gutter);gap:3vw}

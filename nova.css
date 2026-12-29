@@ -1,0 +1,106 @@
+/* The shared lens supplies the clip, pointer position and zoom origin. */
+@media (hover:hover) and (pointer:fine) and (forced-colors:none){
+  .cover-detail.nova-roles{
+    overflow:hidden;
+    /* Frame Explorer at the midpoint, then pan across to Service on the left. */
+    translate:clamp(-20%,max(28% - var(--lens-x),(var(--lens-x) - 86%) * .55),0%) 0;
+    transform:scale(calc(1 + .24 * var(--lens-open)));
+    background:
+      radial-gradient(ellipse 13% 2.6% at 29% 80%,#062c2b70,transparent),
+      radial-gradient(ellipse 10% 2.1% at 72% 90%,#062c2b66,transparent),
+      radial-gradient(ellipse 50% 49% at 82% 76%,#64d3bff0,#1f877f91 66%,transparent),
+      radial-gradient(ellipse 48% 46% at 82% 4%,#8ee7d5d9,#209e9094 50%,transparent),
+      radial-gradient(ellipse 62% 64% at 32% 44%,#c4f4eb,#58c8b7e0 45%,#19827875 80%,transparent),
+      linear-gradient(#0f302f,#16615f 62%,#092b2b)
+  }
+  .nova-roles::before{
+    content:"NOVA";position:absolute;left:-5%;top:32%;
+    font:700 31.63cqw/1 Unbounded,sans-serif;letter-spacing:-.07em;
+    color:transparent;-webkit-text-stroke:.16cqw #b4f2e545
+  }
+  .nova-roles img{position:absolute;aspect-ratio:1;height:auto;filter:drop-shadow(0 1.8cqw 1.5cqw #0825242e)}
+  .nova-roles img:first-child{width:49.58%;left:4%;top:6%}
+  .nova-roles img:last-child{width:38.19%;left:51.5%;top:33%}
+}
+
+.nova-study{background:#09191b;color:#161616}
+.nova-study .pc-panel:focus{outline:none}
+.nova-study .pc-panel>div{height:100%}
+.nova-study button:focus-visible,.nv-controls input:focus-visible{outline:2px solid #3ec8b6;outline-offset:2px}
+.nova-menu{display:none}
+@media(max-width:760px){
+  .nova-menu{display:block;margin-right:-10px}
+  .nova-menu>button{display:grid;width:44px;height:44px;place-items:center}
+  .nova-menu svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.6}
+  .nova-links{position:absolute;top:100%;left:0;width:100%;display:flex;padding:0 var(--gutter);background:var(--bg);border-top:1px solid #fff2}
+  .nova-links button{flex:1;text-align:center;font-size:13px;height:50px}
+  .nova:has(.nova-study[aria-busy=true]) .nova-menu{visibility:hidden}
+}
+
+.nv-float,.nv-action{touch-action:manipulation;border-radius:40%;user-select:none}
+.nova-study :is(.nv-float,.nv-action){overflow:visible}
+.nova-study button:disabled{cursor:default;opacity:1}
+.nv-float>*,.nv-action>*{pointer-events:none}
+.nv-float>*{
+  animation:nova-float calc(var(--tempo) + 35ms) ease-in-out infinite alternate;
+  animation-play-state:paused
+}
+.nv-float[data-running=true]>*{animation-play-state:running}
+.nv-float>:nth-child(-n+3){animation-name:nova-ripple}
+.nv-float>:nth-child(1){--scale:1.105;--alpha:.26}
+.nv-float>:nth-child(2){--scale:1.085;--alpha:.49}
+.nv-float>:nth-child(3){--scale:1.065;--alpha:.75}
+.nv-float>:nth-child(4),.nv-float>:nth-child(5){animation-name:nova-shadow}
+@keyframes nova-float{0%,1.77%{transform:none}100%{transform:var(--pose)}}
+@keyframes nova-ripple{0%,1.77%{opacity:1;transform:none}100%{opacity:var(--alpha);transform:scale(var(--scale))}}
+@keyframes nova-shadow{0%,1.77%{opacity:1;transform:none}100%{opacity:.58;transform:scale(.84,.87)}}
+.nv-action>*{transition:transform var(--tempo) cubic-bezier(0,0,.2,1),opacity var(--tempo) ease-out}
+.nv-action:is(:focus-visible,[data-active=true])>:last-child{transform:var(--pose)}
+.nv-action:is(:focus-visible,[data-active=true])>:not(:last-child){transform:scale(.84,.87);opacity:.19}
+.nv-action:is(:focus-visible,[data-active=true])>:nth-last-child(2){opacity:.08}
+@media(hover:hover){
+  .nv-action:enabled:hover>:last-child{transform:var(--pose)}
+  .nv-action:enabled:hover>:not(:last-child){transform:scale(.84,.87);opacity:.19}
+  .nv-action:enabled:hover>:nth-last-child(2){opacity:.08}
+}
+.nv-farewell,.nv-farewell>img,.nv-farewell>span:first-of-type img{position:absolute;inset:0;width:100%;height:100%}
+.nv-farewell{filter:drop-shadow(0 1.45cqw 1.25cqw #00191a38)}
+.nv-farewell>span:first-of-type img:last-child{opacity:0}
+/* Positions on the original 1650 × 1264 render. One frame is 1/13 of the strip. */
+.nv-hand{position:absolute;overflow:clip;left:3.63636%;top:31.64557%;width:24.24242%;aspect-ratio:1;filter:drop-shadow(.5cqw .7cqw .5cqw #0003)}
+.nv-hand img{display:block;width:1300%;height:100%;transform:translateX(-46.153846%)}
+@media(prefers-reduced-motion:reduce){
+  .nv-float>*{animation:none}
+  .nv-action>*{transition:none;transform:none!important}
+}
+
+/* Play inside the drawn tablet. The controls scale against its screen. */
+.nova-study .nv-film{container-type:inline-size;cursor:auto;color:#0b3b39}
+.nv-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;cursor:pointer}
+.nv-film>a{position:absolute;inset:0 0 17%;display:grid;place-items:center;background:#f6f6f2;font-size:max(13px,2cqw)}
+.nv-controls{
+  position:absolute;bottom:5%;left:4%;width:92%;display:flex;align-items:center;gap:1.65cqw;
+  font:500 max(10px,1.5625cqw)/1 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums
+}
+.nv-controls button{
+  display:grid;place-items:center;flex:none;width:max(26px,4cqw);aspect-ratio:1;border-radius:50%;
+  touch-action:manipulation
+}
+.nv-controls svg{display:block;fill:currentColor;width:58%}
+.nv-controls button:hover{color:#108a85;background:#e1eeeb}
+.nv-controls .nv-play{color:#fff;background:#108a85;width:max(26px,5cqw)}
+.nv-controls .nv-play:hover{background:#0b6763;color:white}
+.nv-controls input{
+  appearance:none;-webkit-appearance:none;border:0;margin:0;padding:0;cursor:pointer;min-width:0;flex:1;
+  height:max(26px,4.5cqw);background:linear-gradient(to right,#108a85 var(--progress,0%),#c9dbd6 var(--progress,0%)) center/max(100%,1px) max(2px,.32cqw) no-repeat
+}
+.nv-controls input::-webkit-slider-thumb{appearance:none;width:max(9px,1.25cqw);aspect-ratio:1;border-radius:50%;background:#108a85}
+.nv-controls input::-moz-range-thumb{width:max(9px,1.25cqw);height:max(9px,1.25cqw);border:none;border-radius:50%;background:#108a85}
+@container (max-width:500px){
+  .nv-controls{bottom:0;gap:1.3cqw}
+  .nv-controls button::after{content:"";position:absolute;width:30px;height:38px}
+}
+.nova-study .nv-film:fullscreen{transform:none;display:grid;place-items:center;background:#09191b}
+.nv-film:fullscreen video{height:100%;max-height:100dvh}
+.nv-film:fullscreen .nv-controls{padding:8px 18px;background:#f6f6f2f5;border-radius:50px;font-size:clamp(12px,1.5cqw,19px)}
+.nv-film:fullscreen button{width:clamp(30px,4cqw,50px)}

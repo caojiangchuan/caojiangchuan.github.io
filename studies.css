@@ -1,5 +1,32 @@
 .wool-study{background:#fff9ee;color:#42251e}
-:is(.wool-study,.yiko-study,.chef-study,.meow-study)[aria-busy=true]+footer{display:none}
+.yupinxian-study{background:#faf6ee;color:#302a27}
+.yupinxian-study .pc-panel>div{height:100%}
+.lxj-study{background:#f5f2eb;color:#261c19;--lxj-hairline:-1px}
+@media(min-resolution:2dppx){.lxj-study{--lxj-hairline:-.5px}}
+.ulike-study{background:#f6f5ef;color:#29332f;--ulike-guide:-.5px}
+.jiangjiang-study{background:#fff9ee;color:#241710}
+.campaign-study{background:white;color:#101114}
+.solar-study{background:#f6f3eb;color:#23352f}
+.yunxiange-study{background:#0e0d0c;color:#f0e5d4}
+.campaign-study .pc-panel:first-of-type{background:#101114}
+.solar-study button.study-jump{display:flex;touch-action:manipulation}
+.campaign-study button.study-jump{touch-action:manipulation}
+:is(.campaign-study,.solar-study) :is(a,.study-jump):focus-visible{outline:2px solid #ffb555;outline-offset:-2px}
+:is(.campaign-study,.solar-study) .pc-panel:focus{outline:none}
+@media(hover:hover){
+  .campaign-study :is(a,.study-jump):hover{color:#65c1ff;text-decoration:underline;text-underline-offset:.18em}
+  .solar-study .study-jump:hover{color:#f3cf65}
+}
+@media(min-resolution:2dppx){.ulike-study{--ulike-guide:-.25px}}
+.yisheng-study{background:#20292c;color:#20292c}
+.yisheng-study .pc-panel>div{height:100%}
+.yisheng-study .study-retry{color:#fff}
+/* file:// blocks SVG mask requests. The logo paths already fit the clip bounds. */
+.yisheng-offline{--ys-logo-mask:none}
+/* Keep construction guides at least one device pixel wide. */
+.yisheng-study{--ys-guide-inset:-.5px}
+@media(min-resolution:2dppx){.yisheng-study{--ys-guide-inset:-.25px}}
+:is(.wool-study,.yiko-study,.chef-study,.meow-study,.pangpang-study,.nova-study,.yupinxian-study,.yisheng-study,.lxj-study,.ulike-study,.jiangjiang-study,.campaign-study,.solar-study,.yunxiange-study)[aria-busy=true]+footer{display:none}
 .pc-art .study-retry{margin:auto;padding:24px;font-size:16px}
 .wool-sticker{overflow:hidden;touch-action:manipulation;contain:paint}
 .wool-sticker img{pointer-events:none}
@@ -40,12 +67,43 @@
   .meow-character:hover>span:first-child{transform:translateY(-1.5%)}
   .study-film button:hover svg{opacity:1}
 }
-:is(.ichong-saas,.woops,.yiko,.easycook-ip,.meow-eight) footer{margin-inline:5rem;border-color:#302c31}
+:is(.ichong-saas,.woops,.yiko,.easycook-ip,.meow-eight,.pangpang,.nova,.yupinxian,.yisheng,.lxj,.ulike,.jiangjiang,.ichong-campaigns,.solar-terms,.yunxiange) footer{margin-inline:5rem;border-color:#302c31}
 @media(max-width:760px){
-  :is(.ichong-saas,.woops,.yiko,.easycook-ip,.meow-eight) footer{margin-inline:var(--gutter)}
+  :is(.ichong-saas,.woops,.yiko,.easycook-ip,.meow-eight,.pangpang,.nova,.yupinxian,.yisheng,.lxj,.ulike,.jiangjiang,.ichong-campaigns,.solar-terms,.yunxiange) footer{margin-inline:var(--gutter)}
   /* Use the footer's reserved space instead of covering captions and stickers. */
-  #root:has(> :is(.woops,.yiko,.easycook-ip,.meow-eight)){position:relative}
-  :is(.woops,.yiko,.easycook-ip,.meow-eight) + .page-controls{position:absolute}
-  :is(.woops,.yiko,.easycook-ip,.meow-eight):has(.pc-art[aria-busy=true]) + .page-controls{display:none}
+  #root:has(> :is(.woops,.yiko,.easycook-ip,.meow-eight,.pangpang,.nova,.yupinxian,.yisheng,.lxj,.ulike,.jiangjiang,.ichong-campaigns,.solar-terms,.yunxiange)){position:relative}
+  :is(.woops,.yiko,.easycook-ip,.meow-eight,.pangpang,.nova,.yupinxian,.yisheng,.lxj,.ulike,.jiangjiang,.ichong-campaigns,.solar-terms,.yunxiange) + .page-controls{position:absolute}
+  :is(.woops,.yiko,.easycook-ip,.meow-eight,.pangpang,.nova,.yupinxian,.yisheng,.lxj,.ulike,.jiangjiang,.ichong-campaigns,.solar-terms,.yunxiange):has(.pc-art[aria-busy=true]) + .page-controls{display:none}
   .last-thread button{left:3%;right:auto}
+}
+
+.pangpang-study{background:#101114;color:white}
+.pangpang-study .pc-panel>div{height:100%}
+.pangpang-study .pp-control{display:flex;touch-action:manipulation}
+.pangpang-study .pp-control[aria-pressed=true]{background:#169bf5}
+.pangpang-study .pp-control[aria-pressed=false]{background:#13285b}
+.pangpang-study :is(.pp-control,.pp-model):focus-visible{outline:2px solid white;outline-offset:-3px}
+@media(max-width:760px){
+  .pangpang-study .pp-control[aria-pressed=false]{background:#ffffff0f}
+}
+@media(hover:hover){
+  .pp-control:hover{box-shadow:inset 0 0 0 1px #ffffff80}
+}
+.pp-model{cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.pp-model:active{cursor:grabbing}
+.pp-model[data-render=model]::before{
+  content:"";position:absolute;inset:92.8% 16% 1.2%;pointer-events:none;
+  background:radial-gradient(ellipse,#000b,transparent 68%);
+}
+.pp-model canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.pp-model[data-render=model] canvas{opacity:1}
+.pp-model[data-render=model]>div{opacity:0}
+/* Crop the side and back from the same sheet, keeping the feet on the orbit. */
+.pp-model:is([data-pose="1"],[data-pose="3"])>div{left:14%;width:73.11%}
+.pp-model:is([data-pose="1"],[data-pose="3"])>div>div{left:-144.33%;width:364.74%}
+.pp-model[data-pose="3"]>div{transform:scaleX(-1)}
+.pp-model[data-pose="2"]>div{left:7.92%;width:79%}
+.pp-model[data-pose="2"]>div>div{left:-226.34%;width:337.53%}
+@media(prefers-reduced-motion:no-preference){
+  .pp-model>div,.pp-model canvas{transition:opacity .13s linear}
 }

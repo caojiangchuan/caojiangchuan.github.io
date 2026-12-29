@@ -1,4 +1,42 @@
 /* Single, unrotated covers. Dimensions are relative to the width of each .poster. */
+/* iChong SaaS · D. One design pixel relative to the gallery poster. */
+.saas-card{
+  --u:calc(100cqw / 310);
+  position:absolute;inset:0;overflow:clip;
+  background:
+    radial-gradient(52% 34% at 97% 40%,#dae9ff8c,#ccdcff00),
+    radial-gradient(71% 48% at 26% 67%,#b9ddfdab,#cceeff00),
+    linear-gradient(#fff,#f9fbff 29%,#e6ebf3 75%,#eef1f6 94%,#f8f9fa)
+}
+.saas-card img{position:absolute;max-width:none}
+.saas-stand,.saas-shadow{left:0;bottom:0;width:100%;height:26.486486%}
+.saas-scene{
+  position:absolute;left:0;top:37.567568%;width:100%;height:60%;
+  perspective:calc(700 * var(--u));transform-style:preserve-3d
+}
+/* Rasterize both moving textures at 2x, then scale them down in the pose.
+   Keep the pivot on the bezel, independent of transparent shadow margins. */
+.saas-monitor,.saas-phone{
+  left:calc(var(--cx) - var(--ox));top:calc(var(--cy) - var(--oy));
+  transform-origin:var(--ox) var(--oy)
+}
+.saas-monitor{
+  --cx:calc(154 * var(--u));--cy:calc(81 * var(--u));
+  --ox:calc(287.15 * var(--u));--oy:calc(196.85 * var(--u));
+  width:calc(588 * var(--u));height:calc(412 * var(--u))
+}
+.saas-phone{
+  --cx:calc(62 * var(--u));--cy:calc(144 * var(--u));
+  --ox:calc(87 * var(--u));--oy:calc(146 * var(--u));
+  width:calc(174 * var(--u));height:calc(292 * var(--u))
+}
+.saas-name,.saas-platform{
+  position:absolute;left:5.484%;width:89.032%;height:14.865%;
+  background:center/contain no-repeat
+}
+.saas-name{top:2.703%;background-image:url(./assets/gallery/saas-ichong.svg)}
+.saas-platform{top:16.4865%;background-image:url(./assets/gallery/saas-platform.svg)}
+
 /* iChong uses the detail page's full-resolution artwork and live type. */
 .ichong-card {
   position:absolute;inset:0;overflow:clip;
@@ -39,32 +77,6 @@
 .ichong-label b{font-size:7.143cqw;font-weight:900;letter-spacing:-.04em}
 .ichong-label i{font-size:4.286cqw;font-weight:500}
 
-/* Additional motion for the nine still covers. Only move layers inside the frame. */
-.poster[data-playing=true] .layer31,
-.poster[data-playing=true] .layer36{animation:chart-draw 5s ease-in-out infinite}
-@keyframes chart-draw{0%,50%,100%{clip-path:inset(0)}12%{clip-path:inset(0 100% 0 0)}}
-
-.poster[data-playing=true] .layer164,
-.poster[data-playing=true] .layer171,
-.poster[data-playing=true] .layer413{animation:cover-lift 5s ease-in-out infinite}
-.poster[data-playing=true] .layer171{animation-delay:.35s;animation-duration:4.65s}
-@keyframes cover-lift{50%{translate:0 -2.5cqw;rotate:-2deg}}
-
-.poster[data-playing=true] .layer199,
-.poster[data-playing=true] .layer236{animation:mark-pulse 5s ease-in-out infinite}
-@keyframes mark-pulse{50%{scale:1.08;filter:brightness(1.25)}}
-.poster[data-playing=true] .layer205,
-.poster[data-playing=true] .layer362{animation:cover-push 5s ease-in-out infinite}
-@keyframes cover-push{50%{scale:1.055}}
-.poster[data-playing=true] .layer409{animation:chrome-turn 5s ease-in-out infinite}
-@keyframes chrome-turn{50%{rotate:12deg;scale:1.035}}
-.poster[data-playing=true] .layer414{animation:spark-turn 2.5s ease-in-out infinite}
-@keyframes spark-turn{50%{scale:.68;rotate:45deg}to{rotate:90deg}}
-.poster[data-playing=true] .layer422{animation:word-lift 2.5s ease-in-out infinite}
-.poster[data-playing=true] .layer422:nth-child(2){animation-delay:.12s}
-.poster[data-playing=true] .layer422:nth-child(3){animation-delay:.24s}
-@keyframes word-lift{20%{translate:2.5cqw -1.6cqw}40%,100%{translate:0 0}}
-
 @font-face{font-family:"Archivo";font-weight:900;font-style:italic;font-display:swap;src:url(./assets/gallery/archivo-latin-900-italic.woff2) format("woff2")}
 @font-face{font-family:"Poppins";font-weight:500;font-style:normal;font-display:swap;src:url(./assets/gallery/poppins-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Poppins";font-weight:800;font-style:italic;font-display:swap;src:url(./assets/gallery/poppins-latin-800-italic.woff2) format("woff2")}
@@ -73,65 +85,18 @@
 @font-face{font-family:"Fredoka";font-weight:300 700;font-style:normal;font-display:swap;src:url(./assets/gallery/fredoka-latin-wght-normal.woff2) format("woff2")}
 @font-face{font-family:"Manrope";font-weight:300 700;font-style:normal;font-display:swap;src:url(./assets/gallery/manrope-latin-wght-normal.woff2) format("woff2")}
 @font-face{font-family:"DM Sans";font-weight:300 700;font-style:normal;font-display:swap;src:url(./assets/gallery/dm-sans-latin-wght-normal.woff2) format("woff2")}
-.poster .layer1{height:119.355cqw;overflow:clip;position:relative;border-radius:3.8711cqw;width:100cqw}
-.poster .layer2{position:absolute;background-color:#2456f5;height:119.355cqw;left:0;overflow:clip;border-radius:3.8711cqw;top:0;width:100cqw}
-.poster .layer3{position:absolute;background-color:#2456f5;height:144.7744cqw;left:-152.5795cqw;overflow:clip;border-radius:1.7549cqw;top:-0.6445cqw;width:298.3231cqw}
-.poster .layer4{position:absolute;background-color:white;align-content:stretch;display:flex;flex-direction:column;align-items:flex-start;left:81.1614cqw;overflow:clip;border-radius:3.6499cqw;box-shadow:0cqw 3.6499cqw 9.1251cqw 0cqw #1f291a24;top:10.5271cqw;width:204.4038cqw}
-.poster .layer5{background-color:#f3f5f8;align-content:stretch;display:flex;gap:1.8249cqw;align-items:center;padding:3.6499cqw;position:relative;flex-shrink:0;width:204.4038cqw}
-.poster .layer6{position:relative;flex-shrink:0;width:1.597cqw;height:1.597cqw}
 .poster .layer7{position:absolute;display:block;inset:0;width:100%;height:100%}
-.poster .layer8{font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:500;font-weight:500;line-height:3.1939cqw;position:relative;flex-shrink:0;font-size:2.2813cqw;color:#6a6e77;width:166.5344cqw}
-.poster .layer9{align-content:stretch;display:flex;align-items:flex-start;position:relative;flex-shrink:0;width:204.4038cqw}
-.poster .layer10{background-color:#101114;align-content:stretch;display:flex;flex-direction:column;gap:4.5625cqw;height:100.8331cqw;align-items:flex-start;padding:4.5625cqw;position:relative;flex-shrink:0;width:36.5007cqw}
-.poster .layer11{font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:500;font-weight:500;line-height:7.3001cqw;position:relative;flex-shrink:0;font-size:5.4752cqw;color:white;width:27.3757cqw}
-.poster .layer12{align-content:stretch;display:flex;flex-direction:column;gap:1.8249cqw;align-items:flex-start;position:relative;flex-shrink:0;width:27.3757cqw}
-.poster .layer13{background-color:#dee7ff;align-content:stretch;display:flex;align-items:center;padding:1.8249cqw;position:relative;border-radius:1.8249cqw;flex-shrink:0;width:27.3757cqw}
-.poster .layer14{font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:400;line-height:4.1062cqw;position:relative;flex-shrink:0;font-size:2.7376cqw;color:#101114;width:23.7254cqw}
-.poster .layer15{align-content:stretch;display:flex;align-items:center;padding:1.8249cqw;position:relative;border-radius:1.8249cqw;flex-shrink:0;width:27.3757cqw}
-.poster .layer16{font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:400;line-height:4.1062cqw;position:relative;flex-shrink:0;font-size:2.7376cqw;color:white;width:23.7254cqw}
-.poster .layer17{background-color:white;align-content:stretch;display:flex;flex-direction:column;gap:4.1062cqw;align-items:flex-start;padding:5.4752cqw;position:relative;flex-shrink:0;width:167.9031cqw}
-.poster .layer18{align-content:stretch;display:flex;gap:3.6499cqw;align-items:center;position:relative;flex-shrink:0;width:156.953cqw}
-.poster .layer19{font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:500;font-weight:500;line-height:7.3001cqw;position:relative;flex-shrink:0;font-size:5.4752cqw;color:#101114;width:114.0648cqw}
-.poster .layer20{font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:400;line-height:4.1062cqw;position:relative;flex-shrink:0;font-size:2.7376cqw;color:#6a6e77;width:39.2384cqw;white-space:pre-wrap}
-.poster .layer21{align-content:stretch;display:flex;gap:2.7376cqw;align-items:center;position:relative;flex-shrink:0;width:156.953cqw}
-.poster .layer22{background-color:white;align-content:stretch;display:flex;flex-direction:column;gap:1.8249cqw;align-items:flex-start;padding:3.1939cqw;position:relative;border-radius:1.8249cqw;flex-shrink:0;width:50.4167cqw}
-.poster .layer23{font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:400;line-height:4.1062cqw;position:relative;flex-shrink:0;font-size:2.7376cqw;color:#6a6e77;width:44.0289cqw}
-.poster .layer24{font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:500;font-weight:500;line-height:7.3001cqw;position:relative;flex-shrink:0;font-size:5.4752cqw;color:#101114;width:44.0289cqw}
-.poster .layer25{background-color:white;align-content:stretch;display:flex;flex-direction:column;gap:2.2813cqw;align-items:flex-start;padding:3.6499cqw;position:relative;border-radius:1.8249cqw;flex-shrink:0;width:96.2706cqw}
-.poster .layer26{font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:400;line-height:4.1062cqw;position:relative;flex-shrink:0;font-size:2.7376cqw;color:#101114;width:88.9704cqw}
-.poster .layer27{height:24.1817cqw;overflow:clip;position:relative;flex-shrink:0;width:88.9704cqw}
-.poster .layer28{position:absolute;background-color:#e4e7ec;height:0.228cqw;left:0;top:4.5633cqw;width:88.9704cqw}
-.poster .layer29{position:absolute;background-color:#e4e7ec;height:0.228cqw;left:0;top:13.686cqw;width:88.9704cqw}
-.poster .layer30{position:absolute;background-color:#e4e7ec;height:0.228cqw;left:0;top:22.8127cqw;width:88.9704cqw}
-.poster .layer31{position:absolute;height:24.1817cqw;left:0;top:0;width:88.9704cqw}
-.poster .layer32{background-color:#101114;align-content:stretch;display:flex;flex-direction:column;gap:2.7376cqw;align-items:flex-start;padding:3.6499cqw;position:relative;border-radius:1.8249cqw;flex-shrink:0;width:57.0322cqw}
-.poster .layer33{font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:400;line-height:4.1062cqw;position:relative;flex-shrink:0;font-size:2.7376cqw;color:white;width:49.732cqw}
-.poster .layer34{font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:500;font-weight:500;line-height:11.4064cqw;position:relative;flex-shrink:0;font-size:8.2128cqw;color:#dee7ff;width:49.732cqw}
-.poster .layer35{background-color:#6a6e77;height:1.3686cqw;position:relative;border-radius:1.8249cqw;flex-shrink:0;width:49.732cqw}
-.poster .layer36{background-color:#dee7ff;height:1.3686cqw;position:relative;border-radius:1.8249cqw;flex-shrink:0;width:41.7476cqw}
-.poster .layer37{font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:500;font-weight:500;line-height:3.1939cqw;position:relative;flex-shrink:0;font-size:2.2813cqw;color:white;width:49.732cqw}
-.poster .layer38{align-content:stretch;display:flex;flex-direction:column;gap:1.8249cqw;align-items:flex-start;position:relative;flex-shrink:0;width:156.953cqw}
-.poster .layer39{font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:400;line-height:4.1062cqw;position:relative;flex-shrink:0;font-size:2.7376cqw;color:#101114;width:111.7835cqw}
-.poster .layer40{font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:500;font-weight:500;line-height:3.1939cqw;position:relative;flex-shrink:0;font-size:2.2813cqw;color:#6a6e77;width:41.0633cqw;white-space:pre-wrap}
-.poster .layer41{align-content:stretch;display:flex;gap:2.7376cqw;align-items:center;padding:1.8249cqw;position:relative;flex-shrink:0;width:156.953cqw}
-.poster .layer42{position:relative;flex-shrink:0;width:4.5625cqw;height:4.5625cqw}
-.poster .layer43{font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:400;line-height:4.1062cqw;position:relative;flex-shrink:0;font-size:2.7376cqw;color:#101114;width:98.0955cqw}
-.poster .layer44{font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:500;font-weight:500;line-height:3.1939cqw;position:relative;flex-shrink:0;font-size:2.2813cqw;color:#2456f5;width:41.0633cqw}
-.poster .layer45{position:absolute;font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:500;font-weight:500;line-height:24.1292cqw;left:8.7726cqw;font-size:22.8131cqw;color:white;top:17.9868cqw;letter-spacing:-1.0968cqw;width:70.1935cqw}
-.poster .layer46{position:absolute;font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:500;font-weight:500;line-height:0;left:9.6518cqw;font-size:5.2644cqw;color:white;top:111.8714cqw;width:59.2259cqw}
-.poster .layer47{line-height:7.8969cqw}
-.poster .layer48{position:absolute;font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:500;font-weight:500;line-height:3.9483cqw;left:9.6518cqw;font-size:2.6322cqw;color:white;top:134.6842cqw;letter-spacing:0.1316cqw;width:65.8064cqw}
 .poster .layer54{display:block;width:100%;height:100%}
 .poster .layer62{height:127.5863cqw;overflow:clip;position:relative;border-radius:2.7584cqw;width:100cqw;background-image:linear-gradient(180deg,#ffad09,#ffca29 48%,#ffe27b)}
 .poster .layer63{position:absolute;height:154.8277cqw;left:-23.1016cqw;top:26.5507cqw;width:151.0345cqw}
 .poster .layer64{position:absolute;font-family:"Poppins",Inter,"PingFang SC",sans-serif;font-weight:900;font-style:italic;line-height:1.1;left:4.138cqw;opacity:0.64;color:#fffff7;font-size:17.9531cqw;top:2.7601cqw;letter-spacing:-0.05em;white-space:nowrap}
 .poster .layer65{position:absolute;height:127.5863cqw;left:0;overflow:clip;top:0;width:100cqw}
-.poster .layer66{position:absolute;left:1.3779cqw;width:97.5861cqw;height:97.5861cqw;top:18.2746cqw;animation:cover-3-8 4.48s linear infinite}
+.poster .layer66{position:absolute;left:1.3779cqw;width:97.5861cqw;height:97.5861cqw;top:18.2746cqw;animation:high-five-body 2.695s ease-in-out .15s infinite}
 .poster .layer67{position:absolute;left:0;width:97.5861cqw;height:97.5861cqw;top:0}
 .poster .layer68{position:absolute;inset:0;object-fit:cover;width:100%;height:100%}
-.poster .layer69{position:absolute;height:44.8274cqw;left:58.6216cqw;top:36.209cqw;width:38.9657cqw;animation:cover-3-9 4.48s linear infinite}
+.poster .layer69{position:absolute;height:44.8274cqw;left:58.6216cqw;top:36.209cqw;width:38.9657cqw;animation:high-five-paw 2.695s ease-in-out .15s infinite}
 .poster .layer70{position:absolute;left:-58.6216cqw;mask-mode:alpha;mask-clip:no-clip;mask-repeat:no-repeat;mask-position:59.6087cqw 36.1928cqw;mask-size:40.202cqw 45.8983cqw;width:97.5861cqw;height:97.5861cqw;top:-36.209cqw;mask-image:url("./assets/gallery/3-2-efd0e.svg")}
-.poster .layer71{position:absolute;height:16.2439cqw;left:2.4156cqw;top:20.0013cqw;width:14.1378cqw;animation:cover-3-10 4.48s linear infinite}
+.poster .layer71{position:absolute;height:16.2439cqw;left:2.4156cqw;top:20.0013cqw;width:14.1378cqw;animation:high-five-left 2.695s ease-in-out .15s infinite}
 .poster .layer72{position:absolute;filter:blur(0.7336cqw);height:16.2439cqw;left:0.353cqw;mix-blend-mode:multiply;opacity:0.14;top:0.8803cqw;width:14.1378cqw}
 .poster .layer73{position:absolute;background-color:#e37011;height:16.2439cqw;left:0;mask-mode:alpha;mask-clip:no-clip;mask-repeat:no-repeat;mask-position:0cqw -0.5125cqw;mask-size:32.9287cqw 17.1446cqw;top:0;width:14.1378cqw;mask-image:url("./assets/gallery/3-3-1040c.webp")}
 .poster .layer74{position:absolute;filter:blur(0.2641cqw);height:16.2439cqw;left:0.1574cqw;mix-blend-mode:multiply;opacity:0.16;top:0.3275cqw;width:14.1378cqw}
@@ -141,7 +106,7 @@
 .poster .layer78{position:absolute;height:16.2439cqw;left:0;mix-blend-mode:soft-light;opacity:0.68;top:0;width:14.1378cqw}
 .poster .layer79{position:absolute;height:16.2439cqw;left:0;mask-mode:alpha;mask-clip:no-clip;mask-repeat:no-repeat;mask-position:0cqw -0.5125cqw;mask-size:32.9287cqw 17.1446cqw;top:0;width:14.1378cqw;background-image:linear-gradient(180deg,#ffbd8247,#ff802bc2 52%,#ff6b16);mask-image:url("./assets/gallery/3-3-1040c.webp")}
 .poster .layer80{position:absolute;height:16.2439cqw;left:0;top:0;width:14.1378cqw}
-.poster .layer81{position:absolute;height:15.4541cqw;left:79.6564cqw;top:20.6902cqw;width:16.5518cqw;animation:cover-3-11 4.48s linear infinite}
+.poster .layer81{position:absolute;height:15.4541cqw;left:79.6564cqw;top:20.6902cqw;width:16.5518cqw;animation:high-five-right 2.695s ease-in-out .15s infinite}
 .poster .layer82{position:absolute;filter:blur(0.7664cqw);height:15.4541cqw;left:0.3657cqw;mix-blend-mode:multiply;opacity:0.14;top:0.9186cqw;width:16.5518cqw}
 .poster .layer83{position:absolute;background-color:#e37011;height:15.4541cqw;left:0;mask-mode:alpha;mask-clip:no-clip;mask-repeat:no-repeat;mask-position:-14.3509cqw 0cqw;mask-size:31.3275cqw 16.3111cqw;top:0;width:16.5518cqw;mask-image:url("./assets/gallery/3-7-50035.webp")}
 .poster .layer84{position:absolute;filter:blur(0.276cqw);height:15.4541cqw;left:0.1659cqw;mix-blend-mode:multiply;opacity:0.16;top:0.3445cqw;width:16.5518cqw}
@@ -151,7 +116,7 @@
 .poster .layer88{position:absolute;height:15.4541cqw;left:0;mix-blend-mode:soft-light;opacity:0.68;top:0;width:16.5518cqw}
 .poster .layer89{position:absolute;height:15.4541cqw;left:0;mask-mode:alpha;mask-clip:no-clip;mask-repeat:no-repeat;mask-position:-14.3509cqw 0cqw;mask-size:31.3275cqw 16.3111cqw;top:0;width:16.5518cqw;background-image:linear-gradient(180deg,#ffbd8247,#ff802bc2 52%,#ff6b16);mask-image:url("./assets/gallery/3-7-50035.webp")}
 .poster .layer90{position:absolute;height:15.4541cqw;left:0;top:0;width:16.5518cqw}
-.poster .layer91{position:absolute;display:flex;height:12.5889cqw;align-items:center;justify-content:center;left:-1.0887cqw;top:89.6549cqw;width:12.5583cqw;animation:cover-3-12 4.48s linear infinite}
+.poster .layer91{position:absolute;display:flex;height:12.5889cqw;align-items:center;justify-content:center;left:-1.0887cqw;top:89.6549cqw;width:12.5583cqw;animation:high-five-lower 2.695s ease-in-out .15s infinite}
 .poster .layer92{flex:none;transform:matrix(0.7193397879600525, 0.6946583986282349, -0.6946583986282349, 0.7193397879600525, 0, 0)}
 .poster .layer93{height:9.5086cqw;position:relative;width:8.2757cqw}
 .poster .layer94{position:absolute;filter:blur(0.4295cqw);height:9.5086cqw;left:0.5061cqw;mix-blend-mode:multiply;opacity:0.14;top:0.2254cqw;width:8.2757cqw}
@@ -175,22 +140,6 @@
 .poster .layer112{position:absolute;font-family:"Noto Sans SC",Inter,"PingFang SC",sans-serif;font-weight:700;font-weight:700;line-height:8.9655cqw;left:6.8982cqw;color:#29263c;font-size:6.3793cqw;top:40.3428cqw;white-space:nowrap}
 .poster .layer113{position:absolute;font-family:"DM Sans",Inter,"PingFang SC",sans-serif;font-weight:700;font-weight:700;line-height:normal;left:93.104cqw;color:#544d70;font-size:2.4828cqw;text-align:right;top:7.9316cqw;letter-spacing:0.11em;width:40.6898cqw;transform:translateX(-100%);font-variation-settings:"opsz" 14}
 .poster .layer114{height:127.5863cqw;overflow:clip;position:relative;border-radius:2.7584cqw;width:100cqw}
-.poster .layer115{position:absolute;height:127.5863cqw;left:0;overflow:clip;border-radius:2.7584cqw;top:0;width:100cqw;background-image:linear-gradient(180deg,#ffd539,#ffe678 54%,#fff0b5)}
-.poster .layer116{position:absolute;height:120.6898cqw;left:-26.8952cqw;top:24.8283cqw;width:153.4484cqw}
-.poster .layer117{position:absolute;height:110.6896cqw;left:-21.3792cqw;top:29.6553cqw;width:142.4139cqw}
-.poster .layer118{position:absolute;font-family:"Poppins",Inter,"PingFang SC",sans-serif;font-weight:800;font-style:italic;line-height:19.4369cqw;left:4.4825cqw;font-size:16.8048cqw;color:white;top:1.0334cqw;letter-spacing:-0.04em;white-space:nowrap}
-.poster .layer119{position:absolute;height:85.4186cqw;left:5.8605cqw;top:22.4127cqw;width:88.2761cqw;animation:cover-5-15 2.01s linear alternate infinite}
-.poster .layer120{position:absolute;background-color:#fff8e1;height:19.6551cqw;left:0;top:107.9295cqw;width:100cqw}
-.poster .layer121{position:absolute;left:4.4825cqw;width:10.6896cqw;height:10.6896cqw;top:111.7231cqw}
-.poster .layer122{position:absolute;background-color:#52401e;height:2.069cqw;left:6.8982cqw;border-radius:0.4138cqw;top:116.2056cqw;width:0.8621cqw;animation:cover-5-16 2.01s linear alternate infinite}
-.poster .layer123{position:absolute;background-color:#52401e;height:4.483cqw;left:8.4462cqw;border-radius:0.4138cqw;top:115.002cqw;width:0.8621cqw;animation:cover-5-17 2.01s linear alternate infinite}
-.poster .layer124{position:absolute;background-color:#52401e;height:3.1033cqw;left:9.9985cqw;border-radius:0.4138cqw;top:115.691cqw;width:0.8621cqw;animation:cover-5-18 2.01s linear alternate infinite}
-.poster .layer125{position:absolute;background-color:#52401e;height:1.7241cqw;left:11.5508cqw;border-radius:0.4138cqw;top:116.38cqw;width:0.8621cqw;animation:cover-5-19 2.01s linear alternate infinite}
-.poster .layer126{position:absolute;font-family:"Noto Sans SC",Inter,"PingFang SC",sans-serif;font-weight:900;font-weight:900;line-height:8.6206cqw;left:18.6191cqw;color:#382d1d;font-size:6.5516cqw;top:109.6562cqw;letter-spacing:-0.02em;white-space:nowrap}
-.poster .layer127{position:absolute;font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:500;font-weight:500;line-height:5.1723cqw;left:82.0677cqw;color:#5f4c2d;font-size:3.9654cqw;top:118.6212cqw;white-space:nowrap}
-.poster .layer128{position:absolute;background-color:#e9dcad;height:1.0343cqw;left:18.6191cqw;border-radius:0.5171cqw;top:120.6881cqw;width:59.6551cqw}
-.poster .layer129{position:absolute;background-color:#a16f20;height:1.0343cqw;left:18.6191cqw;border-radius:0.5171cqw;top:120.6881cqw;width:18.6208cqw}
-.poster .layer130{position:absolute;left:36.209cqw;width:2.069cqw;height:2.069cqw;top:120.1735cqw}
 
 /* SUM. The wordmark stays put while the sphere carries its own rim light. */
 .poster .sum-card{
@@ -208,7 +157,7 @@
   position:absolute;left:11.58cqw;top:32.36cqw;width:76.76cqw;aspect-ratio:1;border-radius:50%;
 }
 .poster .sum-robot::before{
-  content:"";opacity:.54;
+  content:"";opacity:.26;
   box-shadow:0 -1cqw 11cqw 2.4cqw #7e40f5d4,0 -.3cqw 3.2cqw .5cqw #b195ffab;
 }
 .poster[data-playing=true] .sum-robot::before{animation:sum-glow 3.6s ease-in-out infinite}
@@ -230,7 +179,7 @@
 .poster .sum-eye-shade::before,.poster .sum-eye-shade::after{
   width:16.9cqw;height:21cqw;background:radial-gradient(ellipse closest-side,#01192e 0%,#011324 65%,transparent 100%);
 }
-.poster .sum-eyes{animation:sum-blink 4.8s ease-in-out infinite}
+.poster .sum-eyes{animation:sum-blink 3.6s ease-in-out infinite}
 .poster .sum-eyes::before,.poster .sum-eyes::after{
   width:4.866cqw;height:11.2cqw;border-radius:4cqw;background:#3ffafd;
   box-shadow:0 0 5.74cqw #00acf647,0 0 3.04cqw #00adff70,0 0 1.28cqw #00c4ffa6;
@@ -244,21 +193,6 @@
 .poster .layer158{font-family:"Noto Sans SC",Inter,"PingFang SC",sans-serif;font-weight:700;font-weight:700;line-height:11.3794cqw;position:relative;flex-shrink:0;color:#f7f6ff;font-size:7.9312cqw;letter-spacing:0.0517cqw}
 .poster .layer159{font-family:"Noto Sans SC",Inter,"PingFang SC",sans-serif;font-weight:400;line-height:6.2071cqw;position:relative;flex-shrink:0;color:#d5cce9;font-size:3.9654cqw;letter-spacing:0.3103cqw}
 .poster .layer160{height:127.5863cqw;overflow:clip;position:relative;border-radius:4.138cqw;width:100cqw}
-.poster .layer161{position:absolute;background-color:#dee7ff;height:127.5863cqw;left:0;overflow:clip;border-radius:4.138cqw;top:0;width:100cqw}
-.poster .layer162{position:absolute;background-color:#dee7ff;height:128.2761cqw;left:-39.9983cqw;overflow:clip;border-radius:3.4206cqw;top:0;width:180.014cqw}
-.poster .layer163{position:absolute;height:12.8275cqw;left:23.5184cqw;top:100.9122cqw;width:132.5519cqw}
-.poster .layer164{position:absolute;display:flex;height:108.5053cqw;align-items:center;justify-content:center;left:41.4826cqw;top:10.2622cqw;width:87.1793cqw}
-.poster .layer165{flex:none;transform:rotate(9deg)}
-.poster .layer166{background-color:#2456f5;font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:500;font-weight:500;height:98.3448cqw;line-height:0;overflow:clip;position:relative;border-radius:0.8553cqw;box-shadow:0cqw 6.8412cqw 17.1034cqw 0cqw #1f291a24;color:white;width:72.6897cqw}
-.poster .layer167{position:absolute;left:8.5525cqw;font-size:18.8139cqw;top:10.2622cqw;letter-spacing:-0.4276cqw;width:59.8622cqw}
-.poster .layer168{line-height:22.2345cqw}
-.poster .layer169{position:absolute;left:8.5525cqw;font-size:4.2758cqw;top:81.2427cqw;width:62.0001cqw}
-.poster .layer170{line-height:5.9863cqw}
-.poster .layer171{position:absolute;display:flex;height:33.1154cqw;align-items:center;justify-content:center;left:24.7985cqw;top:71.7333cqw;width:42.7121cqw}
-.poster .layer172{flex:none;transform:rotate(-9deg)}
-.poster .layer173{background-color:white;height:27.3656cqw;overflow:clip;position:relative;border-radius:0.8553cqw;width:38.9104cqw}
-.poster .layer174{position:absolute;font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:400;line-height:0;left:4.2741cqw;font-size:5.9863cqw;color:#101114;top:3.4193cqw;width:31.6414cqw}
-.poster .layer175{line-height:10.2622cqw}
 .poster .layer176{position:absolute;align-content:stretch;display:flex;flex-direction:column;height:127.5863cqw;align-items:center;justify-content:space-between;left:0;overflow:clip;padding:8.2757cqw;border-radius:4.138cqw;top:0;width:100cqw}
 .poster .layer177{position:absolute;inset:24.12% 24% 46.39% 48.34%;mask-mode:alpha;mask-clip:no-clip;mask-repeat:no-repeat;mask-position:0.857cqw 0.9726cqw;mask-size:28.5036cqw 37.5206cqw;mask-image:url("./assets/gallery/8--3c0b2.svg")}
 .poster .layer178{position:absolute;inset:0;overflow:hidden}
@@ -274,102 +208,7 @@
 .poster .layer188{position:absolute;inset:-3.1% 0 -2.74% -1.18%}
 .poster .layer189{font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:400;line-height:normal;position:relative;flex-shrink:0;font-size:2.1885cqw;color:white;text-align:left;letter-spacing:1.3069cqw;white-space:nowrap}
 .poster .layer190{font-family:"Noto Sans SC",Inter,"PingFang SC",sans-serif;font-weight:400;line-height:5.1723cqw;opacity:0.9;position:relative;flex-shrink:0;font-size:3.1033cqw;color:white;text-align:left;white-space:nowrap}
-.poster .layer191{width:100%;height:100%;position:relative;border-radius:3.45cqw;overflow:clip}
-.poster .layer192{position:absolute;background-color:#261c19;align-content:stretch;display:flex;flex-direction:column;height:127.5863cqw;align-items:center;justify-content:space-between;left:0;overflow:clip;padding:7.5863cqw;border-radius:4.138cqw;top:0;width:100cqw}
-.poster .layer193{position:absolute;background-size:15.5172cqw 15.5172cqw;background-position:0 0;height:127.5863cqw;left:0;opacity:0.32;top:0;width:100cqw;background-image:url("./assets/gallery/10--2d68a.webp")}
-.poster .layer194{align-content:stretch;display:flex;font-weight:500;height:4.8274cqw;align-items:center;justify-content:space-between;overflow:clip;position:relative;flex-shrink:0;color:#f5f2eb;text-align:left;width:84.8274cqw;white-space:nowrap}
-.poster .layer195{font-family:"Noto Sans SC",Inter,"PingFang SC",sans-serif;font-weight:500;line-height:4.8274cqw;opacity:0.84;position:relative;flex-shrink:0;font-size:3.1033cqw;letter-spacing:0.2069cqw}
-.poster .layer196{font-family:"Manrope",Inter,"PingFang SC",sans-serif;font-weight:500;line-height:4.138cqw;opacity:0.7;position:relative;flex-shrink:0;font-size:2.5862cqw;letter-spacing:0.3448cqw}
-.poster .layer197{position:absolute;background-color:#f5f2eb;height:0.1722cqw;left:7.5871cqw;opacity:0.24;top:15.8632cqw;width:84.8274cqw}
-.poster .layer198{height:43.862cqw;position:relative;flex-shrink:0;width:73.1035cqw}
-.poster .layer199{position:absolute;left:22.2425cqw;width:28.6219cqw;height:28.6219cqw;top:0}
-.poster .layer200{position:absolute;height:4.0287cqw;left:0;top:32.8365cqw;width:73.1035cqw}
-.poster .layer201{position:absolute;height:2.2119cqw;left:13.2307cqw;top:40.2705cqw;width:46.6392cqw}
-.poster .layer202{align-content:stretch;display:flex;height:4.138cqw;align-items:center;justify-content:center;overflow:clip;position:relative;flex-shrink:0;width:84.8274cqw}
-.poster .layer203{font-family:"Manrope",Inter,"PingFang SC",sans-serif;font-weight:500;font-weight:500;line-height:4.138cqw;opacity:0.65;position:relative;flex-shrink:0;font-size:2.4139cqw;color:#f5f2eb;text-align:left;letter-spacing:0.2758cqw;white-space:nowrap}
-.poster .layer204{position:absolute;background-color:#a5202c;align-content:stretch;display:flex;flex-direction:column;height:127.5863cqw;align-items:center;justify-content:space-between;left:0;overflow:clip;padding-inline:7.5863cqw;padding-block:8.2757cqw;border-radius:4.138cqw;top:0;width:100cqw}
-.poster .layer205{position:absolute;height:127.5863cqw;left:0;opacity:0.4;top:0;width:100cqw}
-.poster .layer206{align-content:stretch;display:flex;flex-direction:column;font-weight:300;gap:1.355cqw;align-items:flex-start;overflow:clip;position:relative;flex-shrink:0;color:#faf6ee;text-align:left;width:84.8274cqw}
-.poster .layer207{font-family:"Inter",Inter,"PingFang SC",sans-serif;line-height:0;position:relative;flex-shrink:0;font-size:3.2513cqw;letter-spacing:0.3387cqw;width:60.9654cqw}
-.poster .layer208{line-height:1.5}
-.poster .layer209{font-family:"Songti SC",Inter,"PingFang SC",sans-serif;line-height:1.5;position:relative;flex-shrink:0;font-size:1.8968cqw;letter-spacing:0.2032cqw;width:60.9654cqw}
-.poster .layer210{align-content:stretch;display:flex;flex-direction:column;gap:5.5173cqw;align-items:center;position:relative;flex-shrink:0;width:84.8274cqw}
-.poster .layer211{position:relative;flex-shrink:0;width:31.7243cqw;height:31.7243cqw}
-.poster .layer212{position:absolute;inset:-0.13% 0 0 0}
-.poster .layer213{align-content:stretch;display:flex;flex-direction:column;gap:2.8137cqw;align-items:center;justify-content:center;overflow:clip;position:relative;flex-shrink:0}
-.poster .layer214{height:13.2345cqw;position:relative;flex-shrink:0;width:43.9654cqw}
-.poster .layer215{height:2.9162cqw;position:relative;flex-shrink:0;width:41.6476cqw}
-.poster .layer216{position:absolute;inset:0 0 -1.05% 0}
-.poster .layer217{align-content:stretch;display:flex;font-family:"Songti SC",Inter,"PingFang SC",sans-serif;font-weight:300;gap:5.251cqw;align-items:center;justify-content:center;line-height:2.3629cqw;overflow:clip;position:relative;flex-shrink:0;color:#faf6ee;font-size:2.3629cqw;text-align:left;width:62.069cqw;white-space:nowrap}
-.poster .layer218{position:relative;flex-shrink:0}
-.poster .layer219{font-family:"Songti SC",Inter,"PingFang SC",sans-serif;font-weight:300;line-height:1.5;position:relative;flex-shrink:0;color:#faf6ee;font-size:2.1766cqw;text-align:left;letter-spacing:0.3437cqw;white-space:nowrap}
-.poster .layer220{position:absolute;background-color:#20292c;align-content:stretch;display:flex;flex-direction:column;height:127.5863cqw;align-items:center;justify-content:space-between;left:0;overflow:clip;padding-inline:7.5863cqw;padding-block:8.2757cqw;border-radius:4.138cqw;top:0;width:100cqw}
-.poster .layer221{position:absolute;height:27.5863cqw;left:-8.9651cqw;opacity:0.03;overflow:clip;top:-9.654cqw;width:22.069cqw}
-.poster .layer222{position:absolute;height:27.5863cqw;left:33.1044cqw;opacity:0.05;overflow:clip;top:-9.654cqw;width:22.069cqw}
-.poster .layer223{position:absolute;inset:-0.65% -1.97%}
-.poster .layer224{position:absolute;height:27.5863cqw;left:75.1738cqw;opacity:0.03;overflow:clip;top:-9.654cqw;width:22.069cqw}
-.poster .layer225{position:absolute;height:27.5863cqw;left:-8.9651cqw;opacity:0.05;overflow:clip;top:30.3443cqw;width:22.069cqw}
-.poster .layer226{position:absolute;height:27.5863cqw;left:33.1044cqw;opacity:0.05;overflow:clip;top:30.3443cqw;width:22.069cqw}
-.poster .layer227{position:absolute;height:27.5863cqw;left:75.1738cqw;opacity:0.03;overflow:clip;top:30.3443cqw;width:22.069cqw}
-.poster .layer228{position:absolute;height:27.5863cqw;left:-8.9651cqw;opacity:0.05;overflow:clip;top:70.3468cqw;width:22.069cqw}
-.poster .layer229{position:absolute;height:27.5863cqw;left:33.1044cqw;opacity:0.03;overflow:clip;top:70.3468cqw;width:22.069cqw}
-.poster .layer230{position:absolute;height:27.5863cqw;left:75.1738cqw;opacity:0.03;overflow:clip;top:70.3468cqw;width:22.069cqw}
-.poster .layer231{position:absolute;height:27.5863cqw;left:-8.9651cqw;opacity:0.05;overflow:clip;top:110.3451cqw;width:22.069cqw}
-.poster .layer232{position:absolute;height:27.5863cqw;left:33.1044cqw;opacity:0.03;overflow:clip;top:110.3451cqw;width:22.069cqw}
-.poster .layer233{position:absolute;height:27.5863cqw;left:75.1738cqw;opacity:0.05;overflow:clip;top:110.3451cqw;width:22.069cqw}
-.poster .layer234{font-family:"Manrope",Inter,"PingFang SC",sans-serif;font-weight:400;line-height:4.138cqw;opacity:0.72;position:relative;flex-shrink:0;font-size:2.4139cqw;color:white;text-align:left;letter-spacing:0.069cqw;width:84.8274cqw}
-.poster .layer235{align-content:stretch;display:flex;flex-direction:column;gap:8.2757cqw;align-items:center;position:relative;flex-shrink:0;width:84.8274cqw}
-.poster .layer236{height:37.931cqw;position:relative;flex-shrink:0;width:30.3447cqw}
-.poster .layer237{align-content:stretch;display:flex;flex-direction:column;gap:2.7584cqw;align-items:center;overflow:clip;position:relative;flex-shrink:0;width:38.6208cqw}
-.poster .layer238{height:12.808cqw;overflow:clip;position:relative;flex-shrink:0;width:31.0345cqw}
-.poster .layer239{position:absolute;inset:0 54.76% 0 0}
-.poster .layer240{position:absolute;inset:0 0 0 54.76%}
-.poster .layer241{font-family:"Manrope",Inter,"PingFang SC",sans-serif;font-weight:500;font-weight:500;line-height:4.6552cqw;position:relative;flex-shrink:0;font-size:3.1033cqw;color:#e96828;text-align:left;letter-spacing:0.3103cqw;white-space:nowrap}
-.poster .layer242{align-content:stretch;display:flex;font-family:"Manrope",Inter,"PingFang SC",sans-serif;font-weight:500;font-weight:500;align-items:center;justify-content:space-between;overflow:clip;position:relative;flex-shrink:0;text-align:left;width:84.8274cqw;white-space:nowrap}
-.poster .layer243{line-height:4.483cqw;position:relative;flex-shrink:0;font-size:3.1033cqw;color:white}
-.poster .layer244{line-height:4.138cqw;position:relative;flex-shrink:0;font-size:2.7584cqw;color:#e96828;letter-spacing:0.1379cqw}
 .poster .layer245{height:127.5863cqw;overflow:clip;position:relative;border-radius:3.4482cqw;width:100cqw}
-.poster .layer246{position:absolute;background-color:#101114;align-content:stretch;display:flex;flex-direction:column;height:127.5863cqw;align-items:flex-start;left:0;overflow:clip;border-radius:3.4482cqw;top:0;width:100cqw}
-.poster .layer247{position:absolute;font-family:"Poppins",Inter,"PingFang SC",sans-serif;font-weight:500;height:3.4482cqw;line-height:normal;left:7.5871cqw;opacity:0.72;font-size:2.2413cqw;color:white;text-align:left;top:7.2426cqw;letter-spacing:0.2069cqw;width:84.8274cqw}
-.poster .layer248{position:absolute;left:6.8982cqw;width:86.2071cqw;height:86.2071cqw;top:13.7921cqw;animation:cover-13-239 4s linear infinite}
-.poster .layer249{position:absolute;align-content:stretch;display:flex;flex-direction:column;align-items:flex-start;left:3.4491cqw;width:93.1035cqw;height:93.1035cqw;top:11.7252cqw}
-.poster .layer250{position:absolute;left:0;width:93.1035cqw;height:93.1035cqw;top:0}
-.poster .layer251{position:absolute;align-content:stretch;display:flex;flex-direction:column;align-items:flex-start;left:0;width:93.1035cqw;height:93.1035cqw;top:0}
-.poster .layer252{position:absolute;left:0;mask-mode:alpha;mask-clip:no-clip;mask-repeat:no-repeat;mask-size:97.8485cqw 97.8485cqw;width:93.1035cqw;height:93.1035cqw;top:0;mask-image:url("./assets/gallery/13-1-cc2f0.svg")}
-.poster .layer253{position:absolute;align-content:stretch;display:flex;flex-direction:column;height:131.143cqw;align-items:flex-start;left:0;top:0;width:78.207cqw;animation:cover-13-240 4s linear infinite}
-.poster .layer254{position:absolute;left:0;mask-mode:alpha;mask-clip:no-clip;mask-repeat:no-repeat;mask-size:97.8485cqw 97.8485cqw;width:93.1035cqw;height:93.1035cqw;top:0;mask-image:url("./assets/gallery/13-4-55dcb.svg")}
-.poster .layer255{position:absolute;align-content:stretch;display:flex;flex-direction:column;height:122.0988cqw;align-items:flex-start;left:0;top:0;width:39.1035cqw;animation:cover-13-241 4s linear infinite}
-.poster .layer256{position:absolute;left:0;mask-mode:alpha;mask-clip:no-clip;mask-repeat:no-repeat;mask-size:97.8485cqw 97.8485cqw;width:93.1035cqw;height:93.1035cqw;top:0;mask-image:url("./assets/gallery/13-5-d56e8.svg")}
-.poster .layer257{position:absolute;left:0;mask-mode:alpha;mask-clip:no-clip;mask-repeat:no-repeat;mask-size:97.8485cqw 97.8485cqw;width:93.1035cqw;height:93.1035cqw;top:0;mask-image:url("./assets/gallery/13-6-a09b1.svg")}
-.poster .layer258{position:absolute;left:0;opacity:0;width:93.1035cqw;height:93.1035cqw;top:0;animation:cover-13-242 4s linear infinite}
-.poster .layer259{position:absolute;left:0;opacity:0;width:93.1035cqw;height:93.1035cqw;top:0;animation:cover-13-243 4s linear infinite}
-.poster .layer260{position:absolute;left:0;opacity:0;width:93.1035cqw;height:93.1035cqw;top:0;animation:cover-13-244 4s linear infinite}
-.poster .layer261{position:absolute;left:0;width:93.1035cqw;height:93.1035cqw;top:0;animation:cover-13-245 4s linear infinite}
-.poster .layer262{position:absolute;left:0;width:93.1035cqw;height:93.1035cqw;top:0;animation:cover-13-246 4s linear infinite}
-.poster .layer263{position:absolute;left:0;width:93.1035cqw;height:93.1035cqw;top:0;animation:cover-13-247 4s linear infinite}
-.poster .layer264{position:absolute;left:0;width:93.1035cqw;height:93.1035cqw;top:0;animation:cover-13-248 4s linear infinite}
-.poster .layer265{position:absolute;left:0;width:93.1035cqw;height:93.1035cqw;top:0;animation:cover-13-249 4s linear infinite}
-.poster .layer266{position:absolute;left:0;width:93.1035cqw;height:93.1035cqw;top:0;animation:cover-13-250 4s linear infinite}
-.poster .layer267{position:absolute;left:0;width:93.1035cqw;height:93.1035cqw;top:0;animation:cover-13-251 4s linear infinite}
-.poster .layer268{position:absolute;left:0;width:93.1035cqw;height:93.1035cqw;top:0;animation:cover-13-252 4s linear infinite}
-.poster .layer269{position:absolute;left:0;opacity:0;overflow:clip;width:93.1035cqw;height:93.1035cqw;top:0;animation:cover-13-253 4s linear infinite}
-.poster .layer270{position:absolute;align-content:stretch;display:flex;flex-direction:column;gap:3.1033cqw;align-items:center;left:7.5871cqw;overflow:clip;top:104.8291cqw;width:84.8274cqw}
-.poster .layer271{height:8.2046cqw;position:relative;flex-shrink:0;width:60.6898cqw}
-.poster .layer272{font-family:"Poppins",Inter,"PingFang SC",sans-serif;font-weight:500;height:3.7931cqw;line-height:normal;position:relative;flex-shrink:0;font-size:2.2413cqw;color:#ffd633;text-align:center;letter-spacing:0.3793cqw;width:84.8274cqw}
-.poster .layer273{position:absolute;font-family:"Noto Sans SC",Inter,"PingFang SC",sans-serif;font-weight:400;height:4.138cqw;line-height:normal;left:50.0011cqw;opacity:0.65;font-size:2.4139cqw;color:white;text-align:center;top:119.6547cqw;width:84.8274cqw;transform:translateX(-50%)}
-.poster .layer274{position:absolute;background-color:#f4f3ef;align-content:stretch;display:flex;flex-direction:column;height:127.5863cqw;align-items:flex-start;left:0;overflow:clip;border-radius:3.4482cqw;top:0;width:100cqw}
-.poster .layer275{position:absolute;font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:700;font-weight:700;height:3.4482cqw;line-height:3.4482cqw;left:6.8982cqw;font-size:2.2413cqw;color:#0b3b39;top:6.2049cqw;width:70.6896cqw}
-.poster .layer276{position:absolute;font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:700;font-weight:700;height:31.0345cqw;line-height:31.0345cqw;left:5.8605cqw;font-size:25.8622cqw;color:#161616;top:13.1031cqw;letter-spacing:-1.3793cqw;width:90.6896cqw}
-.poster .layer277{position:absolute;height:82.4139cqw;left:29.6553cqw;top:42.7584cqw;width:86.8965cqw}
-.poster .layer278{position:absolute;height:75.862cqw;left:11.7252cqw;top:38.9648cqw;width:92.0688cqw}
-.poster .layer279{position:absolute;font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:700;font-weight:700;height:7.5863cqw;line-height:0;left:81.7233cqw;font-size:2.5173cqw;color:#0b3b39;top:39.9983cqw;width:14.4827cqw}
-.poster .layer280{line-height:3.7931cqw}
-.poster .layer281{position:absolute;align-content:stretch;display:flex;flex-direction:column;align-items:flex-start;left:6.8982cqw;width:86.2071cqw;height:86.2071cqw;top:34.1378cqw;animation:cover-14-255 3.6s linear infinite}
-.poster .layer282{position:absolute;left:0;width:86.2071cqw;height:86.2071cqw;top:0}
-.poster .layer283{position:absolute;align-content:stretch;display:flex;flex-direction:column;height:111.248cqw;align-items:flex-start;left:0;top:0;width:27.0938cqw;animation:cover-14-256 3.6s linear infinite}
-.poster .layer284{position:absolute;left:0;mask-mode:alpha;mask-clip:no-clip;mask-repeat:no-repeat;mask-size:90.6007cqw 90.6007cqw;width:86.2071cqw;height:86.2071cqw;top:0;mask-image:url("./assets/gallery/14-3-4510e.svg")}
-.poster .layer285{position:absolute;align-content:stretch;display:flex;flex-direction:column;align-items:flex-start;left:0;width:86.2071cqw;height:86.2071cqw;top:0}
-.poster .layer286{position:absolute;left:0;mask-mode:alpha;mask-clip:no-clip;mask-repeat:no-repeat;mask-size:90.6007cqw 90.6007cqw;width:86.2071cqw;height:86.2071cqw;top:0;mask-image:url("./assets/gallery/14-5-2c53a.svg")}
 .poster .layer327{position:absolute;background-color:white;height:127.5863cqw;left:0;overflow:clip;border-radius:3.4482cqw;top:0;width:100cqw}
 .poster .layer328{position:absolute;font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:500;font-weight:500;height:3.4482cqw;line-height:3.1033cqw;left:6.8982cqw;font-size:2.1724cqw;color:#101114;top:6.2049cqw;width:86.2071cqw}
 .poster .layer329{position:absolute;font-family:"Bowlby One SC",Inter,"PingFang SC",sans-serif;height:16.5518cqw;line-height:15.517cqw;left:50.0011cqw;font-size:12.2415cqw;color:#e4e7ec;text-align:center;top:16.2077cqw;width:91.7243cqw;transform:translateX(-50%)}
@@ -393,976 +232,72 @@
 .poster .layer347{position:absolute;align-content:stretch;display:flex;gap:2.7584cqw;align-items:center;left:6.8982cqw;overflow:clip;color:white;top:120.6881cqw;width:86.2071cqw}
 .poster .layer348{font-family:"Fredoka",Inter,"PingFang SC",sans-serif;font-weight:700;font-weight:700;height:5.5173cqw;line-height:5.5173cqw;position:relative;flex-shrink:0;font-size:4.483cqw;width:11.7243cqw;font-variation-settings:"wdth" 100}
 .poster .layer349{font-family:"Noto Sans SC",Inter,"PingFang SC",sans-serif;font-weight:400;height:4.8274cqw;line-height:4.138cqw;opacity:0.76;position:relative;flex-shrink:0;font-size:2.4828cqw;width:62.069cqw}
-.poster .layer350{position:absolute;background-color:#169bf5;height:127.5863cqw;left:0;overflow:clip;border-radius:3.4482cqw;top:0;width:100cqw}
-.poster .layer351{position:absolute;height:151.7243cqw;left:-6.8982cqw;top:-18.9636cqw;width:113.7934cqw;animation:cover-18-393 4s linear alternate infinite}
-.poster .layer352{position:absolute;height:127.5863cqw;left:0;top:0;width:100cqw;animation:cover-18-394 4s linear alternate infinite}
-.poster .layer353{position:absolute;height:127.5863cqw;left:0;top:0;width:100cqw;animation:cover-18-395 4s linear alternate infinite}
-.poster .layer354{position:absolute;height:151.7243cqw;left:-6.8982cqw;mask-mode:alpha;mask-clip:no-clip;mask-repeat:no-repeat;mask-size:121.5778cqw 157.4717cqw;top:-18.9636cqw;width:113.7934cqw;mask-image:url("./assets/gallery/18--21d6e.svg")}
-.poster .layer355{position:absolute;height:127.5863cqw;left:0;top:0;width:100cqw;animation:cover-18-396 4s linear alternate infinite}
-.poster .layer356{position:absolute;height:151.7243cqw;left:-6.8982cqw;mask-mode:alpha;mask-clip:no-clip;mask-repeat:no-repeat;mask-size:121.5778cqw 157.4717cqw;top:-18.9636cqw;width:113.7934cqw;mask-image:url("./assets/gallery/18-1-15fd3.svg")}
-.poster .layer357{position:absolute;height:170.6896cqw;left:22.4127cqw;top:20.1714cqw;width:68.2761cqw;animation:cover-18-397 4s linear alternate infinite}
-.poster .layer358{position:absolute;height:85.345cqw;left:0;top:0;width:68.2761cqw}
-.poster .layer359{position:absolute;display:flex;height:41.9772cqw;align-items:center;justify-content:center;left:-5.8605cqw;top:45.9183cqw;width:84.6999cqw;animation:cover-18-398 4s linear alternate infinite}
-.poster .layer360{flex:none;transform:matrix(0.9816272258758545, -0.19080901145935059, 0.19080901145935059, 0.9816272258758545, 0, 0)}
-.poster .layer361{height:27.0117cqw;position:relative;width:81.0347cqw}
-.poster .layer362{position:absolute;background-color:#f6f3eb;height:127.5863cqw;left:0;overflow:clip;border-radius:3.4482cqw;top:0;width:100cqw}
-.poster .layer363{position:absolute;height:127.5863cqw;left:0;top:0;width:100cqw;background-image:linear-gradient(124.18745399881529deg, rgba(255, 255, 255, 0.6) 14.286%, rgba(255, 255, 255, 0) 53.571%, rgba(120, 115, 87, 0.14) 85.714%)}
-.poster .layer364{position:absolute;display:flex;height:124.1087cqw;align-items:center;justify-content:center;left:-20.299cqw;top:-39.2966cqw;width:95.7709cqw}
-.poster .layer365{flex:none;transform:rotate(-20deg)}
-.poster .layer366{background-color:#f6f3eb;align-content:stretch;display:flex;flex-direction:column;height:109.4826cqw;align-items:flex-start;padding:0.5171cqw;position:relative;border-radius:0.276cqw;box-shadow:0.0851cqw 0.2126cqw 0.2977cqw 0cqw #171c141a,0.4253cqw 0.8506cqw 1.3609cqw 0cqw #1a211a29;width:62.069cqw}
-.poster .layer367{height:108.4483cqw;position:relative;flex-shrink:0;width:61.0347cqw}
-.poster .layer368{position:absolute;display:flex;height:99.8648cqw;align-items:center;justify-content:center;left:50.0606cqw;top:-36.1409cqw;width:69.5349cqw}
-.poster .layer369{flex:none;transform:rotate(12deg)}
-.poster .layer370{background-color:#f6f3eb;align-content:stretch;display:flex;flex-direction:column;height:91.1017cqw;align-items:flex-start;padding:0.5171cqw;position:relative;border-radius:0.276cqw;box-shadow:0.0851cqw 0.2126cqw 0.2977cqw 0cqw #171c141a,0.4253cqw 0.8506cqw 1.3609cqw 0cqw #1a211a29;width:51.7243cqw}
-.poster .layer371{height:90.067cqw;position:relative;flex-shrink:0;width:50.6896cqw}
-.poster .layer372{position:absolute;display:flex;height:82.781cqw;align-items:center;justify-content:center;left:-21.8215cqw;top:39.6453cqw;width:56.0542cqw}
-.poster .layer373{flex:none;transform:rotate(10deg)}
-.poster .layer374{background-color:#f6f3eb;align-content:stretch;display:flex;flex-direction:column;height:76.397cqw;align-items:flex-start;padding:0.5171cqw;position:relative;border-radius:0.276cqw;box-shadow:0.0851cqw 0.2126cqw 0.2977cqw 0cqw #171c141a,0.4253cqw 0.8506cqw 1.3609cqw 0cqw #1a211a29;width:43.4482cqw}
-.poster .layer375{height:75.3622cqw;position:relative;flex-shrink:0;width:42.4139cqw}
-.poster .layer376{position:absolute;display:flex;height:88.1494cqw;align-items:center;justify-content:center;left:63.4487cqw;top:49.0272cqw;width:64.8245cqw}
-.poster .layer377{flex:none;transform:rotate(16deg)}
-.poster .layer378{background-color:#f6f3eb;align-content:stretch;display:flex;flex-direction:column;height:78.8475cqw;align-items:flex-start;padding:0.5171cqw;position:relative;border-radius:0.276cqw;box-shadow:0.0851cqw 0.2126cqw 0.2977cqw 0cqw #171c141a,0.4253cqw 0.8506cqw 1.3609cqw 0cqw #1a211a29;width:44.8274cqw}
-.poster .layer379{height:77.8132cqw;position:relative;flex-shrink:0;width:43.7931cqw}
-.poster .layer380{position:absolute;display:flex;height:90.4876cqw;align-items:center;justify-content:center;left:-4.9078cqw;top:2.3433cqw;width:65.6742cqw}
-.poster .layer381{flex:none;transform:rotate(15deg)}
-.poster .layer382{background-color:#f6f3eb;align-content:stretch;display:flex;flex-direction:column;height:81.2984cqw;align-items:flex-start;padding:0.5171cqw;position:relative;border-radius:0.276cqw;box-shadow:0.0851cqw 0.2126cqw 0.2977cqw 0cqw #171c141a,0.4253cqw 0.8506cqw 1.3609cqw 0cqw #1a211a29;width:46.2071cqw}
-.poster .layer383{height:80.2637cqw;position:relative;flex-shrink:0;width:45.1723cqw}
-.poster .layer384{position:absolute;display:flex;height:95.2402cqw;align-items:center;justify-content:center;left:35.1925cqw;top:-8.6546cqw;width:74.4385cqw}
-.poster .layer385{flex:none;transform:rotate(-21deg)}
-.poster .layer386{background-color:#f6f3eb;align-content:stretch;display:flex;flex-direction:column;height:83.7493cqw;align-items:flex-start;padding:0.5171cqw;position:relative;border-radius:0.276cqw;box-shadow:0.0851cqw 0.2126cqw 0.2977cqw 0cqw #171c141a,0.4253cqw 0.8506cqw 1.3609cqw 0cqw #1a211a29;width:47.5863cqw}
-.poster .layer387{height:82.7146cqw;position:relative;flex-shrink:0;width:46.5516cqw}
-.poster .layer388{position:absolute;display:flex;height:93.6215cqw;align-items:center;justify-content:center;left:-19.929cqw;top:68.3607cqw;width:68.8273cqw}
-.poster .layer389{position:absolute;display:flex;height:91.4032cqw;align-items:center;justify-content:center;left:51.8341cqw;top:53.6075cqw;width:61.8521cqw}
-.poster .layer390{background-color:#f6f3eb;align-content:stretch;display:flex;flex-direction:column;height:84.3617cqw;align-items:flex-start;padding:0.5171cqw;position:relative;border-radius:0.276cqw;box-shadow:0.0851cqw 0.2126cqw 0.2977cqw 0cqw #171c141a,0.4253cqw 0.8506cqw 1.3609cqw 0cqw #1a211a29;width:47.9312cqw}
-.poster .layer391{height:83.3275cqw;position:relative;flex-shrink:0;width:46.8965cqw}
-.poster .layer392{position:absolute;display:flex;height:89.7999cqw;align-items:center;justify-content:center;left:9.4074cqw;top:56.8227cqw;width:62.5649cqw}
-.poster .layer393{flex:none;transform:rotate(-12deg)}
-.poster .layer394{background-color:#f6f3eb;align-content:stretch;display:flex;flex-direction:column;height:81.9112cqw;align-items:flex-start;padding:0.5171cqw;position:relative;border-radius:0.276cqw;box-shadow:0.0851cqw 0.2126cqw 0.2977cqw 0cqw #171c141a,0.4253cqw 0.8506cqw 1.3609cqw 0cqw #1a211a29;width:46.5516cqw}
-.poster .layer395{height:80.8765cqw;position:relative;flex-shrink:0;width:45.5173cqw}
 .poster .layer396{position:absolute;background-color:#0e0d0c;height:127.5863cqw;left:0;overflow:clip;border-radius:3.4482cqw;top:0;width:100cqw}
-.poster .layer397{position:absolute;height:127.5863cqw;left:0;top:0;width:100cqw;animation:tea-zoom 6s ease-in-out infinite}
-.poster .layer398{position:absolute;inset:28.2774cqw -22.9315cqw 5.516cqw -17.76cqw}
-.poster .layer399{position:absolute;height:101.7241cqw;left:-72.4137cqw;mix-blend-mode:soft-light;opacity:0;top:24.8283cqw;width:65.5173cqw;background-image:linear-gradient(90deg,#ffd68200,#ffe8b2f2,#ffd68200);animation:tea-light 6s ease-in-out infinite}
-.poster .layer400{position:absolute;height:31.0345cqw;left:0;right:0;top:18.9636cqw;background-image:linear-gradient(180deg,#0e0d0c,#0e0d0cf0 30%,#0e0d0c00)}
-.poster .layer401{position:absolute;height:24.138cqw;left:0;top:103.447cqw;width:100cqw;background-image:linear-gradient(180deg,#0e0d0c00,#0e0d0c 74%,#0e0d0c)}
 .poster .layer402{position:absolute;align-content:stretch;display:flex;flex-direction:column;font-weight:400;gap:1.3792cqw;height:19.6551cqw;align-items:flex-start;left:8.9651cqw;overflow:clip;color:#f0e5d4;text-align:center;top:9.3095cqw;width:82.069cqw}
 .poster .layer403{font-family:"Songti SC",Inter,"PingFang SC",sans-serif;line-height:14.4827cqw;position:relative;flex-shrink:0;font-size:10.0002cqw;letter-spacing:1.0345cqw;width:100%}
 .poster .layer404{font-family:"Noto Sans SC",Inter,"PingFang SC",sans-serif;line-height:3.4482cqw;opacity:0.72;position:relative;flex-shrink:0;font-size:2.069cqw;letter-spacing:0.6207cqw;width:100%}
 .poster .layer405{position:absolute;align-content:stretch;display:flex;flex-direction:column;font-weight:400;gap:1.0343cqw;height:9.6553cqw;align-items:flex-end;left:8.9651cqw;overflow:clip;color:#f0e5d4;text-align:center;top:114.8277cqw;width:82.069cqw}
 .poster .layer406{font-family:"Songti SC",Inter,"PingFang SC",sans-serif;line-height:5.1723cqw;position:relative;flex-shrink:0;font-size:3.4482cqw;letter-spacing:0.04em;width:100%}
 .poster .layer407{font-family:"Noto Sans SC",Inter,"PingFang SC",sans-serif;line-height:3.1033cqw;opacity:0.65;position:relative;flex-shrink:0;font-size:2.069cqw;letter-spacing:0.3448cqw;width:100%;white-space:pre-wrap}
-.poster .layer408{position:absolute;background-color:#f3f5f8;height:119.355cqw;left:0;overflow:clip;border-radius:3.8711cqw;top:0;width:100cqw}
-.poster .layer409{position:absolute;left:-1.289cqw;width:102.4002cqw;height:102.4002cqw;top:8.0644cqw}
-.poster .layer410{height:123.3335cqw;overflow:clip;position:relative;border-radius:4.0001cqw;width:100cqw}
-.poster .layer411{position:absolute;background-color:#f3f5f8;height:123.3335cqw;left:0;overflow:clip;border-radius:4.0001cqw;top:0;width:100cqw}
-.poster .layer412{position:absolute;background-color:#f3f5f8;height:117.0003cqw;left:-31.6679cqw;overflow:clip;border-radius:3.1199cqw;top:3.0011cqw;width:164.1901cqw}
-.poster .layer413{position:absolute;height:101.4002cqw;left:28.86cqw;top:5.4596cqw;width:109.2003cqw}
-.poster .layer414{position:absolute;left:123.6295cqw;width:16.3799cqw;height:16.3799cqw;top:21.4518cqw}
-.poster .layer415{position:absolute;font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:400;line-height:9.3602cqw;left:9.361cqw;font-size:5.46cqw;color:#2456f5;top:101.4007cqw;width:109.2003cqw}
-.poster .layer416{position:absolute;background-color:#101114;height:127.5863cqw;left:0;overflow:clip;border-radius:4.138cqw;top:0;width:100cqw}
-.poster .layer417{position:absolute;background-color:#101114;height:128.2761cqw;left:-39.9983cqw;overflow:clip;border-radius:3.4206cqw;top:0;width:180.014cqw}
-.poster .layer418{position:absolute;display:flex;height:138.5085cqw;align-items:center;justify-content:center;left:29.7956cqw;top:-2.1392cqw;width:113.565cqw}
-.poster .layer419{flex:none;transform:rotate(7deg)}
-.poster .layer420{background-color:#2456f5;font-family:"Inter",Inter,"PingFang SC",sans-serif;font-weight:500;font-weight:500;height:127.4208cqw;overflow:clip;position:relative;color:white;width:98.7726cqw}
-.poster .layer421{position:absolute;line-height:0;left:6.8429cqw;font-size:22.2345cqw;top:6.4133cqw;letter-spacing:-0.4276cqw;width:91.931cqw}
-.poster .layer422{line-height:29.0761cqw}
-.poster .layer423{position:absolute;line-height:5.9863cqw;left:6.8429cqw;font-size:4.2758cqw;top:111.1744cqw;width:89.7931cqw}
 
 /* Component motion uses independent local cycles, separate from the gallery scroll. */
-@keyframes cover-3-8{
-0%{transform:translate(0cqw,0cqw) rotate(0deg) scale(1)}
-3.2841%{transform:translate(0cqw,0cqw) rotate(0deg) scale(1)}
-4.3788%{transform:translate(0.0306cqw,0.1523cqw) rotate(0.129deg) scale(0.9989)}
-6.5682%{transform:translate(0.2126cqw,1.0632cqw) rotate(0.9deg) scale(0.992)}
-8.7575%{transform:translate(0.3947cqw,1.9742cqw) rotate(1.671deg) scale(0.9851)}
-10.3996%{transform:translate(0.4253cqw,2.1264cqw) rotate(1.8deg) scale(0.984)}
-10.9469%{transform:translate(0.4253cqw,2.1264cqw) rotate(1.8deg) scale(0.984)}
-11.4943%{transform:translate(0.2964cqw,1.7956cqw) rotate(1.454deg) scale(0.9854)}
-13.1363%{transform:translate(-0.4308cqw,-0.0749cqw) rotate(-0.5deg) scale(0.9932)}
-15.873%{transform:translate(-0.9284cqw,-1.3545cqw) rotate(-1.838deg) scale(0.9986)}
-16.9677%{transform:translate(-1.0632cqw,-1.7012cqw) rotate(-2.2deg) scale(1)}
-18.6098%{transform:translate(-1.0632cqw,-1.7012cqw) rotate(-2.2deg) scale(1)}
-20.2518%{transform:translate(-1.0113cqw,-1.5621cqw) rotate(-2.086deg) scale(1)}
-22.4412%{transform:translate(-0.7357cqw,-0.828cqw) rotate(-1.481deg) scale(0.999)}
-24.6306%{transform:translate(-0.4695cqw,-0.1178cqw) rotate(-0.897deg) scale(0.9981)}
-25.7253%{transform:translate(-0.4253cqw,0cqw) rotate(-0.8deg) scale(0.998)}
-26.2726%{transform:translate(-0.4253cqw,0cqw) rotate(-0.8deg) scale(0.998)}
-26.82%{transform:translate(-0.5035cqw,-0.1986cqw) rotate(-0.9deg) scale(0.9983)}
-29.0093%{transform:translate(-0.7557cqw,-0.8416cqw) rotate(-1.224deg) scale(0.9994)}
-31.1987%{transform:translate(-0.8897cqw,-1.1827cqw) rotate(-1.396deg) scale(1)}
-31.7461%{transform:translate(-0.8931cqw,-1.1908cqw) rotate(-1.397deg) scale(1)}
-33.3881%{transform:translate(-0.8931cqw,-1.1908cqw) rotate(-1.4deg) scale(1)}
-33.9355%{transform:translate(-0.8923cqw,-1.1891cqw) rotate(-1.341deg) scale(0.9998)}
-35.5775%{transform:translate(-0.7753cqw,-0.9552cqw) rotate(-1.164deg) scale(0.9993)}
-37.7669%{transform:translate(-0.4674cqw,-0.3394cqw) rotate(-0.545deg) scale(0.9975)}
-39.9563%{transform:translate(-0.1089cqw,0.3772cqw) rotate(0.175deg) scale(0.9954)}
-42.1456%{transform:translate(0.0991cqw,0.794cqw) rotate(0.593deg) scale(0.9942)}
-43.7877%{transform:translate(0.1276cqw,0.8506cqw) rotate(0.65deg) scale(0.9941)}
-44.335%{transform:translate(0.1276cqw,0.8506cqw) rotate(0.65deg) scale(0.994)}
-44.8824%{transform:translate(0.1263cqw,0.8421cqw) rotate(0.65deg) scale(0.994)}
-47.0718%{transform:translate(0.1021cqw,0.6809cqw) rotate(0.52deg) scale(0.9952)}
-49.2611%{transform:translate(0.0536cqw,0.356cqw) rotate(0.272deg) scale(0.9975)}
-51.4505%{transform:translate(0.0119cqw,0.08cqw) rotate(0.061deg) scale(0.9994)}
-53.0926%{transform:translate(0cqw,0cqw) rotate(0deg) scale(1)}
-64.0395%{transform:translate(0cqw,0cqw) rotate(0deg) scale(1)}
-64.5868%{transform:translate(0.0102cqw,0.0515cqw) rotate(0.044deg) scale(0.9996)}
-66.7762%{transform:translate(0.1574cqw,0.7859cqw) rotate(0.665deg) scale(0.9941)}
-68.9656%{transform:translate(0.3636cqw,1.8185cqw) rotate(1.54deg) scale(0.9863)}
-71.155%{transform:translate(0.4253cqw,2.1264cqw) rotate(1.8deg) scale(0.984)}
-71.7023%{transform:translate(0.4253cqw,2.1264cqw) rotate(1.8deg) scale(0.984)}
-73.8917%{transform:translate(-0.2709cqw,0.336cqw) rotate(-0.071deg) scale(0.9915)}
-76.0811%{transform:translate(-0.8327cqw,-1.1083cqw) rotate(-1.58deg) scale(0.9975)}
-78.2705%{transform:translate(-1.0632cqw,-1.7012cqw) rotate(-2.2deg) scale(1)}
-79.3652%{transform:translate(-1.0632cqw,-1.7012cqw) rotate(-2.2deg) scale(1)}
-80.4599%{transform:translate(-1.0437cqw,-1.6488cqw) rotate(-2.157deg) scale(1)}
-82.6492%{transform:translate(-0.8183cqw,-1.0475cqw) rotate(-1.662deg) scale(0.9992)}
-84.8386%{transform:translate(-0.5146cqw,-0.2386cqw) rotate(-0.996deg) scale(0.9983)}
-86.4807%{transform:translate(-0.4253cqw,0cqw) rotate(-0.8deg) scale(0.998)}
-87.028%{transform:translate(-0.4253cqw,0cqw) rotate(-0.8deg) scale(0.998)}
-87.5754%{transform:translate(-0.4266cqw,-0.0038cqw) rotate(-0.889deg) scale(0.9983)}
-89.2174%{transform:translate(-0.7026cqw,-0.706cqw) rotate(-1.156deg) scale(0.9992)}
-100%{transform:translate(0cqw,0cqw) rotate(0deg) scale(1)}
-}
-@keyframes cover-3-9{
-0%{transform:translate(0cqw,0cqw) rotate(0deg) scale(1)}
-10.9469%{transform:translate(0cqw,0cqw) rotate(0deg) scale(1)}
-11.4943%{transform:translate(-0.202cqw,-0.1837cqw) rotate(-0.432deg) scale(1.0154)}
-13.1363%{transform:translate(-1.3452cqw,-1.2227cqw) rotate(-2.875deg) scale(1.1024)}
-15.873%{transform:translate(-2.1273cqw,-1.9338cqw) rotate(-4.547deg) scale(1.1619)}
-16.9677%{transform:translate(-2.3391cqw,-2.1264cqw) rotate(-5deg) scale(1.178)}
-18.6098%{transform:translate(-2.3391cqw,-2.1264cqw) rotate(-5deg) scale(1.178)}
-20.2518%{transform:translate(-2.2417cqw,-2.0154cqw) rotate(-4.428deg) scale(1.169)}
-22.4412%{transform:translate(-1.7279cqw,-1.4281cqw) rotate(-1.407deg) scale(1.1215)}
-24.6306%{transform:translate(-1.2308cqw,-0.8599cqw) rotate(1.515deg) scale(1.0756)}
-25.7253%{transform:translate(-1.1483cqw,-0.7655cqw) rotate(2deg) scale(1.068)}
-26.2726%{transform:translate(-1.1483cqw,-0.7655cqw) rotate(2deg) scale(1.068)}
-26.82%{transform:translate(-1.2618cqw,-0.8718cqw) rotate(1.098deg) scale(1.0772)}
-29.0093%{transform:translate(-1.6293cqw,-1.2163cqw) rotate(-1.816deg) scale(1.1069)}
-31.1987%{transform:translate(-1.8241cqw,-1.3992cqw) rotate(-3.363deg) scale(1.1226)}
-31.7461%{transform:translate(-1.8287cqw,-1.4034cqw) rotate(-3.4deg) scale(1.123)}
-33.3881%{transform:translate(-1.8287cqw,-1.4034cqw) rotate(-3.4deg) scale(1.123)}
-33.9355%{transform:translate(-1.827cqw,-1.4022cqw) rotate(-3.302deg) scale(1.1195)}
-35.5775%{transform:translate(-1.6178cqw,-1.2414cqw) rotate(-3.008deg) scale(1.1088)}
-37.7669%{transform:translate(-1.0662cqw,-0.8183cqw) rotate(-1.982deg) scale(1.0717)}
-39.9563%{transform:translate(-0.424cqw,-0.3253cqw) rotate(-0.788deg) scale(1.0285)}
-42.1456%{transform:translate(-0.0506cqw,-0.0391cqw) rotate(-0.094deg) scale(1.0034)}
-43.7877%{transform:translate(0cqw,0cqw) rotate(0deg) scale(1)}
-71.7023%{transform:translate(0cqw,0cqw) rotate(0deg) scale(1)}
-73.8917%{transform:translate(-1.0943cqw,-0.9947cqw) rotate(-2.339deg) scale(1.0833)}
-76.0811%{transform:translate(-1.9767cqw,-1.7968cqw) rotate(-4.225deg) scale(1.1504)}
-78.2705%{transform:translate(-2.3391cqw,-2.1264cqw) rotate(-5deg) scale(1.178)}
-79.3652%{transform:translate(-2.3391cqw,-2.1264cqw) rotate(-5deg) scale(1.178)}
-80.4599%{transform:translate(-2.3025cqw,-2.0843cqw) rotate(-4.784deg) scale(1.1746)}
-82.6492%{transform:translate(-1.8815cqw,-1.6033cqw) rotate(-2.31deg) scale(1.1357)}
-84.8386%{transform:translate(-1.3154cqw,-0.9565cqw) rotate(1.019deg) scale(1.0834)}
-86.4807%{transform:translate(-1.1483cqw,-0.7655cqw) rotate(2deg) scale(1.068)}
-87.028%{transform:translate(-1.1483cqw,-0.7655cqw) rotate(2deg) scale(1.068)}
-87.5754%{transform:translate(-1.1504cqw,-0.7676cqw) rotate(1.983deg) scale(1.0762)}
-89.2174%{transform:translate(-1.5519cqw,-1.1436cqw) rotate(-1.201deg) scale(1.1006)}
-100%{transform:translate(0cqw,0cqw) rotate(0deg) scale(1)}
-}
-@keyframes cover-3-10{
-0%{opacity:1;transform:translate(0cqw,0cqw) rotate(0deg) scale(1)}
-3.2841%{opacity:1;transform:translate(0cqw,0cqw) rotate(0deg) scale(1)}
-4.3788%{opacity:0.98;transform:translate(-0.0306cqw,0.0914cqw) rotate(0.93deg) scale(0.9828)}
-6.5682%{opacity:0.86;transform:translate(-0.2126cqw,0.6379cqw) rotate(6.5deg) scale(0.88)}
-8.7575%{opacity:0.74;transform:translate(-0.3947cqw,1.1844cqw) rotate(12.07deg) scale(0.7772)}
-10.3996%{opacity:0.72;transform:translate(-0.4253cqw,1.2759cqw) rotate(13deg) scale(0.76)}
-10.9469%{opacity:0.72;transform:translate(-0.4253cqw,1.2759cqw) rotate(13deg) scale(0.76)}
-11.4943%{opacity:0.7442;transform:translate(-0.4253cqw,1.0186cqw) rotate(10.839deg) scale(0.7963)}
-13.1363%{opacity:0.881;transform:translate(-0.4253cqw,-0.4363cqw) rotate(-1.377deg) scale(1.0015)}
-15.873%{opacity:0.9747;transform:translate(-0.4253cqw,-1.4315cqw) rotate(-9.737deg) scale(1.142)}
-16.9677%{opacity:1;transform:translate(-0.4253cqw,-1.7012cqw) rotate(-12deg) scale(1.18)}
-18.6098%{opacity:1;transform:translate(-0.4253cqw,-1.7012cqw) rotate(-12deg) scale(1.18)}
-20.2518%{opacity:0.9739;transform:translate(-0.4602cqw,-1.4928cqw) rotate(-10.612deg) scale(1.1547)}
-22.4412%{opacity:0.8358;transform:translate(-0.6435cqw,-0.3913cqw) rotate(-3.275deg) scale(1.0209)}
-24.6306%{opacity:0.7022;transform:translate(-0.8212cqw,0.6737cqw) rotate(3.822deg) scale(0.8915)}
-25.7253%{opacity:0.68;transform:translate(-0.8506cqw,0.8506cqw) rotate(5deg) scale(0.87)}
-26.2726%{opacity:0.68;transform:translate(-0.8506cqw,0.8506cqw) rotate(5deg) scale(0.87)}
-26.82%{opacity:0.7334;transform:translate(-0.6375cqw,0.4955cqw) rotate(2.83deg) scale(0.9067)}
-29.0093%{opacity:0.9061;transform:translate(0.051cqw,-0.6524cqw) rotate(-4.187deg) scale(1.0255)}
-31.1987%{opacity:0.9978;transform:translate(0.4164cqw,-1.261cqw) rotate(-7.91deg) scale(1.0885)}
-31.7461%{opacity:1;transform:translate(0.4253cqw,-1.2759cqw) rotate(-8deg) scale(1.09)}
-33.3881%{opacity:1;transform:translate(0.4253cqw,-1.2759cqw) rotate(-8deg) scale(1.09)}
-33.9355%{opacity:0.9998;transform:translate(0.4244cqw,-1.2742cqw) rotate(-7.984deg) scale(1.0897)}
-35.5775%{opacity:0.9712;transform:translate(0.327cqw,-1.0305cqw) rotate(-5.924deg) scale(1.0566)}
-37.7669%{opacity:0.8957;transform:translate(0.0706cqw,-0.3891cqw) rotate(-0.493deg) scale(0.969)}
-39.9563%{opacity:0.8079;transform:translate(-0.228cqw,0.3577cqw) rotate(5.828deg) scale(0.8672)}
-42.1456%{opacity:0.7569;transform:translate(-0.4015cqw,0.7915cqw) rotate(9.5deg) scale(0.8081)}
-43.7877%{opacity:0.75;transform:translate(-0.4253cqw,0.8506cqw) rotate(10deg) scale(0.8)}
-44.335%{opacity:0.75;transform:translate(-0.4253cqw,0.8506cqw) rotate(10deg) scale(0.8)}
-44.8824%{opacity:0.7525;transform:translate(-0.421cqw,0.8421cqw) rotate(9.901deg) scale(0.802)}
-47.0718%{opacity:0.7999;transform:translate(-0.3402cqw,0.6809cqw) rotate(8.004deg) scale(0.8399)}
-49.2611%{opacity:0.8954;transform:translate(-0.1778cqw,0.356cqw) rotate(4.184deg) scale(0.9163)}
-51.4505%{opacity:0.9765;transform:translate(-0.04cqw,0.08cqw) rotate(0.941deg) scale(0.9812)}
-53.0926%{opacity:1;transform:translate(0cqw,0cqw) rotate(0deg) scale(1)}
-64.0395%{opacity:1;transform:translate(0cqw,0cqw) rotate(0deg) scale(1)}
-64.5868%{opacity:0.9932;transform:translate(-0.0102cqw,0.031cqw) rotate(0.316deg) scale(0.9942)}
-66.7762%{opacity:0.8965;transform:translate(-0.1574cqw,0.4716cqw) rotate(4.805deg) scale(0.9113)}
-68.9656%{opacity:0.7605;transform:translate(-0.3636cqw,1.0913cqw) rotate(11.119deg) scale(0.7947)}
-71.155%{opacity:0.72;transform:translate(-0.4253cqw,1.2759cqw) rotate(13deg) scale(0.76)}
-71.7023%{opacity:0.72;transform:translate(-0.4253cqw,1.2759cqw) rotate(13deg) scale(0.76)}
-73.8917%{opacity:0.851;transform:translate(-0.4253cqw,-0.1165cqw) rotate(1.306deg) scale(0.9565)}
-76.0811%{opacity:0.9566;transform:translate(-0.4253cqw,-1.2401cqw) rotate(-8.127deg) scale(1.1149)}
-78.2705%{opacity:1;transform:translate(-0.4253cqw,-1.7012cqw) rotate(-12deg) scale(1.18)}
-79.3652%{opacity:1;transform:translate(-0.4253cqw,-1.7012cqw) rotate(-12deg) scale(1.18)}
-80.4599%{opacity:0.9901;transform:translate(-0.4385cqw,-1.6225cqw) rotate(-11.476deg) scale(1.1704)}
-82.6492%{opacity:0.877;transform:translate(-0.5886cqw,-0.7204cqw) rotate(-5.467deg) scale(1.0609)}
-84.8386%{opacity:0.7249;transform:translate(-0.791cqw,0.4929cqw) rotate(2.617deg) scale(0.9135)}
-86.4807%{opacity:0.68;transform:translate(-0.8506cqw,0.8506cqw) rotate(5deg) scale(0.87)}
-87.028%{opacity:0.68;transform:translate(-0.8506cqw,0.8506cqw) rotate(5deg) scale(0.87)}
-87.5754%{opacity:0.681;transform:translate(-0.8467cqw,0.8438cqw) rotate(4.96deg) scale(0.8707)}
-89.2174%{opacity:0.8697;transform:translate(-0.094cqw,-0.41cqw) rotate(-2.707deg) scale(1.0004)}
-100%{opacity:1;transform:translate(0cqw,0cqw) rotate(0deg) scale(1)}
-}
-@keyframes cover-3-11{
-0%{opacity:1;transform:translate(0cqw,0cqw) rotate(0deg) scale(1)}
-3.2841%{opacity:1;transform:translate(0cqw,0cqw) rotate(0deg) scale(1)}
-4.3788%{opacity:0.9714;transform:translate(0.0306cqw,0.0914cqw) rotate(-0.787deg) scale(0.9807)}
-6.5682%{opacity:0.8;transform:translate(0.2126cqw,0.6379cqw) rotate(-5.5deg) scale(0.865)}
-8.7575%{opacity:0.6286;transform:translate(0.3947cqw,1.1844cqw) rotate(-10.213deg) scale(0.7493)}
-10.3996%{opacity:0.6;transform:translate(0.4253cqw,1.2759cqw) rotate(-11deg) scale(0.73)}
-10.9469%{opacity:0.6;transform:translate(0.4253cqw,1.2759cqw) rotate(-11deg) scale(0.73)}
-11.4943%{opacity:0.6311;transform:translate(0.3887cqw,1.0551cqw) rotate(-9.098deg) scale(0.7611)}
-13.1363%{opacity:0.807;transform:translate(0.1807cqw,-0.1914cqw) rotate(1.652deg) scale(0.937)}
-15.873%{opacity:0.9274;transform:translate(0.0387cqw,-1.0449cqw) rotate(9.008deg) scale(1.0574)}
-16.9677%{opacity:0.96;transform:translate(0cqw,-1.2759cqw) rotate(11deg) scale(1.09)}
-18.6098%{opacity:0.96;transform:translate(0cqw,-1.2759cqw) rotate(11deg) scale(1.09)}
-20.2518%{opacity:0.9633;transform:translate(0.0349cqw,-1.3107cqw) rotate(9.367deg) scale(1.0957)}
-22.4412%{opacity:0.9805;transform:translate(0.2182cqw,-1.494cqw) rotate(0.735deg) scale(1.1259)}
-24.6306%{opacity:0.9972;transform:translate(0.3959cqw,-1.6718cqw) rotate(-7.615deg) scale(1.1552)}
-25.7253%{opacity:1;transform:translate(0.4253cqw,-1.7012cqw) rotate(-9deg) scale(1.16)}
-26.2726%{opacity:1;transform:translate(0.4253cqw,-1.7012cqw) rotate(-9deg) scale(1.16)}
-26.82%{opacity:0.9616;transform:translate(0.2832cqw,-1.346cqw) rotate(-6.83deg) scale(1.1183)}
-29.0093%{opacity:0.8375;transform:translate(-0.1756cqw,-0.1982cqw) rotate(0.187deg) scale(0.9833)}
-31.1987%{opacity:0.7716;transform:translate(-0.4193cqw,0.4104cqw) rotate(3.91deg) scale(0.9117)}
-31.7461%{opacity:0.77;transform:translate(-0.4253cqw,0.4253cqw) rotate(4deg) scale(0.91)}
-33.3881%{opacity:0.77;transform:translate(-0.4253cqw,0.4253cqw) rotate(4deg) scale(0.91)}
-33.9355%{opacity:0.7699;transform:translate(-0.4249cqw,0.4261cqw) rotate(3.986deg) scale(0.9071)}
-35.5775%{opacity:0.7619;transform:translate(-0.3764cqw,0.5235cqw) rotate(2.155deg) scale(0.8985)}
-37.7669%{opacity:0.7408;transform:translate(-0.2479cqw,0.78cqw) rotate(-2.673deg) scale(0.8683)}
-39.9563%{opacity:0.7162;transform:translate(-0.0987cqw,1.0785cqw) rotate(-8.292deg) scale(0.8332)}
-42.1456%{opacity:0.7019;transform:translate(-0.0119cqw,1.252cqw) rotate(-11.555deg) scale(0.8128)}
-43.7877%{opacity:0.7;transform:translate(0cqw,1.2759cqw) rotate(-12deg) scale(0.81)}
-44.335%{opacity:0.7;transform:translate(0cqw,1.2759cqw) rotate(-12deg) scale(0.81)}
-44.8824%{opacity:0.703;transform:translate(0cqw,1.2631cqw) rotate(-11.881deg) scale(0.8119)}
-47.0718%{opacity:0.7599;transform:translate(0cqw,1.0211cqw) rotate(-9.604deg) scale(0.8479)}
-49.2611%{opacity:0.8745;transform:translate(0cqw,0.5337cqw) rotate(-5.02deg) scale(0.9205)}
-51.4505%{opacity:0.9718;transform:translate(0cqw,0.1199cqw) rotate(-1.129deg) scale(0.9821)}
-53.0926%{opacity:1;transform:translate(0cqw,0cqw) rotate(0deg) scale(1)}
-64.0395%{opacity:1;transform:translate(0cqw,0cqw) rotate(0deg) scale(1)}
-64.5868%{opacity:0.9903;transform:translate(0.0102cqw,0.031cqw) rotate(-0.267deg) scale(0.9934)}
-66.7762%{opacity:0.8522;transform:translate(0.1574cqw,0.4716cqw) rotate(-4.066deg) scale(0.9002)}
-68.9656%{opacity:0.6579;transform:translate(0.3636cqw,1.0913cqw) rotate(-9.408deg) scale(0.7691)}
-71.155%{opacity:0.6;transform:translate(0.4253cqw,1.2759cqw) rotate(-11deg) scale(0.73)}
-71.7023%{opacity:0.6;transform:translate(0.4253cqw,1.2759cqw) rotate(-11deg) scale(0.73)}
-73.8917%{opacity:0.7684;transform:translate(0.2263cqw,0.0821cqw) rotate(-0.709deg) scale(0.8984)}
-76.0811%{opacity:0.9042;transform:translate(0.0659cqw,-0.8808cqw) rotate(7.592deg) scale(1.0342)}
-78.2705%{opacity:0.96;transform:translate(0cqw,-1.2759cqw) rotate(11deg) scale(1.09)}
-79.3652%{opacity:0.96;transform:translate(0cqw,-1.2759cqw) rotate(11deg) scale(1.09)}
-80.4599%{opacity:0.9612;transform:translate(0.0132cqw,-1.289cqw) rotate(10.384deg) scale(1.0922)}
-82.6492%{opacity:0.9754;transform:translate(0.1633cqw,-1.4392cqw) rotate(3.314deg) scale(1.1169)}
-84.8386%{opacity:0.9944;transform:translate(0.3657cqw,-1.6416cqw) rotate(-6.196deg) scale(1.1502)}
-86.4807%{opacity:1;transform:translate(0.4253cqw,-1.7012cqw) rotate(-9deg) scale(1.16)}
-87.028%{opacity:1;transform:translate(0.4253cqw,-1.7012cqw) rotate(-9deg) scale(1.16)}
-87.5754%{opacity:0.9993;transform:translate(0.4227cqw,-1.6943cqw) rotate(-8.96deg) scale(1.1592)}
-89.2174%{opacity:0.8636;transform:translate(-0.0791cqw,-0.4406cqw) rotate(-1.293deg) scale(1.0118)}
-100%{opacity:1;transform:translate(0cqw,0cqw) rotate(0deg) scale(1)}
-}
-@keyframes cover-3-12{
-0%{opacity:1;transform:translate(0cqw,0cqw) rotate(0deg) scale(1,1)}
-3.2841%{opacity:1;transform:translate(0cqw,0cqw) rotate(0deg) scale(1,1)}
-4.3788%{opacity:0.97;transform:translate(0.0304cqw,0.0608cqw) rotate(1.0726deg) scale(0.9836,0.9836)}
-6.5682%{opacity:0.79;transform:translate(0.2126cqw,0.4253cqw) rotate(7.5deg) scale(0.885,0.885)}
-8.7575%{opacity:0.61;transform:translate(0.3949cqw,0.7898cqw) rotate(13.9273deg) scale(0.7864,0.7864)}
-10.3996%{opacity:0.58;transform:translate(0.4253cqw,0.8506cqw) rotate(15deg) scale(0.77,0.77)}
-10.9469%{opacity:0.58;transform:translate(0.4253cqw,0.8506cqw) rotate(15deg) scale(0.77,0.77)}
-11.4943%{opacity:0.6059;transform:translate(0.4253cqw,0.777cqw) rotate(13.0117deg) scale(0.7933,0.7933)}
-13.1363%{opacity:0.7525;transform:translate(0.4253cqw,0.3614cqw) rotate(1.7731deg) scale(0.9253,0.9253)}
-15.873%{opacity:0.8528;transform:translate(0.4253cqw,0.077cqw) rotate(-5.9179deg) scale(1.0156,1.0156)}
-16.9677%{opacity:0.88;transform:translate(0.4253cqw,0cqw) rotate(-8deg) scale(1.04,1.04)}
-18.6098%{opacity:0.88;transform:translate(0.4253cqw,0cqw) rotate(-8deg) scale(1.04,1.04)}
-20.2518%{opacity:0.8898;transform:translate(0.3211cqw,-0.1042cqw) rotate(-8.6533deg) scale(1.058,1.058)}
-22.4412%{opacity:0.9416;transform:translate(-0.2296cqw,-0.6549cqw) rotate(-12.1061deg) scale(1.1529,1.1529)}
-24.6306%{opacity:0.9917;transform:translate(-0.7622cqw,-1.1875cqw) rotate(-15.4459deg) scale(1.2448,1.2448)}
-25.7253%{opacity:1;transform:translate(-0.8506cqw,-1.2759cqw) rotate(-16deg) scale(1.26,1.26)}
-26.2726%{opacity:1;transform:translate(-0.8506cqw,-1.2759cqw) rotate(-16deg) scale(1.26,1.26)}
-26.82%{opacity:0.99;transform:translate(-0.7796cqw,-1.2049cqw) rotate(-13.9965deg) scale(1.2366,1.2366)}
-29.0093%{opacity:0.9576;transform:translate(-0.55cqw,-0.9753cqw) rotate(-7.5193deg) scale(1.1611,1.1611)}
-31.1987%{opacity:0.9404;transform:translate(-0.4282cqw,-0.8535cqw) rotate(-4.0828deg) scale(1.121,1.121)}
-31.7461%{opacity:0.94;transform:translate(-0.4253cqw,-0.8506cqw) rotate(-4deg) scale(1.12,1.12)}
-33.3881%{opacity:0.94;transform:translate(-0.4253cqw,-0.8506cqw) rotate(-4deg) scale(1.12,1.12)}
-33.9355%{opacity:0.9396;transform:translate(-0.4242cqw,-0.8494cqw) rotate(-3.5964deg) scale(1.1196,1.1196)}
-35.5775%{opacity:0.8939;transform:translate(-0.2782cqw,-0.7034cqw) rotate(-2.3856deg) scale(1.0704,1.0704)}
-37.7669%{opacity:0.7732;transform:translate(0.1068cqw,-0.3185cqw) rotate(1.839deg) scale(0.9407,0.9407)}
-39.9563%{opacity:0.6327;transform:translate(0.5549cqw,0.1296cqw) rotate(6.7552deg) scale(0.7897,0.7897)}
-42.1456%{opacity:0.5511;transform:translate(0.8151cqw,0.3898cqw) rotate(9.611deg) scale(0.7019,0.7019)}
-43.7877%{opacity:0.54;transform:translate(0.8506cqw,0.4253cqw) rotate(10deg) scale(0.69,0.69)}
-44.335%{opacity:0.54;transform:translate(0.8506cqw,0.4253cqw) rotate(10deg) scale(0.69,0.69)}
-44.8824%{opacity:0.5446;transform:translate(0.8421cqw,0.4211cqw) rotate(9.9005deg) scale(0.6931,0.6931)}
-47.0718%{opacity:0.6318;transform:translate(0.6808cqw,0.3404cqw) rotate(8.0036deg) scale(0.7519,0.7519)}
-49.2611%{opacity:0.8075;transform:translate(0.3559cqw,0.1779cqw) rotate(4.1837deg) scale(0.8703,0.8703)}
-51.4505%{opacity:0.9567;transform:translate(0.08cqw,0.04cqw) rotate(0.9411deg) scale(0.9708,0.9708)}
-53.0926%{opacity:1;transform:translate(0cqw,0cqw) rotate(0deg) scale(1,1)}
-64.0395%{opacity:1;transform:translate(0cqw,0cqw) rotate(0deg) scale(1,1)}
-64.5868%{opacity:0.9898;transform:translate(0.0103cqw,0.0207cqw) rotate(0.3643deg) scale(0.9944,0.9944)}
-66.7762%{opacity:0.8448;transform:translate(0.1572cqw,0.3144cqw) rotate(5.5442deg) scale(0.915,0.915)}
-68.9656%{opacity:0.6408;transform:translate(0.3637cqw,0.7275cqw) rotate(12.8294deg) scale(0.8033,0.8033)}
-71.155%{opacity:0.58;transform:translate(0.4253cqw,0.8506cqw) rotate(15deg) scale(0.77,0.77)}
-71.7023%{opacity:0.58;transform:translate(0.4253cqw,0.8506cqw) rotate(15deg) scale(0.77,0.77)}
-73.8917%{opacity:0.7203;transform:translate(0.4253cqw,0.4527cqw) rotate(4.2413deg) scale(0.8963,0.8963)}
-76.0811%{opacity:0.8335;transform:translate(0.4253cqw,0.1318cqw) rotate(-4.4373deg) scale(0.9982,0.9982)}
-78.2705%{opacity:0.88;transform:translate(0.4253cqw,0cqw) rotate(-8deg) scale(1.04,1.04)}
-79.3652%{opacity:0.88;transform:translate(0.4253cqw,0cqw) rotate(-8deg) scale(1.04,1.04)}
-80.4599%{opacity:0.8837;transform:translate(0.386cqw,-0.0393cqw) rotate(-8.2465deg) scale(1.0468,1.0468)}
-82.6492%{opacity:0.9261;transform:translate(-0.065cqw,-0.4903cqw) rotate(-11.0745deg) scale(1.1245,1.1245)}
-84.8386%{opacity:0.9832;transform:translate(-0.6717cqw,-1.097cqw) rotate(-14.8785deg) scale(1.2292,1.2292)}
-86.4807%{opacity:1;transform:translate(-0.8506cqw,-1.2759cqw) rotate(-16deg) scale(1.26,1.26)}
-87.028%{opacity:1;transform:translate(-0.8506cqw,-1.2759cqw) rotate(-16deg) scale(1.26,1.26)}
-87.5754%{opacity:0.9998;transform:translate(-0.8493cqw,-1.2745cqw) rotate(-15.9627deg) scale(1.2596,1.2596)}
-89.2174%{opacity:0.9644;transform:translate(-0.5984cqw,-1.0237cqw) rotate(-8.8859deg) scale(1.177,1.177)}
-100%{opacity:1;transform:translate(0cqw,0cqw) rotate(0deg) scale(1,1)}
-}
-@keyframes cover-5-15{
-0%{transform:translate(0cqw,0cqw)}
-4.8798%{transform:translate(0cqw,-0.0196cqw)}
-9.7596%{transform:translate(0cqw,-0.0795cqw)}
-14.6395%{transform:translate(0cqw,-0.1824cqw)}
-19.5193%{transform:translate(0cqw,-0.3296cqw)}
-24.3991%{transform:translate(0cqw,-0.5193cqw)}
-29.2789%{transform:translate(0cqw,-0.7472cqw)}
-35.3787%{transform:translate(0cqw,-1.0037cqw)}
-40.2585%{transform:translate(0cqw,-1.2759cqw)}
-45.1383%{transform:translate(0cqw,-1.548cqw)}
-50.0182%{transform:translate(0cqw,-1.8045cqw)}
-54.898%{transform:translate(0cqw,-2.0324cqw)}
-59.7778%{transform:translate(0cqw,-2.2221cqw)}
-64.6576%{transform:translate(0cqw,-2.3693cqw)}
-69.5374%{transform:translate(0cqw,-2.4722cqw)}
-74.4173%{transform:translate(0cqw,-2.5322cqw)}
-79.2971%{transform:translate(0cqw,-2.5517cqw)}
-84.1769%{transform:translate(0cqw,-2.5394cqw)}
-89.0567%{transform:translate(0cqw,-2.5015cqw)}
-93.9366%{transform:translate(0cqw,-2.4365cqw)}
-100.0363%{transform:translate(0cqw,-2.3433cqw)}
-100%{transform:translate(0cqw,-2.3433cqw)}
-}
-@keyframes cover-5-16{
-0%{transform:scale(1,1)}
-4.8798%{transform:scale(1,1.0128)}
-9.7596%{transform:scale(1,1.0531)}
-14.6395%{transform:scale(1,1.1212)}
-19.5193%{transform:scale(1,1.211)}
-24.3991%{transform:scale(1,1.3081)}
-29.2789%{transform:scale(1,1.3945)}
-35.3787%{transform:scale(1,1.4572)}
-40.2585%{transform:scale(1,1.4919)}
-43.9184%{transform:scale(1,1.5)}
-45.1383%{transform:scale(1,1.4993)}
-50.0182%{transform:scale(1,1.4741)}
-54.898%{transform:scale(1,1.4101)}
-59.7778%{transform:scale(1,1.3083)}
-64.6576%{transform:scale(1,1.1802)}
-69.5374%{transform:scale(1,1.0482)}
-74.4173%{transform:scale(1,0.9368)}
-79.2971%{transform:scale(1,0.8609)}
-84.1769%{transform:scale(1,0.8244)}
-86.6168%{transform:scale(1,0.82)}
-89.0567%{transform:scale(1,0.8242)}
-93.9366%{transform:scale(1,0.8598)}
-100.0363%{transform:scale(1,0.9334)}
-100%{transform:scale(1,0.9334)}
-}
-@keyframes cover-5-17{
-0%{transform:scale(1,1)}
-4.8798%{transform:scale(1,0.9928)}
-9.7596%{transform:scale(1,0.9703)}
-14.6395%{transform:scale(1,0.9321)}
-19.5193%{transform:scale(1,0.8818)}
-24.3991%{transform:scale(1,0.8275)}
-29.2789%{transform:scale(1,0.7791)}
-35.3787%{transform:scale(1,0.7439)}
-40.2585%{transform:scale(1,0.7245)}
-43.9184%{transform:scale(1,0.72)}
-45.1383%{transform:scale(1,0.7204)}
-50.0182%{transform:scale(1,0.7352)}
-54.898%{transform:scale(1,0.7729)}
-59.7778%{transform:scale(1,0.8327)}
-64.6576%{transform:scale(1,0.9081)}
-69.5374%{transform:scale(1,0.9858)}
-74.4173%{transform:scale(1,1.0513)}
-79.2971%{transform:scale(1,1.0959)}
-84.1769%{transform:scale(1,1.1174)}
-86.6168%{transform:scale(1,1.12)}
-89.0567%{transform:scale(1,1.1172)}
-93.9366%{transform:scale(1,1.0935)}
-100.0363%{transform:scale(1,1.0444)}
-100%{transform:scale(1,1.0444)}
-}
-@keyframes cover-5-18{
-0%{transform:scale(1,1)}
-4.8798%{transform:scale(1,1.0077)}
-9.7596%{transform:scale(1,1.0319)}
-14.6395%{transform:scale(1,1.0727)}
-19.5193%{transform:scale(1,1.1266)}
-24.3991%{transform:scale(1,1.1849)}
-29.2789%{transform:scale(1,1.2367)}
-35.3787%{transform:scale(1,1.2743)}
-40.2585%{transform:scale(1,1.2951)}
-43.9184%{transform:scale(1,1.3)}
-45.1383%{transform:scale(1,1.2994)}
-50.0182%{transform:scale(1,1.2791)}
-54.898%{transform:scale(1,1.2273)}
-59.7778%{transform:scale(1,1.145)}
-64.6576%{transform:scale(1,1.0413)}
-69.5374%{transform:scale(1,0.9346)}
-74.4173%{transform:scale(1,0.8444)}
-79.2971%{transform:scale(1,0.7831)}
-84.1769%{transform:scale(1,0.7535)}
-86.6168%{transform:scale(1,0.75)}
-89.0567%{transform:scale(1,0.754)}
-93.9366%{transform:scale(1,0.7879)}
-100.0363%{transform:scale(1,0.858)}
-100%{transform:scale(1,0.858)}
-}
-@keyframes cover-5-19{
-0%{transform:scale(1,1)}
-4.8798%{transform:scale(1,1.0141)}
-9.7596%{transform:scale(1,1.0584)}
-14.6395%{transform:scale(1,1.1333)}
-19.5193%{transform:scale(1,1.2321)}
-24.3991%{transform:scale(1,1.3389)}
-29.2789%{transform:scale(1,1.4339)}
-35.3787%{transform:scale(1,1.503)}
-40.2585%{transform:scale(1,1.5411)}
-43.9184%{transform:scale(1,1.55)}
-45.1383%{transform:scale(1,1.5493)}
-50.0182%{transform:scale(1,1.523)}
-54.898%{transform:scale(1,1.4561)}
-59.7778%{transform:scale(1,1.3499)}
-64.6576%{transform:scale(1,1.2161)}
-69.5374%{transform:scale(1,1.0782)}
-74.4173%{transform:scale(1,0.9619)}
-79.2971%{transform:scale(1,0.8827)}
-84.1769%{transform:scale(1,0.8445)}
-86.6168%{transform:scale(1,0.84)}
-89.0567%{transform:scale(1,0.8439)}
-93.9366%{transform:scale(1,0.8766)}
-100.0363%{transform:scale(1,0.9444)}
-100%{transform:scale(1,0.9444)}
-}
-@keyframes cover-13-239{
-0%{opacity:0.7;}
-30.0383%{opacity:0.7;}
-32.4905%{opacity:0.7695;}
-34.9426%{opacity:0.9305;}
-37.3947%{opacity:1;}
-39.8468%{opacity:0.9004;}
-42.2989%{opacity:0.7245;}
-43.525%{opacity:0.7;}
-44.751%{opacity:0.7123;}
-47.2031%{opacity:0.8135;}
-50.2683%{opacity:0.9491;}
-52.7204%{opacity:1;}
-55.1725%{opacity:0.9305;}
-57.6246%{opacity:0.7695;}
-60.0767%{opacity:0.7;}
-100%{opacity:0.7;}
-}
-@keyframes cover-13-240{
-0%{transform:rotate(0deg)}
-14.7127%{transform:rotate(0deg)}
-17.7778%{transform:rotate(0.123deg)}
-20.2299%{transform:rotate(0.509deg)}
-22.682%{transform:rotate(1.135deg)}
-25.1341%{transform:rotate(1.865deg)}
-27.5862%{transform:rotate(2.491deg)}
-30.0383%{transform:rotate(2.877deg)}
-32.4905%{transform:rotate(3deg)}
-55.1725%{transform:rotate(3deg)}
-57.6246%{transform:rotate(2.927deg)}
-60.0767%{transform:rotate(2.696deg)}
-62.5288%{transform:rotate(2.305deg)}
-64.9809%{transform:rotate(1.785deg)}
-67.433%{transform:rotate(1.215deg)}
-69.8851%{transform:rotate(0.695deg)}
-72.3372%{transform:rotate(0.304deg)}
-74.7894%{transform:rotate(0.073deg)}
-77.2415%{transform:rotate(0deg)}
-100%{transform:rotate(0deg)}
-}
-@keyframes cover-13-241{
-0%{transform:scale(1,1)}
-30.0383%{transform:scale(1,1)}
-32.4905%{transform:scale(1,1.0209)}
-34.9426%{transform:scale(1,1.0691)}
-37.3947%{transform:scale(1,1.09)}
-39.8468%{transform:scale(1,1.0601)}
-42.2989%{transform:scale(1,1.0073)}
-43.525%{transform:scale(1,1)}
-44.751%{transform:scale(1,1.0029)}
-47.2031%{transform:scale(1,1.0265)}
-50.2683%{transform:scale(1,1.0581)}
-52.7204%{transform:scale(1,1.07)}
-55.1725%{transform:scale(1,1.0538)}
-57.6246%{transform:scale(1,1.0162)}
-60.0767%{transform:scale(1,1)}
-100%{transform:scale(1,1)}
-}
-@keyframes cover-13-242{
-0%{opacity:0;}
-69.8851%{opacity:0;}
-70.4982%{opacity:1;}
-71.1112%{opacity:0;}
-91.3411%{opacity:0;}
-91.9541%{opacity:1;}
-92.5672%{opacity:1;}
-93.1802%{opacity:0;}
-100%{opacity:0;}
-}
-@keyframes cover-13-243{
-0%{opacity:0;}
-70.4982%{opacity:0;}
-71.1112%{opacity:1;}
-71.7242%{opacity:1;}
-72.3372%{opacity:0;}
-90.7281%{opacity:0;}
-91.3411%{opacity:1;}
-91.9541%{opacity:0;}
-100%{opacity:0;}
-}
-@keyframes cover-13-244{
-0%{opacity:0;}
-71.1112%{opacity:0;}
-71.7242%{opacity:1;}
-72.3372%{opacity:0;}
-89.502%{opacity:0;}
-90.115%{opacity:1;}
-90.7281%{opacity:1;}
-91.3411%{opacity:0;}
-100%{opacity:0;}
-}
-@keyframes cover-13-245{
-0%{opacity:0;}
-71.7242%{opacity:0;}
-72.3372%{opacity:1;}
-72.9503%{opacity:1;}
-73.5633%{opacity:0;}
-88.889%{opacity:0;}
-89.502%{opacity:1;}
-90.115%{opacity:0;}
-100%{opacity:0;}
-}
-@keyframes cover-13-246{
-0%{opacity:0;}
-72.3372%{opacity:0;}
-72.9503%{opacity:1;}
-73.5633%{opacity:0;}
-88.276%{opacity:0;}
-88.889%{opacity:1;}
-89.502%{opacity:0;}
-100%{opacity:0;}
-}
-@keyframes cover-13-247{
-0%{opacity:0;}
-72.9503%{opacity:0;}
-73.5633%{opacity:1;}
-74.1763%{opacity:0;}
-87.6629%{opacity:0;}
-88.276%{opacity:1;}
-88.889%{opacity:1;}
-89.502%{opacity:0;}
-100%{opacity:0;}
-}
-@keyframes cover-13-248{
-0%{opacity:0;}
-73.5633%{opacity:0;}
-74.1763%{opacity:1;}
-74.7894%{opacity:1;}
-75.4024%{opacity:0;}
-87.0499%{opacity:0;}
-87.6629%{opacity:1;}
-88.276%{opacity:0;}
-100%{opacity:0;}
-}
-@keyframes cover-13-249{
-0%{opacity:0;}
-74.1763%{opacity:0;}
-74.7894%{opacity:1;}
-75.4024%{opacity:0;}
-86.4369%{opacity:0;}
-87.0499%{opacity:1;}
-87.6629%{opacity:0;}
-100%{opacity:0;}
-}
-@keyframes cover-13-250{
-0%{opacity:0;}
-74.7894%{opacity:0;}
-75.4024%{opacity:1;}
-76.0154%{opacity:0;}
-85.2108%{opacity:0;}
-85.8239%{opacity:1;}
-86.4369%{opacity:1;}
-87.0499%{opacity:0;}
-100%{opacity:0;}
-}
-@keyframes cover-13-251{
-0%{opacity:0;}
-75.4024%{opacity:0;}
-76.0154%{opacity:1;}
-76.6284%{opacity:1;}
-77.2415%{opacity:0;}
-84.5978%{opacity:0;}
-85.2108%{opacity:1;}
-85.8239%{opacity:1;}
-86.4369%{opacity:0;}
-100%{opacity:0;}
-}
-@keyframes cover-13-252{
-0%{opacity:0;}
-76.0154%{opacity:0;}
-76.6284%{opacity:1;}
-77.2415%{opacity:0;}
-83.9848%{opacity:0;}
-84.5978%{opacity:1;}
-85.2108%{opacity:0;}
-100%{opacity:0;}
-}
-@keyframes cover-13-253{
-0%{opacity:0;}
-76.6284%{opacity:0;}
-77.2415%{opacity:1;}
-83.9848%{opacity:1;}
-84.5978%{opacity:0;}
-100%{opacity:0;}
-}
-@keyframes cover-14-255{
-0%{transform:translate(0cqw,0cqw) rotate(0deg)}
-2.7246%{transform:translate(0cqw,-0.0523cqw) rotate(-0.082deg)}
-5.4491%{transform:translate(0cqw,-0.2165cqw) rotate(-0.339deg)}
-8.1737%{transform:translate(0cqw,-0.4827cqw) rotate(-0.757deg)}
-10.8983%{transform:translate(0cqw,-0.7932cqw) rotate(-1.243deg)}
-13.6228%{transform:translate(0cqw,-1.0594cqw) rotate(-1.661deg)}
-16.3474%{transform:translate(0cqw,-1.2236cqw) rotate(-1.918deg)}
-19.7531%{transform:translate(0cqw,-1.2759cqw) rotate(-2deg)}
-69.4764%{transform:translate(0cqw,-1.2759cqw) rotate(-2deg)}
-72.201%{transform:translate(0cqw,-1.2363cqw) rotate(-1.938deg)}
-74.9256%{transform:translate(0cqw,-1.1113cqw) rotate(-1.742deg)}
-77.6502%{transform:translate(0cqw,-0.9025cqw) rotate(-1.414deg)}
-80.3747%{transform:translate(0cqw,-0.6379cqw) rotate(-1deg)}
-83.0993%{transform:translate(0cqw,-0.3734cqw) rotate(-0.586deg)}
-85.8239%{transform:translate(0cqw,-0.1646cqw) rotate(-0.258deg)}
-89.2296%{transform:translate(0cqw,-0.0396cqw) rotate(-0.062deg)}
-91.9541%{transform:translate(0cqw,0cqw) rotate(0deg)}
-100%{transform:translate(0cqw,0cqw) rotate(0deg)}
-}
-@keyframes cover-14-256{
-0%{transform:rotate(0deg)}
-16.3474%{transform:rotate(0deg)}
-19.7531%{transform:rotate(-2.036deg)}
-22.4777%{transform:rotate(-7.459deg)}
-25.2022%{transform:rotate(-11.509deg)}
-26.5645%{transform:rotate(-12deg)}
-27.9268%{transform:rotate(-11.1deg)}
-30.6514%{transform:rotate(-3.675deg)}
-33.3759%{transform:rotate(6.267deg)}
-36.1005%{transform:rotate(10deg)}
-38.8251%{transform:rotate(6.606deg)}
-41.5496%{transform:rotate(-2.431deg)}
-44.2742%{transform:rotate(-9.182deg)}
-45.6365%{transform:rotate(-10deg)}
-46.9988%{transform:rotate(-9.264deg)}
-49.7233%{transform:rotate(-3.188deg)}
-52.4479%{transform:rotate(4.945deg)}
-55.8536%{transform:rotate(8deg)}
-58.5782%{transform:rotate(6.967deg)}
-61.3027%{transform:rotate(4deg)}
-64.0273%{transform:rotate(1.033deg)}
-66.7519%{transform:rotate(0deg)}
-100%{transform:rotate(0deg)}
-}
-@keyframes cover-18-393{
-0%{transform:translate(0cqw,0cqw) scale(1)}
-2.4521%{transform:translate(-0.0009cqw,0cqw) scale(1)}
-4.9042%{transform:translate(-0.0038cqw,0cqw) scale(1)}
-7.3563%{transform:translate(-0.0085cqw,0cqw) scale(1)}
-9.8084%{transform:translate(-0.0153cqw,0cqw) scale(1.0003)}
-12.2606%{transform:translate(-0.0242cqw,0cqw) scale(1.0004)}
-14.7127%{transform:translate(-0.0353cqw,0cqw) scale(1.0006)}
-17.7778%{transform:translate(-0.0485cqw,0cqw) scale(1.0008)}
-20.2299%{transform:translate(-0.0634cqw,0cqw) scale(1.0011)}
-22.682%{transform:translate(-0.0804cqw,0cqw) scale(1.0014)}
-25.1341%{transform:translate(-0.0987cqw,0cqw) scale(1.0017)}
-27.5862%{transform:translate(-0.1182cqw,0cqw) scale(1.002)}
-30.0383%{transform:translate(-0.1386cqw,0cqw) scale(1.0023)}
-32.4905%{transform:translate(-0.1591cqw,0cqw) scale(1.0027)}
-34.9426%{transform:translate(-0.1795cqw,0cqw) scale(1.003)}
-37.3947%{transform:translate(-0.199cqw,0cqw) scale(1.0033)}
-39.8468%{transform:translate(-0.2173cqw,0cqw) scale(1.0036)}
-42.2989%{transform:translate(-0.2343cqw,0cqw) scale(1.0039)}
-44.751%{transform:translate(-0.2492cqw,0cqw) scale(1.0042)}
-47.2031%{transform:translate(-0.2624cqw,0cqw) scale(1.0044)}
-50.2683%{transform:translate(-0.2735cqw,0cqw) scale(1.0046)}
-52.7204%{transform:translate(-0.2824cqw,0cqw) scale(1.0047)}
-55.1725%{transform:translate(-0.2892cqw,0cqw) scale(1.0048)}
-57.6246%{transform:translate(-0.2939cqw,0cqw) scale(1.0048)}
-60.0767%{transform:translate(-0.2969cqw,0cqw) scale(1.0049)}
-62.5288%{transform:translate(-0.2977cqw,0cqw) scale(1.0049)}
-64.9809%{transform:translate(-0.2969cqw,0cqw) scale(1.0049)}
-67.433%{transform:translate(-0.2939cqw,0cqw) scale(1.0049)}
-69.8851%{transform:translate(-0.2892cqw,0cqw) scale(1.005)}
-72.3372%{transform:translate(-0.2824cqw,0cqw) scale(1.005)}
-74.7894%{transform:translate(-0.2735cqw,0cqw) scale(1.0046)}
-77.2415%{transform:translate(-0.2624cqw,0cqw) scale(1.0044)}
-80.3066%{transform:translate(-0.2492cqw,0cqw) scale(1.0042)}
-82.7587%{transform:translate(-0.2343cqw,0cqw) scale(1.0039)}
-85.2108%{transform:translate(-0.2173cqw,0cqw) scale(1.0036)}
-87.6629%{transform:translate(-0.199cqw,0cqw) scale(1.0033)}
-90.115%{transform:translate(-0.1795cqw,0cqw) scale(1.003)}
-92.5672%{transform:translate(-0.1591cqw,0cqw) scale(1.0027)}
-95.0193%{transform:translate(-0.1386cqw,0cqw) scale(1.0023)}
-97.4714%{transform:translate(-0.1182cqw,0cqw) scale(1.002)}
-99.9235%{transform:translate(-0.0987cqw,0cqw) scale(1.0017)}
-100%{transform:translate(-0.0987cqw,0cqw) scale(1.0017)}
-}
-@keyframes cover-18-394{
-0%{transform:translate(0cqw,0cqw)}
-2.4521%{transform:translate(-0.017cqw,-0.0293cqw)}
-4.9042%{transform:translate(-0.0702cqw,-0.1208cqw)}
-7.3563%{transform:translate(-0.1616cqw,-0.2777cqw)}
-9.8084%{transform:translate(-0.2905cqw,-0.4993cqw)}
-12.2606%{transform:translate(-0.4517cqw,-0.7761cqw)}
-14.7127%{transform:translate(-0.6337cqw,-1.0892cqw)}
-17.7778%{transform:translate(-0.82cqw,-1.4094cqw)}
-20.2299%{transform:translate(-0.993cqw,-1.7071cqw)}
-22.682%{transform:translate(-1.1393cqw,-1.958cqw)}
-25.1341%{transform:translate(-1.2499cqw,-2.1481cqw)}
-27.5862%{transform:translate(-1.3218cqw,-2.2723cqw)}
-30.0383%{transform:translate(-1.3567cqw,-2.3319cqw)}
-31.2644%{transform:translate(-1.3609cqw,-2.3391cqw)}
-32.4905%{transform:translate(-1.3567cqw,-2.3319cqw)}
-34.9426%{transform:translate(-1.3218cqw,-2.2723cqw)}
-37.3947%{transform:translate(-1.2499cqw,-2.1481cqw)}
-39.8468%{transform:translate(-1.1393cqw,-1.958cqw)}
-42.2989%{transform:translate(-0.993cqw,-1.7071cqw)}
-44.751%{transform:translate(-0.82cqw,-1.4094cqw)}
-47.2031%{transform:translate(-0.6337cqw,-1.0892cqw)}
-50.2683%{transform:translate(-0.4517cqw,-0.7761cqw)}
-52.7204%{transform:translate(-0.2905cqw,-0.4993cqw)}
-55.1725%{transform:translate(-0.1616cqw,-0.2777cqw)}
-57.6246%{transform:translate(-0.0702cqw,-0.1208cqw)}
-60.0767%{transform:translate(-0.017cqw,-0.0293cqw)}
-62.5288%{transform:translate(0cqw,0cqw)}
-64.9809%{transform:translate(0.017cqw,0.0225cqw)}
-67.433%{transform:translate(0.0702cqw,0.0923cqw)}
-69.8851%{transform:translate(0.1616cqw,0.2122cqw)}
-72.3372%{transform:translate(0.2905cqw,0.3815cqw)}
-74.7894%{transform:translate(0.4517cqw,0.5929cqw)}
-77.2415%{transform:translate(0.6337cqw,0.8314cqw)}
-80.3066%{transform:translate(0.82cqw,1.0764cqw)}
-82.7587%{transform:translate(0.993cqw,1.3035cqw)}
-85.2108%{transform:translate(1.1393cqw,1.4953cqw)}
-87.6629%{transform:translate(1.2499cqw,1.6403cqw)}
-90.115%{transform:translate(1.3218cqw,1.7352cqw)}
-92.5672%{transform:translate(1.3567cqw,1.7807cqw)}
-93.7932%{transform:translate(1.3609cqw,1.7862cqw)}
-95.0193%{transform:translate(1.3567cqw,1.7807cqw)}
-97.4714%{transform:translate(1.3218cqw,1.7352cqw)}
-99.9235%{transform:translate(1.2499cqw,1.6403cqw)}
-100%{transform:translate(1.2499cqw,1.6403cqw)}
-}
-@keyframes cover-18-395{
-0%{transform:scale(1,1)}
-2.4521%{transform:scale(1.0002,1.0003)}
-4.9042%{transform:scale(1.0009,1.0013)}
-7.3563%{transform:scale(1.0021,1.003)}
-9.8084%{transform:scale(1.0038,1.0053)}
-12.2606%{transform:scale(1.006,1.0083)}
-14.7127%{transform:scale(1.0084,1.0116)}
-17.7778%{transform:scale(1.0108,1.0151)}
-20.2299%{transform:scale(1.0131,1.0182)}
-22.682%{transform:scale(1.0151,1.0209)}
-25.1341%{transform:scale(1.0165,1.023)}
-27.5862%{transform:scale(1.0175,1.0243)}
-30.0383%{transform:scale(1.0179,1.0249)}
-32.4905%{transform:scale(1.018,1.025)}
-34.9426%{transform:scale(1.0175,1.0243)}
-37.3947%{transform:scale(1.0165,1.023)}
-39.8468%{transform:scale(1.0151,1.0209)}
-42.2989%{transform:scale(1.0131,1.0182)}
-44.751%{transform:scale(1.0108,1.0151)}
-47.2031%{transform:scale(1.0084,1.0116)}
-50.2683%{transform:scale(1.006,1.0083)}
-52.7204%{transform:scale(1.0038,1.0053)}
-55.1725%{transform:scale(1.0021,1.003)}
-57.6246%{transform:scale(1.0009,1.0013)}
-60.0767%{transform:scale(1.0002,1.0003)}
-62.5288%{transform:scale(1,1)}
-64.9809%{transform:scale(0.9999,0.9999)}
-67.433%{transform:scale(0.9996,0.9995)}
-69.8851%{transform:scale(0.999,0.9988)}
-72.3372%{transform:scale(0.9983,0.9979)}
-74.7894%{transform:scale(0.9973,0.9967)}
-77.2415%{transform:scale(0.9963,0.9953)}
-80.3066%{transform:scale(0.9952,0.994)}
-82.7587%{transform:scale(0.9942,0.9927)}
-85.2108%{transform:scale(0.9933,0.9916)}
-87.6629%{transform:scale(0.9927,0.9908)}
-90.115%{transform:scale(0.9922,0.9903)}
-92.5672%{transform:scale(0.9922,0.99)}
-95.0193%{transform:scale(0.9921,0.99)}
-97.4714%{transform:scale(0.992,0.9903)}
-99.9235%{transform:scale(0.9927,0.9908)}
-100%{transform:scale(0.9927,0.9908)}
-}
-@keyframes cover-18-396{
-0%{transform:translate(0cqw,0cqw)}
-2.4521%{transform:translate(-0.0149cqw,0cqw)}
-4.9042%{transform:translate(-0.0617cqw,0cqw)}
-7.3563%{transform:translate(-0.1416cqw,0cqw)}
-9.8084%{transform:translate(-0.2543cqw,0cqw)}
-12.2606%{transform:translate(-0.3951cqw,0cqw)}
-14.7127%{transform:translate(-0.5546cqw,0cqw)}
-17.7778%{transform:translate(-0.7175cqw,0cqw)}
-20.2299%{transform:translate(-0.8693cqw,0cqw)}
-22.682%{transform:translate(-0.9969cqw,0cqw)}
-25.1341%{transform:translate(-1.0934cqw,0cqw)}
-27.5862%{transform:translate(-1.1568cqw,0cqw)}
-30.0383%{transform:translate(-1.187cqw,0cqw)}
-31.2644%{transform:translate(-1.1908cqw,0cqw)}
-32.4905%{transform:translate(-1.187cqw,0cqw)}
-34.9426%{transform:translate(-1.1568cqw,0cqw)}
-37.3947%{transform:translate(-1.0934cqw,0cqw)}
-39.8468%{transform:translate(-0.9969cqw,0cqw)}
-42.2989%{transform:translate(-0.8693cqw,0cqw)}
-44.751%{transform:translate(-0.7175cqw,0cqw)}
-47.2031%{transform:translate(-0.5546cqw,0cqw)}
-50.2683%{transform:translate(-0.3951cqw,0cqw)}
-52.7204%{transform:translate(-0.2543cqw,0cqw)}
-55.1725%{transform:translate(-0.1416cqw,0cqw)}
-57.6246%{transform:translate(-0.0617cqw,0cqw)}
-60.0767%{transform:translate(-0.0149cqw,0cqw)}
-62.5288%{transform:translate(0cqw,0cqw)}
-64.9809%{transform:translate(0.0149cqw,0cqw)}
-67.433%{transform:translate(0.0617cqw,0cqw)}
-69.8851%{transform:translate(0.1416cqw,0cqw)}
-72.3372%{transform:translate(0.2543cqw,0cqw)}
-74.7894%{transform:translate(0.3951cqw,0cqw)}
-77.2415%{transform:translate(0.5546cqw,0cqw)}
-80.3066%{transform:translate(0.7175cqw,0cqw)}
-82.7587%{transform:translate(0.8693cqw,0cqw)}
-85.2108%{transform:translate(0.9969cqw,0cqw)}
-87.6629%{transform:translate(1.0934cqw,0cqw)}
-90.115%{transform:translate(1.1568cqw,0cqw)}
-92.5672%{transform:translate(1.187cqw,0cqw)}
-93.7932%{transform:translate(1.1908cqw,0cqw)}
-95.0193%{transform:translate(1.187cqw,0cqw)}
-97.4714%{transform:translate(1.1568cqw,0cqw)}
-99.9235%{transform:translate(1.0934cqw,0cqw)}
-100%{transform:translate(1.0934cqw,0cqw)}
-}
-@keyframes cover-18-397{
-0%{transform:translate(0cqw,0cqw) rotate(0deg)}
-2.4521%{transform:translate(0.0017cqw,-0.0034cqw) rotate(0.011deg)}
-4.9042%{transform:translate(0.0064cqw,-0.0132cqw) rotate(0.044deg)}
-7.3563%{transform:translate(0.0153cqw,-0.0302cqw) rotate(0.101deg)}
-9.8084%{transform:translate(0.0272cqw,-0.0544cqw) rotate(0.181deg)}
-12.2606%{transform:translate(0.0425cqw,-0.0846cqw) rotate(0.282deg)}
-14.7127%{transform:translate(0.0595cqw,-0.1187cqw) rotate(0.396deg)}
-17.7778%{transform:translate(0.077cqw,-0.154cqw) rotate(0.512deg)}
-20.2299%{transform:translate(0.0931cqw,-0.1863cqw) rotate(0.62deg)}
-22.682%{transform:translate(0.1067cqw,-0.2135cqw) rotate(0.712deg)}
-25.1341%{transform:translate(0.1174cqw,-0.2343cqw) rotate(0.781deg)}
-27.5862%{transform:translate(0.1238cqw,-0.2479cqw) rotate(0.826deg)}
-30.0383%{transform:translate(0.1272cqw,-0.2543cqw) rotate(0.847deg)}
-31.2644%{transform:translate(0.1276cqw,-0.2552cqw) rotate(0.8485deg)}
-32.4905%{transform:translate(0.1272cqw,-0.2543cqw) rotate(0.85deg)}
-34.9426%{transform:translate(0.1238cqw,-0.2479cqw) rotate(0.826deg)}
-37.3947%{transform:translate(0.1174cqw,-0.2343cqw) rotate(0.781deg)}
-39.8468%{transform:translate(0.1067cqw,-0.2135cqw) rotate(0.712deg)}
-42.2989%{transform:translate(0.0931cqw,-0.1863cqw) rotate(0.62deg)}
-44.751%{transform:translate(0.077cqw,-0.154cqw) rotate(0.512deg)}
-47.2031%{transform:translate(0.0595cqw,-0.1187cqw) rotate(0.396deg)}
-50.2683%{transform:translate(0.0425cqw,-0.0846cqw) rotate(0.282deg)}
-52.7204%{transform:translate(0.0272cqw,-0.0544cqw) rotate(0.181deg)}
-55.1725%{transform:translate(0.0153cqw,-0.0302cqw) rotate(0.101deg)}
-57.6246%{transform:translate(0.0064cqw,-0.0132cqw) rotate(0.044deg)}
-60.0767%{transform:translate(0.0017cqw,-0.0034cqw) rotate(0.011deg)}
-62.5288%{transform:translate(0cqw,0cqw) rotate(0deg)}
-64.9809%{transform:translate(-0.0017cqw,0.0034cqw) rotate(-0.011deg)}
-67.433%{transform:translate(-0.0064cqw,0.0132cqw) rotate(-0.044deg)}
-69.8851%{transform:translate(-0.0153cqw,0.0302cqw) rotate(-0.101deg)}
-72.3372%{transform:translate(-0.0272cqw,0.0544cqw) rotate(-0.181deg)}
-74.7894%{transform:translate(-0.0425cqw,0.0846cqw) rotate(-0.282deg)}
-77.2415%{transform:translate(-0.0595cqw,0.1187cqw) rotate(-0.396deg)}
-80.3066%{transform:translate(-0.077cqw,0.154cqw) rotate(-0.512deg)}
-82.7587%{transform:translate(-0.0931cqw,0.1863cqw) rotate(-0.62deg)}
-85.2108%{transform:translate(-0.1067cqw,0.2135cqw) rotate(-0.712deg)}
-87.6629%{transform:translate(-0.1174cqw,0.2343cqw) rotate(-0.781deg)}
-90.115%{transform:translate(-0.1238cqw,0.2479cqw) rotate(-0.826deg)}
-92.5672%{transform:translate(-0.1272cqw,0.2543cqw) rotate(-0.847deg)}
-93.7932%{transform:translate(-0.1276cqw,0.2552cqw) rotate(-0.8485deg)}
-95.0193%{transform:translate(-0.1272cqw,0.2543cqw) rotate(-0.85deg)}
-97.4714%{transform:translate(-0.1238cqw,0.2479cqw) rotate(-0.826deg)}
-99.9235%{transform:translate(-0.1174cqw,0.2343cqw) rotate(-0.781deg)}
-100%{transform:translate(-0.1174cqw,0.2343cqw) rotate(-0.781deg)}
-}
-@keyframes cover-18-398{
-0%{transform:scale(1,1)}
-2.4521%{transform:scale(1.0002,1.0004)}
-4.9042%{transform:scale(1.0008,1.0018)}
-7.3563%{transform:scale(1.0018,1.0042)}
-9.8084%{transform:scale(1.0032,1.0075)}
-12.2606%{transform:scale(1.005,1.0116)}
-14.7127%{transform:scale(1.007,1.0163)}
-17.7778%{transform:scale(1.009,1.0211)}
-20.2299%{transform:scale(1.0109,1.0255)}
-22.682%{transform:scale(1.0126,1.0293)}
-25.1341%{transform:scale(1.0138,1.0321)}
-27.5862%{transform:scale(1.0146,1.034)}
-30.0383%{transform:scale(1.015,1.0349)}
-32.4905%{transform:scale(1.015,1.035)}
-34.9426%{transform:scale(1.0146,1.034)}
-37.3947%{transform:scale(1.0138,1.0321)}
-39.8468%{transform:scale(1.0126,1.0293)}
-42.2989%{transform:scale(1.0109,1.0255)}
-44.751%{transform:scale(1.009,1.0211)}
-47.2031%{transform:scale(1.007,1.0163)}
-50.2683%{transform:scale(1.005,1.0116)}
-52.7204%{transform:scale(1.0032,1.0075)}
-55.1725%{transform:scale(1.0018,1.0042)}
-57.6246%{transform:scale(1.0008,1.0018)}
-60.0767%{transform:scale(1.0002,1.0004)}
-62.5288%{transform:scale(1,1)}
-64.9809%{transform:scale(0.9999,0.9998)}
-67.433%{transform:scale(0.9996,0.999)}
-69.8851%{transform:scale(0.999,0.9976)}
-72.3372%{transform:scale(0.9983,0.9957)}
-74.7894%{transform:scale(0.9973,0.9934)}
-77.2415%{transform:scale(0.9963,0.9907)}
-80.3066%{transform:scale(0.9952,0.9879)}
-82.7587%{transform:scale(0.9942,0.9854)}
-85.2108%{transform:scale(0.9933,0.9833)}
-87.6629%{transform:scale(0.9927,0.9816)}
-90.115%{transform:scale(0.9922,0.9806)}
-92.5672%{transform:scale(0.9922,0.9801)}
-95.0193%{transform:scale(0.9921,0.98)}
-97.4714%{transform:scale(0.992,0.9806)}
-99.9235%{transform:scale(0.9927,0.9816)}
-100%{transform:scale(0.9927,0.9816)}
-}
+/* SUM • float, blink and light share the prototype's 3600ms clock. */
 @keyframes sum-float{
-50%{transform:translateY(-1.9cqw)}
+  0%,4.444%,100%{transform:translateY(0)}
+  35.833%,52.222%{transform:translateY(-1.7241cqw)}
 }
 @keyframes sum-glow{
-50%{opacity:.96}
+  0%,4.444%,100%{opacity:.26}
+  35.833%,52.222%{opacity:1}
 }
 @keyframes sum-blink{
-0%,36%,41%,100%{transform:scaleY(1)}38.5%{transform:scaleY(.1)}
+  0%,37.778%,46.389%,100%{transform:scaleY(1)}
+  40.417%,41.944%{transform:scaleY(.06184);animation-timing-function:ease-out}
 }
-@keyframes tea-zoom{
-50%{transform:scale(1.045)}
+
+/* Pet Cloud • 150ms greeting, wind-up, high five, rebound, tap, return. */
+@keyframes high-five-body{
+  0%{transform:translate(0cqw,0cqw) rotate(0deg) scale(1)}
+  11.8738%,12.8015%{transform:translate(0.3448cqw,1.7241cqw) rotate(1.8deg) scale(0.984);animation-timing-function:ease-out}
+  23.3766%,25.7885%{transform:translate(-0.8621cqw,-1.3793cqw) rotate(-2.2deg) scale(1)}
+  37.8479%,38.4045%{transform:translate(-0.3448cqw,0cqw) rotate(-0.8deg) scale(0.998);animation-timing-function:ease-out}
+  47.3098%,50.0928%{transform:translate(-0.7241cqw,-0.9655cqw) rotate(-1.4deg) scale(1)}
+  67.3469%,67.9035%{transform:translate(0.1034cqw,0.6897cqw) rotate(0.65deg) scale(0.994)}
+  83.4879%,100%{transform:translate(0cqw,0cqw) rotate(0deg) scale(1)}
 }
-@keyframes tea-light{
-0%,70%,100%{opacity:0}32%{opacity:.86}70%,100%{transform:translateX(178cqw)}
+@keyframes high-five-paw{
+  0%{transform:translate(0cqw,0cqw) rotate(0deg) scale(1)}
+  11.8738%,12.8015%{transform:translate(0cqw,0cqw) rotate(0deg) scale(1);animation-timing-function:ease-out}
+  23.3766%,25.7885%{transform:translate(-1.8966cqw,-1.7241cqw) rotate(-5deg) scale(1.178)}
+  37.8479%,38.4045%{transform:translate(-0.9322cqw,-0.6207cqw) rotate(2deg) scale(1.068);animation-timing-function:ease-out}
+  47.3098%,50.0928%{transform:translate(-1.4828cqw,-1.1379cqw) rotate(-3.4deg) scale(1.123)}
+  67.3469%,67.9035%{transform:translate(0cqw,0cqw) rotate(0deg) scale(1)}
+  83.4879%,100%{transform:translate(0cqw,0cqw) rotate(0deg) scale(1)}
+}
+@keyframes high-five-left{
+  0%{transform:translate(0cqw,0cqw) rotate(0deg) scale(1);opacity:1}
+  11.8738%,12.8015%{transform:translate(-0.3448cqw,1.0345cqw) rotate(13deg) scale(0.76);opacity:0.72;animation-timing-function:ease-out}
+  23.3766%,25.7885%{transform:translate(-0.3448cqw,-1.3793cqw) rotate(-12deg) scale(1.18);opacity:1}
+  37.8479%,38.4045%{transform:translate(-0.6897cqw,0.6897cqw) rotate(5deg) scale(0.87);opacity:0.68;animation-timing-function:ease-out}
+  47.3098%,50.0928%{transform:translate(0.3448cqw,-1.0345cqw) rotate(-8deg) scale(1.09);opacity:1}
+  67.3469%,67.9035%{transform:translate(-0.3448cqw,0.6897cqw) rotate(10deg) scale(0.8);opacity:0.75}
+  83.4879%,100%{transform:translate(0cqw,0cqw) rotate(0deg) scale(1);opacity:1}
+}
+@keyframes high-five-right{
+  0%{transform:translate(0cqw,0cqw) rotate(0deg) scale(1);opacity:1}
+  11.8738%,12.8015%{transform:translate(0.3448cqw,1.0345cqw) rotate(-11deg) scale(0.73);opacity:0.6;animation-timing-function:ease-out}
+  23.3766%,25.7885%{transform:translate(0cqw,-1.0345cqw) rotate(11deg) scale(1.09);opacity:0.96}
+  37.8479%,38.4045%{transform:translate(0.3448cqw,-1.3793cqw) rotate(-9deg) scale(1.16);opacity:1;animation-timing-function:ease-out}
+  47.3098%,50.0928%{transform:translate(-0.3448cqw,0.3448cqw) rotate(4deg) scale(0.91);opacity:0.77}
+  67.3469%,67.9035%{transform:translate(0cqw,1.0345cqw) rotate(-12deg) scale(0.81);opacity:0.7}
+  83.4879%,100%{transform:translate(0cqw,0cqw) rotate(0deg) scale(1);opacity:1}
+}
+@keyframes high-five-lower{
+  0%{transform:translate(0cqw,0cqw) rotate(0deg) scale(1);opacity:1}
+  11.8738%,12.8015%{transform:translate(0.3448cqw,0.6897cqw) rotate(15deg) scale(0.77);opacity:0.58;animation-timing-function:ease-out}
+  23.3766%,25.7885%{transform:translate(0.3448cqw,0cqw) rotate(-8deg) scale(1.04);opacity:0.88}
+  37.8479%,38.4045%{transform:translate(-0.6897cqw,-1.0345cqw) rotate(-16deg) scale(1.26);opacity:1;animation-timing-function:ease-out}
+  47.3098%,50.0928%{transform:translate(-0.3448cqw,-0.6897cqw) rotate(-4deg) scale(1.12);opacity:0.94}
+  67.3469%,67.9035%{transform:translate(0.6897cqw,0.3449cqw) rotate(10deg) scale(0.69);opacity:0.54}
+  83.4879%,100%{transform:translate(0cqw,0cqw) rotate(0deg) scale(1);opacity:1}
 }

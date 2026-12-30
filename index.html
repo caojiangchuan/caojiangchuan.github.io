@@ -9,15 +9,44 @@
   <link rel="preload" href="./assets/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64" href="./favicon.ico?v=4f0a94c7ef8a">
   <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/yizi-mark.svg?v=4661e694fa5e">
+  <style>
+    html,body{margin:0;background:#060508;color:white}
+    #signature-loader:not([hidden]){
+      position:fixed;inset:0;z-index:254;display:grid;place-content:center;
+      justify-items:center;gap:clamp(7px,.7vw,11px);background:#060508;
+      transition:opacity .32s ease-out;
+    }
+    #signature-loader .signature-ink{position:relative;width:clamp(64px,6.75vw,102px);aspect-ratio:252/179}
+    #signature-loader canvas{position:absolute;width:128.5714%;left:-14.2857%;top:-20.1117%;height:auto}
+    #signature-loader:not([hidden])>*{animation:loader-in .18s ease-out}
+    #signature-loader span{
+      color:#e8e7ea;font:500 clamp(5.5px,.5vw,7px)/1.4 Inter,Arial,sans-serif;
+      position:relative;letter-spacing:.25em;padding-left:.25em
+    }
+    #signature-loader.leaving{opacity:0;pointer-events:none}
+    html:has(#signature-loader:not([hidden],.leaving)){overflow:hidden}
+    @keyframes loader-in{from{opacity:0}}
+    @media(prefers-reduced-motion:reduce){
+      #signature-loader:not([hidden]){display:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- Paint independently of the portfolio styles and React bundle. -->
+  <div id="signature-loader" role="status" data-loading-since="0" hidden>
+    <div class="signature-ink" aria-hidden="true"><canvas width="972" height="753"></canvas></div>
+    <span lang="en">LOADING</span>
+  </div>
+  <script async src="./loading.js?v=3dd158f67557"></script>
   <link rel="stylesheet" href="./fonts.css?v=18404107319f">
   <link rel="stylesheet" href="./gallery.css?v=01526fec7329">
   <link rel="stylesheet" href="./work-motion.css?v=644862aeaead">
-  <link rel="stylesheet" href="./style.css?v=39ba1d320810">
+  <link rel="stylesheet" href="./style.css?v=e4ec57352a5e">
   <link rel="stylesheet" href="./sum.css?v=661adff006c8">
   <link rel="stylesheet" href="./pet-cloud.css?v=f7a513cb1cf5">
   <link rel="stylesheet" href="./project-fonts.css?v=40cf6ec19318">
   <link rel="stylesheet" href="./clinic.css?v=e2c38be18de9">
-  <link rel="stylesheet" href="./studies.css?v=0417c4fd4fee">
+  <link rel="stylesheet" href="./studies.css?v=b545341b8bc6">
   <link rel="stylesheet" href="./senpur-fonts.css?v=9a68d5644e55">
   <link rel="stylesheet" href="./senpur.css?v=4cdcbd29ecda">
   <link rel="stylesheet" href="./procurement-fonts.css?v=7e3dbbc2e09b">
@@ -36,7 +65,9 @@
   <link rel="stylesheet" href="./pangpang-fonts.css?v=339b3a0d812e">
   <link rel="stylesheet" href="./meow-fonts.css?v=cda948f9a4ef">
   <link rel="stylesheet" href="./easycook.css?v=f8436339c475">
-  <script defer src="./portfolio.js?v=2a7facd765c2"></script>
-</head>
-<body><div id="root"></div><noscript>请开启 JavaScript 浏览 YIZI 的设计作品集。</noscript></body>
+  <div id="root"></div>
+  <p id="load-retry" role="alert" hidden>网页加载失败，<a href="" style="text-decoration:underline">点击重新加载</a></p>
+  <script defer src="./portfolio.js?v=48a2a070f14d" onerror="document.getElementById('signature-loader')?.remove();document.getElementById('load-retry').hidden=false"></script>
+  <noscript>请开启 JavaScript 浏览 YIZI 的设计作品集。</noscript>
+</body>
 </html>

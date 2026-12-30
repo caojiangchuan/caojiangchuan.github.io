@@ -1,3 +1,48 @@
+/* SENPUR packaging · 1440 and 390 artboards */
+.pack-study{container-type:inline-size;background:#fff;color:#222543}
+.pack-brand,.pack-band{display:flex;align-items:center;padding-inline:3.88889cqw}
+.pack-brand{justify-content:space-between;min-height:10.41667cqw;background:#fff}
+.pack-brand h1{font-size:max(16px,2.5cqw);line-height:1.38889}
+.pack-brand p{
+  margin-top:.69444cqw;font:500 max(9px,.83333cqw)/1.5 Inter,sans-serif;
+  letter-spacing:.05em;color:#605c9d
+}
+.pack-brand img{width:19.44444cqw}
+.pack-band{
+  min-height:5.83333cqw;color:white;background:#36375f;
+  font-size:max(13px,1.66667cqw);line-height:1.35
+}
+.pack-band span{
+  display:flex;align-items:center;flex:none;
+  font:500 max(11px,1.38889cqw)/1 Inter,sans-serif;font-variant-numeric:tabular-nums;
+  color:#ccccef;letter-spacing:.03em
+}
+.pack-band span::after{
+  content:"";width:1px;height:1em;margin-inline:1.6cqw;background:#8585a7
+}
+.pack-band small{
+  margin-left:auto;padding-left:1cqw;white-space:nowrap;color:#e1e0f8;
+  font:500 max(10px,.97222cqw)/1.35 Inter,sans-serif;letter-spacing:.08em
+}
+.pack-photo{width:100%;height:auto;background:#ececfa}
+.pack-study section>.pack-photo{margin-top:.83333cqw}
+.pack-signoff{display:grid;place-items:center;height:16.38889cqw}
+.pack-signoff img{width:23.47222cqw}
+@media(max-width:760px){
+  .pack-brand,.pack-band{padding-inline:5.12821cqw}
+  .pack-brand{min-height:24.61538cqw}
+  .pack-brand h1{font-size:4.87179cqw}
+  .pack-brand p{font-size:2.5641cqw;margin-top:1.53846cqw}
+  .pack-brand img{width:32.82051cqw}
+  .pack-band{min-height:13.84615cqw;font-size:3.84615cqw}
+  .pack-band span{font-size:3.07692cqw}
+  .pack-band span::after{margin-inline:2.82051cqw;height:3.58974cqw}
+  .pack-band small{font-size:2.82051cqw;letter-spacing:.04em}
+  .pack-study section>.pack-photo{margin-top:1.02564cqw}
+  .pack-signoff{height:30.25641cqw}
+  .pack-signoff img{width:46.15385cqw}
+}
+
 .wool-study{background:#fff9ee;color:#42251e}
 .yupinxian-study{background:#faf6ee;color:#302a27}
 .yupinxian-study .pc-panel>div{height:100%}

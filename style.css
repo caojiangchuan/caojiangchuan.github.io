@@ -185,6 +185,10 @@ footer .more{display:flex;align-items:center;gap:.25em;min-height:44px}
   box-shadow:inset 0 0 0 1px #ffffff13;background:rgb(6 5 8 / var(--shade));transition:opacity .25s;
 }
 @media(hover:hover){.tile:hover::after{opacity:0}}
+/* The resting woops frame is already at the minimum light level. */
+@media(prefers-reduced-motion:no-preference){
+  .tile:has(.woops-rest)::after{background:transparent}
+}
 .poster{
   display:block;position:relative;overflow:clip;border-radius:inherit;width:100%;height:100%;
   container-type:inline-size;isolation:isolate;pointer-events:none;
@@ -269,6 +273,8 @@ footer .more{display:flex;align-items:center;gap:.25em;min-height:44px}
 .cover{position:relative;width:100%;aspect-ratio:437.33333/312;overflow:hidden;border-radius:0.5rem;background:#16151a}
 .cover>*{pointer-events:none}
 .cover-base,.lens-view,.cover-detail{position:absolute;inset:0;width:100%;height:100%}
+/* Keep the box and its shadow in frame, above the caption baked into the artwork. */
+.cover:has(.packaging-lens)>.cover-base{transform:scale(1.2);transform-origin:50% 27%}
 .lens-view,.lens-glass{display:none}
 /* One shared value keeps the reveal, the glass rim and the magnification in sync. */
 @property --lens-open{syntax:"<number>";inherits:true;initial-value:0}
@@ -323,7 +329,7 @@ footer .more{display:flex;align-items:center;gap:.25em;min-height:44px}
   }
   /* Magnify the point under the glass, limiting the empty margins at the edges. */
   .clinic-lens{background:#f4f5fa}
-  .clinic-lens .cover-detail{
+  :is(.clinic-lens,.packaging-lens) .cover-detail{
     transform-origin:clamp(23%,var(--lens-x),78%) clamp(32%,var(--lens-y),65%);
     transform:scale(calc(1 + .6 * var(--lens-open)));
   }
